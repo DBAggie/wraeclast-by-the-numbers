@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare · Wraeclast by the numbers</title>
+<meta name="description" content="Set any two Path of Exile 2 leagues side by side.">
+<meta name="theme-color" content="#5c1518">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wraeclast by the numbers">
+<meta property="og:title" content="Compare">
+<meta property="og:description" content="Set any two Path of Exile 2 leagues side by side.">
+<meta property="og:url" content="https://dbaggie.github.io/wraeclast-by-the-numbers/compare.html">
+<meta property="og:image" content="https://dbaggie.github.io/wraeclast-by-the-numbers/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
+<div id="app"></div>
+<template id="page">
+<div style="font-size: 16px; line-height: 1.55; background: #1a191b">
+
+<header style="padding: 20px max(4vw, 16px); display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; background: #5c1518">
+<a href="./" style="font-family: Marcellus, serif; font-size: 24px; text-decoration: none; color: #ffffff">Wraeclast by the numbers</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 26px">
+<a href="./" style="color: #ffffff; padding: 10px 0; text-decoration: none">Story</a>
+<a href="players.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Players</a>
+<a href="economy.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Economy</a>
+<a href="events.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Events</a>
+<a href="outlook.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Outlook</a>
+<a href="leagues.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Leagues</a>
+<a href="compare.html" aria-current="page" style="color: #ffffff; padding: 10px 0; font-weight: 600">Compare</a>
+<a href="methods.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Methods</a>
+</nav>
+</header>
+
+<section style="background: #5c1518; padding: 20px max(4vw, 16px) 36px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: clamp(34px, 4.2vw, 50px); line-height: 1.06">Compare any two leagues</h1>
+<p style="margin: 14px 0 0; max-width: 62ch; font-size: 18px; color: #f6dfdf">Every chart lines leagues up by days since launch, so day 10 of one sits above day 10 of another.</p>
+</div>
+</section>
+
+<section aria-label="Comparison" style="padding: 32px max(4vw, 16px) 48px">
+<div style="max-width: 1180px; margin: 0 auto">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="width: 118px; display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 4px; background: #e76624"></span>League A</span>
+<template data-for="as" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; min-width: 56px; padding: 0 14px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.name }}</button></template></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="width: 118px; display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 4px; background: #338ced"></span>League B</span>
+<template data-for="bs" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; min-width: 56px; padding: 0 14px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.name }}</button></template></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="width: 118px">Measure</span>
+<template data-for="ms" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.name }}</button></template></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="width: 118px">Prices from</span><template data-for="modes" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.name }}</button></template></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 32px">
+<div style="flex: 999 1 600px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-size: 18px; font-weight: 600">{{ title }}</h2>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr)">
+<div style="position: relative; height: 400px"><template data-for="grid" data-as="g"><span data-set-style="position: absolute; right: 10px; top: {{ g.top }}; transform: translateY(-50%); font-size: 13px; color: #b5b1b6">{{ g.label }}</span></template></div>
+<div data-on-pointermove="{{ move }}" data-on-pointerdown="{{ move }}" data-on-pointerleave="{{ leave }}" style="position: relative; height: 400px; touch-action: pan-y">
+<template data-for="grid" data-as="g"><div data-set-style="position: absolute; left: 0; right: 0; top: {{ g.top }}; height: 1px; background: #343236"></div></template>
+<svg role="img" aria-label="The two chosen leagues by days since launch, with the other leagues in grey" viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<path data-set-d="{{ others }}" fill="none" stroke="#5a575d" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path data-set-d="{{ pb }}" fill="none" stroke="#338ced" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path data-set-d="{{ pa }}" fill="none" stroke="#e76624" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<template data-if="tip"><div data-set-style="position: absolute; top: 0; bottom: 0; left: {{ tip.x }}; width: 1px; background: #b5b1b6; pointer-events: none"></div>
+<div data-set-style="position: absolute; top: 8px; left: {{ tip.x }}; transform: {{ tip.shift }}; background: #29272b; border: 1px solid #4c494f; border-radius: 6px; padding: 12px 14px; font-size: 14px; pointer-events: none; min-width: 130px"><div style="font-weight: 600; margin-bottom: 6px">Day {{ tip.day }}</div>
+<template data-for="tip.rows" data-as="r"><div style="display: flex; align-items: center; gap: 8px; line-height: 1.6"><span data-set-style="width: 14px; height: 3px; background: {{ r.c }}"></span><strong>{{ r.val }}</strong><span style="color: #b5b1b6">{{ r.v }}</span></div></template></div>
+</template>
+</div>
+<span></span>
+<div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: {{ t.shift }}; white-space: nowrap">{{ t.label }}</span></template></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #b5b1b6; min-height: 22px">{{ note }}</p>
+<details class="how" style="margin-top: 8px"><summary><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b5b1b6; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">?</span>How this is calculated</summary><div style="padding: 16px 18px 8px; background: #302d33; border-radius: 6px; font-size: 15px; max-width: 84ch; font-variant-numeric: tabular-nums"><p style="margin: 0 0 10px">{{ how }}</p><p style="margin: 0 0 10px"><a href="methods.html">See every formula</a></p></div></details>
+</div>
+
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-size: 18px; font-weight: 600">Side by side</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px; gap: 0 10px; font-variant-numeric: tabular-nums">
+<span></span><strong style="text-align: right; padding-bottom: 10px; border-bottom: 3px solid #e76624">{{ a }}</strong><strong style="text-align: right; padding-bottom: 10px; border-bottom: 3px solid #338ced">{{ b }}</strong>
+</div>
+<template data-for="rows" data-as="r"><div style="display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px; gap: 0 10px; padding: 12px 0; border-bottom: 1px solid #3a383c; align-items: baseline; font-variant-numeric: tabular-nums"><span style="color: #cfccd0">{{ r.k }}</span><strong style="text-align: right">{{ r.a }}</strong><strong style="text-align: right">{{ r.b }}</strong></div></template>
+</div>
+</div>
+</div>
+</section>
+
+<section style="--bg: #252327; background: #252327; padding: 52px max(4vw, 16px)">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 34px; line-height: 1.12">Every league on the same measures</h2>
+<p style="margin: 12px 0 24px; max-width: 70ch; color: #cfccd0">Player measures count from launch, like the rest of the site. Prices and trade value are for {{ mdName }} on day 32, a little over a month in.</p>
+<div class="wide" tabindex="0" style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 860px; font-size: 16px">
+<thead><tr><th scope="col" style="color: #b5b1b6; font-size: 14px">League</th><th scope="col" style="color: #b5b1b6; font-size: 14px">Opening weekend</th><th scope="col" style="color: #b5b1b6; font-size: 14px">First full week</th><th scope="col" style="color: #b5b1b6; font-size: 14px">Below half of the weekend</th><th scope="col" style="color: #b5b1b6; font-size: 14px">Left in week 5</th><th scope="col" style="color: #b5b1b6; font-size: 14px">Against the week before</th><th scope="col" style="color: #b5b1b6; font-size: 14px">Exalted per Divine</th><th scope="col" style="color: #b5b1b6; font-size: 14px">Mirror, in Divines</th><th scope="col" style="color: #b5b1b6; font-size: 14px">Trade value, in Divines</th></tr></thead>
+<tbody><template data-for="table" data-as="r"><tr><th scope="row"><span>{{ r.n }}</span></th><td><span>{{ r.a }}</span></td><td><span>{{ r.b }}</span></td><td><span>{{ r.c }}</span></td><td><span>{{ r.d }}</span></td><td><span>{{ r.e }}</span></td><td><span>{{ r.f }}</span></td><td><span>{{ r.g }}</span></td><td><span>{{ r.h }}</span></td></tr></template></tbody>
+</table>
+</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #b5b1b6; max-width: 84ch">Dates show when 1.0 will have enough data. "No price" means too few were traded that day. Player figures are the same in both modes, because Steam doesn't split them.</p>
+<details class="how" style="margin-top: 12px"><summary><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b5b1b6; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">?</span>What this means and how it's calculated</summary><div style="padding: 20px 22px 8px; background: #302d33; border-radius: 6px; font-size: 15px; max-width: 84ch; font-variant-numeric: tabular-nums"><h4>In plain words</h4><p>Every league is measured at the same age with the same rules, so a figure for one can be set beside the same figure for another.</p><h4>Why we chose it</h4><p>Comparing leagues on calendar dates would set a new one against an old one. Lining them up by age is the only fair way.</p><h4>The math</h4><div class="m"><span><b>opening weekend</b> =</span> <span class="f"><span>x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub></span><span><b>3</b></span></span> <span>, &nbsp;<b>first full week</b> =</span> <span class="f"><span>x<sub>1</sub> + … + x<sub>7</sub></span><span><b>7</b></span></span></div><div class="m"><span><b>left in week 5</b> =</span> <span class="f"><span>x<sub>29</sub> + … + x<sub>35</sub></span><span>x<sub>1</sub> + … + x<sub>7</sub></span></span></div><p>x<sub>t</sub> is the average number of players on day t. Below half is the first day the weekly average drops to half of the opening weekend. The comparison with the week before uses the last seven full days before the old league closed. Prices are for day 32.</p><p><a href="methods.html">Every method in one place</a></p></div></details>
+</div>
+</section>
+
+<footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 23, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
+</div>
+</template>
+<script src="assets/app.js"></script>
+<script>
+class Component extends Page {
+  constructor() { super(); this.state = { d: null, a: '0.3', b: '0.2', m: 'ex', md: 's', day: null }; }
+  dom(list) { const q = [].concat(...list).filter((x) => x > 0); if (!q.length) return [1, 10, [1, 10]]; const p = (x) => Math.pow(10, Math.floor(Math.log10(x) + 1e-9)); const mn = Math.min(...q), mx = Math.max(...q); const lo = [5, 2, 1].map((k) => k * p(mn)).find((k) => k <= mn * 1.0001); const hi = [1, 2, 5, 10].map((k) => k * p(mx)).find((k) => k >= mx * 0.9999); const g = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) for (const k of hi / lo < 200 ? [1, 3] : [1]) { const v = Number((k * Math.pow(10, e)).toPrecision(2)); if (v >= lo * 0.999 && v <= hi * 1.001) g.push(v); } return [lo, hi, g]; }
+  lab(v) { return v >= 1e6 ? v / 1e6 + 'M' : v >= 1e4 ? v / 1e3 + 'K' : v.toLocaleString('en-US'); }
+  num(v) { return v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 10 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(1) : v.toFixed(v < 0.1 ? 3 : 2); }
+  renderVals() {
+    const { d, a, b, m, md, day } = this.state, N = 147;
+    const V = ['0.1', '0.2', '0.3', '0.4', '0.5', '0.5.5', '1.0'];
+    const M = {
+      n: { name: 'Players', title: 'Average players per day', lo: 0, hi: 550000, g: [0, 100000, 200000, 300000, 400000, 500000], f: (v) => Math.round(v).toLocaleString('en-US') },
+      s: { name: 'Share of first week', title: "Players as a share of the league's first week", lo: 0, hi: 170, g: [0, 50, 100, 150], f: (v) => Math.round(v) + '%' },
+    };
+    const C = { ex: ['Exalted', 'Exalted Orbs per Divine'], ch: ['Chaos', 'Chaos Orbs per Divine'], ann: ['Annulment', 'Orb of Annulment, in Divines'], whi: ['Whittling', 'Omen of Whittling, in Divines'], fra: ['Fracturing', 'Fracturing Orb, in Divines'], pex: ['Perfect Exalted', 'Perfect Exalted Orb, in Divines'], pch: ['Perfect Chaos', 'Perfect Chaos Orb, in Divines'], lig: ['Light', 'Omen of Light, in Divines'], hin: ["Hinekora's Lock", "Hinekora's Lock, in Divines"], mir: ['Mirror', 'Mirror of Kalandra, in Divines'], vol: ['Trade value', 'Total trade value per day, in Divines'] };
+    Object.keys(C).forEach((id) => { const D = id === m ? this.dom(V.map((v) => d ? ((id === 'vol' ? d.vol[v][md].map((x, i) => i < 3 ? null : x) : d.eco[v][md][id]) || []).slice(0, N) : [])) : [1, 10, [1, 10]]; M[id] = { name: C[id][0], title: C[id][1] + ', ' + (md === 's' ? 'softcore' : 'hardcore') + ', log scale', log: 1, lo: D[0], hi: D[1], g: D[2] }; });
+    const k = M[m], f = k.f || ((v) => this.num(v));
+    const X = (i) => 1000 * i / (N - 1), Y = (v) => 1000 * (1 - (k.log ? Math.log(v / k.lo) / Math.log(k.hi / k.lo) : v / k.hi));
+    const get = (v) => d ? d.leagues.find((l) => l.v === v) : null;
+    const series = (v) => { const l = get(v); if (!l) return []; if (m === 'n') return l.avg; if (m === 's') return l.avg.map((x) => x == null ? null : 100 * x / d.story.players[v].week); return ((m === 'vol' ? d.vol[v][md].map((x, i) => i < 3 ? null : x) : d.eco[v][md][m]) || []).map((x) => x || null); };
+    const path = (s) => { let o = '', up = true; s.slice(0, N).forEach((v, i) => { if (v == null) { up = true; return; } o += (up ? 'M' : 'L') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); up = false; }); return o; };
+    const sa = series(a), sb = series(b);
+    const btn = (on, name, pick, c) => ({ name, pick, on: on ? 'true' : 'false', bg: on ? c : 'transparent', line: on ? '#eceaea' : '#6d6a70' });
+    const S = {};
+    V.forEach((v) => { const l = get(v); if (!l) { S[v] = ['', '', '', '', '', '', '', '']; return; } const q = d.story.players[v], e = d.eco[v][md], p = (x) => x == null || x[32] == null ? (v === '1.0' ? 'Jan 13' : 'No price') : this.num(x[32]); S[v] = [this.num(q.open), this.num(q.week), q.half_open == null ? 'Not yet' : 'Day ' + q.half_open, q.weeks[4] == null ? 'Jan 15' : Math.round(100 * q.weeks[4] / q.week) + '%', l.prev ? Math.round(q.week / l.prev) + '×' : 'None before', p(e.ex), p(e.mir), p(d.vol[v][md])]; });
+    const none = d ? [a, b].filter((v) => !series(v).some((x) => x != null)) : [];
+    let tip = null;
+    if (d && day != null) {
+      const rows = [[a, sa[day], '#e76624'], [b, sb[day], '#338ced']].filter((r) => r[1] != null).map((r) => ({ v: r[0], val: f(r[1]), c: r[2] }));
+      if (rows.length) tip = { day, rows, x: X(day) / 10 + '%', shift: day > N / 2 ? 'translateX(calc(-100% - 12px))' : 'translateX(12px)' };
+    }
+    return {
+      how: m === 'n' ? "The day's hourly Steam readings added up, divided by how many there are. Days with fewer than 20 readings use SteamCharts' daily player-hours ÷ 24." : m === 's' ? "Each day's average players ÷ the league's own average for its first full week, days 1 to 7." : m === 'vol' ? "Every trade on the currency exchange that day, converted to Divines at that day's prices and added up." : "All of the currency traded that day ÷ what was paid for it in Divines. It counts trades against Divine, Exalted and Chaos Orbs, converting the last two at that day's own rates. Days with less than 20 Divines of trade are left out.",
+      a, b, tip, title: k.title,
+      as: V.map((v) => btn(v === a, v, () => this.setState(v === b ? { a: v, b: a } : { a: v }), '#a8440f')),
+      bs: V.map((v) => btn(v === b, v, () => this.setState(v === a ? { b: v, a: b } : { b: v }), '#235f9f')),
+      modes: [['s', 'Softcore'], ['h', 'Hardcore']].map(([q, n]) => btn(md === q, n, () => this.setState({ md: q }), '#4c494f')),
+      table: V.map((v) => ({ n: v + ' ' + (d ? get(v).name : ''), a: S[v][0], b: S[v][1], c: S[v][2], d: S[v][3], e: S[v][4], f: S[v][5], g: S[v][6], h: S[v][7] })), mdName: md === 's' ? 'softcore' : 'hardcore',
+      ms: Object.keys(M).map((id) => btn(id === m, M[id].name, () => this.setState({ m: id }), '#4c494f')),
+      grid: k.g.map((v) => ({ top: Y(v) / 10 + '%', label: m === 'n' ? (v ? v / 1000 + 'K' : '0') : m === 's' ? v + '%' : this.lab(v) })),
+      ticks: [0, 30, 60, 90, 120].map((i) => ({ x: X(i) / 10 + '%', label: i ? 'Day ' + i : 'Launch', shift: i ? 'translateX(-50%)' : 'none' })),
+      others: V.filter((v) => v !== a && v !== b).map((v) => path(series(v))).join(' ').trim() || 'M0 0', pa: path(sa) || 'M0 0', pb: path(sb) || 'M0 0',
+      note: none.length ? k.name + ' has no price in ' + none.join(' or ') + ': it either didn\'t exist or was traded too little.' : 'Grey lines are the other leagues. A break in a line means no data for those days.',
+      rows: ['Opening weekend average', 'First full week average', 'Below half of the weekend', 'Left in week 5', 'First week against the week before', 'Exalted per Divine, day 32', 'Mirror in Divines, day 32', 'Trade value on day 32, in Divines'].map((q, i) => ({ k: q, a: S[a][i], b: S[b][i] })),
+      move: (e) => { const r = e.currentTarget.getBoundingClientRect(); const i = Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left) / r.width * (N - 1)))); if (i !== this.state.day) this.setState({ day: i }); },
+      leave: () => this.setState({ day: null })
+    };
+  }
+}
+start(Component);
+</script>
+</body>
+</html>

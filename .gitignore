@@ -1,0 +1,7 @@
+data/raw_players/
+__pycache__/
+*.duckdb
+*.duckdb.wal
+raw_exchange/
+*[Kk]ey*.txt
+.env

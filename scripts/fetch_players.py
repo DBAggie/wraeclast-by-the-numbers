@@ -1,0 +1,212 @@
+"""Collect Steam player counts for Path of Exile 2 (app 2694490). Standard library only.
+
+Safe to re-run: archived pages are cached in data/raw_players, only new data is fetched.
+Sources, in order of preference:
+  1. SteamCharts chart-data.json, live            (last ~30 days hourly, ~60 before that daily peaks)
+  2. The same file as saved by the Wayback Machine (same shape, older windows)
+  3. SteamCharts ranking pages in the Wayback Machine (30 days of daily player-hours; / 24 = daily average)
+The Game Census (CC BY 4.0) peaks are kept in their own column as a cross-check only: against SteamCharts
+they run low, on some days by half, so they are never used to fill a gap.
+
+Usage:  python fetch_players.py [--contact "optional name or link"] [--max-seconds N]
+"""
+import argparse, csv, gzip, io, json, re, sys, time, urllib.error, urllib.request
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+APP = 2694490
+START = date(2024, 12, 6)
+LAUNCHES = [date(2024, 12, 6), date(2025, 4, 4), date(2025, 8, 29), date(2025, 12, 12),
+            date(2026, 5, 29), date(2026, 9, 4), date(2026, 12, 11)]
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw_players"
+CENSUS = "https://raw.githubusercontent.com/aimaniac555/thegamecensus-data/main/data/ccu-daily-top2000.csv"
+CDX = "https://web.archive.org/cdx/search/cdx?output=txt&fl=timestamp,original&filter=statuscode:200&url="
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--contact", default="")
+ap.add_argument("--max-seconds", type=int, default=0, help="stop fetching after N seconds, keep what was cached")
+args = ap.parse_args()
+UA = "poe2-stat-project/0.1" + (f" (contact: {args.contact})" if args.contact else "")
+T0 = time.time()
+
+
+class OutOfTime(Exception):
+    pass
+
+
+def get(url, tries=4):
+    for i in range(tries):
+        if args.max_seconds and time.time() - T0 > args.max_seconds:
+            raise OutOfTime
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=45) as r:
+                b = r.read()
+            time.sleep(1.5)
+            return gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass
+        time.sleep(5 * (i + 1))
+    print("  gave up on", url[:110])
+    return None
+
+
+def cached(name, url):
+    f = RAW / (name + ".gz")
+    if f.exists():
+        return gzip.decompress(f.read_bytes())
+    b = get(url)
+    if b is not None:
+        f.write_bytes(gzip.compress(b))
+    return b
+
+
+def cdx(name, query):
+    """Archive listing, refreshed when older than a day."""
+    f = RAW / (name + ".txt")
+    if not f.exists() or time.time() - f.stat().st_mtime > 86400:
+        b = get(CDX + query)
+        if b is not None:
+            f.write_bytes(b)
+    return [l.split() for l in f.read_text().splitlines() if l[:2] == "20"] if f.exists() else []
+
+
+def utcday(ms):
+    return datetime.fromtimestamp(ms / 1000, timezone.utc).date()
+
+
+hourly = {}                 # epoch seconds -> players
+peak_daily = {}             # day -> daily peak from SteamCharts
+hours_daily = {}            # day -> player-hours from ranking pages
+
+
+def add_chart(b):
+    s = json.loads(b)
+    for i, (t, v) in enumerate(s):
+        if v is None:
+            continue
+        gap = (s[i + 1][0] - t if i + 1 < len(s) else t - s[i - 1][0]) / 3.6e6
+        if gap < 6:
+            hourly[t // 1000] = v
+        elif gap < 72:
+            peak_daily[utcday(t)] = v
+
+
+def add_ranking(b):
+    """Daily player-hours for PoE2, or False if it is not on this page."""
+    html = b.decode("utf-8", "replace")
+    m = re.search(r"spark_%d'\);\s*elem\.datax = (\[.*?\]);\s*elem\.datay = (\[.*?\]);" % APP, html, re.S)
+    if not m:
+        return False
+    x, y = json.loads(m[1]), json.loads(m[2])
+    for d, v in list(zip(x, y))[1:-1]:          # first and last day can be partial
+        d = date.fromisoformat(d[:10])
+        hours_daily[d] = max(v, hours_daily.get(d, 0))
+    return True
+
+
+def main():
+    RAW.mkdir(parents=True, exist_ok=True)
+    census = {}
+    done = True
+    try:
+        b = get(f"https://steamcharts.com/app/{APP}/chart-data.json")
+        if b:
+            (RAW / f"live_{datetime.now(timezone.utc):%Y%m%d}.json.gz").write_bytes(gzip.compress(b))
+        for ts, u in cdx("cdx_chart", f"steamcharts.com/app/{APP}/chart-data.json"):
+            cached("chart_" + ts, f"https://web.archive.org/web/{ts}id_/{u}")
+        b = get(CENSUS)
+        if b:
+            rows = [r for r in csv.DictReader(io.StringIO(b.decode())) if r["app_id"] == str(APP)]
+            (RAW / "census.json").write_text(json.dumps(rows))
+    except OutOfTime:
+        done = False
+    for f in sorted(RAW.glob("chart_*.gz")) + sorted(RAW.glob("live_*.gz")):
+        try:
+            add_chart(gzip.decompress(f.read_bytes()))
+        except ValueError:
+            print("  unreadable:", f.name)
+    if (RAW / "census.json").exists():
+        census = {date.fromisoformat(r["date"]): int(r["max_players"]) for r in json.loads((RAW / "census.json").read_text())}
+
+    # Ranking pages: for each day still lacking an average, try pages saved 1-29 days later.
+    by_day = defaultdict(list)
+    for t, v in hourly.items():
+        by_day[datetime.fromtimestamp(t, timezone.utc).date()].append(v)
+    for f in RAW.glob("rank_*.gz"):
+        add_ranking(gzip.decompress(f.read_bytes()))
+    miss_f = RAW / "rank_without_poe2.txt"
+    miss = set(miss_f.read_text().split()) if miss_f.exists() else set()
+    today = datetime.now(timezone.utc).date()
+    try:
+        pages = cdx("cdx_top", "steamcharts.com/top&matchType=prefix&from=20241206") + cdx("cdx_home", "steamcharts.com/&from=20241206")
+        snaps = []
+        for ts, u in pages:
+            m = re.search(r"steamcharts\.com(?::80)?/(?:top(?:/p\.(\d+))?)?/?$", u)
+            if m:
+                kind = int(m[1]) if m[1] else (1 if "/top" in u else 0)     # 0 = home page
+                if kind <= 5:
+                    snaps.append((datetime.strptime(ts, "%Y%m%d%H%M%S").date(), kind, ts, u))
+        print(len(snaps), "archived ranking pages available")
+        # Weeks right after a launch first: they matter most, and PoE2 ranks high enough to be listed.
+        order = sorted((START + timedelta(i) for i in range((today - START).days)),
+                       key=lambda d: (d - max(l for l in LAUNCHES if l <= d)).days)
+        for d in order:
+            if d in hours_daily or len(by_day[d]) >= 20:
+                continue
+            c = [s for s in snaps if d + timedelta(1) <= s[0] <= d + timedelta(29) and s[2] + str(s[1]) not in miss]
+            c.sort(key=lambda s: (s[1] == 0, -s[0].toordinal(), s[1]))      # /top pages first, latest first
+            for s in c[:5]:
+                key = s[2] + str(s[1])
+                b = get(f"https://web.archive.org/web/{s[2]}id_/{s[3]}")
+                if b and add_ranking(b):
+                    (RAW / f"rank_{key}.html.gz").write_bytes(gzip.compress(b))
+                    if d in hours_daily:
+                        break
+                elif b:
+                    miss.add(key)
+                    miss_f.write_text("\n".join(sorted(miss)))
+    except OutOfTime:
+        done = False
+
+    out = ROOT / "data"
+    with open(out / "players_hourly.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["utc_time", "players"])
+        for t in sorted(hourly):
+            w.writerow([f"{datetime.fromtimestamp(t, timezone.utc):%Y-%m-%d %H:%M:%S}", hourly[t]])
+    n_peak = n_avg = 0; no_avg = []; no_peak = []
+    days = [START + timedelta(i) for i in range((today - START).days)]
+    with open(out / "players_daily.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date_utc", "peak", "peak_source", "average", "average_source", "hourly_samples", "census_peak_check_only"])
+        for d in days:
+            h = by_day.get(d, [])
+            if len(h) >= 20: pk, ps = max(h), "steamcharts_hourly"
+            elif d in peak_daily: pk, ps = peak_daily[d], "steamcharts_daily"
+            else: pk, ps = "", ""
+            if len(h) >= 20: av, s = round(sum(h) / len(h), 1), "steamcharts_hourly"
+            elif d in hours_daily: av, s = round(hours_daily[d] / 24, 1), "steamcharts_player_hours"
+            else: av, s = "", ""
+            n_peak += pk != ""; n_avg += av != ""
+            if av == "": no_avg.append(d)
+            if pk == "": no_peak.append(d)
+            w.writerow([d, pk, ps, av, s, len(h), census.get(d, "")])
+
+    def spans(x):
+        o = []
+        for d in x:
+            if o and d - o[-1][1] == timedelta(1): o[-1][1] = d
+            else: o.append([d, d])
+        return ", ".join(f"{a}..{b}" if a != b else str(a) for a, b in o) or "none"
+    print(f"{len(days)} days. Daily peak: {n_peak}. Daily average: {n_avg}.")
+    print("No average:", spans(no_avg)); print("No peak:", spans(no_peak))
+    print("Finished." if done else "Stopped early (time limit). Run again to continue.")
+
+
+if __name__ == "__main__":
+    main()

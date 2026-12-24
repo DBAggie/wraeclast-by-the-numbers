@@ -1,0 +1,15 @@
+league,name,mode,first_trade_hour_utc,last_trade_hour_utc
+0.1,Early Access,softcore,2024-12-07 02:00:00,2025-04-03 23:00:00
+0.1,Early Access,hardcore,2024-12-10 01:00:00,2025-04-03 23:00:00
+0.2,Dawn of the Hunt,softcore,2025-04-05 01:00:00,2025-08-27 00:00:00
+0.2,Dawn of the Hunt,hardcore,2025-04-05 18:00:00,2025-08-26 23:00:00
+0.3,Rise of the Abyssal,softcore,2025-08-30 00:00:00,2025-12-08 21:00:00
+0.3,Rise of the Abyssal,hardcore,2025-08-30 05:00:00,2025-12-08 20:00:00
+0.4,Fate of the Vaal,softcore,2025-12-12 22:00:00,2026-05-25 22:00:00
+0.4,Fate of the Vaal,hardcore,2025-12-13 02:00:00,2026-05-25 21:00:00
+0.5,Runes of Aldur,softcore,2026-05-29 23:00:00,2026-12-07 22:00:00
+0.5,Runes of Aldur,hardcore,2026-05-30 02:00:00,2026-12-07 21:00:00
+0.5.5,Forbidden Rites,softcore,2026-09-04 22:00:00,2026-12-07 22:00:00
+0.5.5,Forbidden Rites,hardcore,2026-09-05 00:00:00,2026-12-07 21:00:00
+1.0,Conquerors of Wraeclast,softcore,2026-12-11 22:00:00,2026-12-24 02:00:00
+1.0,Conquerors of Wraeclast,hardcore,2026-12-12 00:00:00,2026-12-24 02:00:00

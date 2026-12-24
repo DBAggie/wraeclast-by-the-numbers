@@ -1,0 +1,40 @@
+league,measure,lag_days,days_used,correlation,low95,high95
+0.1,trade volume,0,84,0.323,0.208,0.598
+0.1,exalted per divine,0,84,0.008,-0.166,0.089
+0.1,mirror price,0,80,0.035,-0.399,0.324
+0.2,trade volume,0,66,0.414,0.168,0.665
+0.2,exalted per divine,0,66,0.227,-0.293,0.646
+0.2,mirror price,0,63,-0.092,-0.303,0.110
+0.3,trade volume,0,70,0.253,0.092,0.577
+0.3,exalted per divine,0,70,-0.056,-0.176,0.241
+0.3,mirror price,0,70,0.027,-0.238,0.197
+0.4,trade volume,0,73,0.325,-0.050,0.529
+0.4,exalted per divine,0,73,-0.342,-0.577,-0.079
+0.4,mirror price,0,73,0.078,-0.146,0.282
+0.5,trade volume,0,78,0.270,0.050,0.524
+0.5,exalted per divine,0,78,-0.066,-0.285,0.181
+0.5,mirror price,0,78,-0.004,-0.231,0.197
+0.5.5,trade volume,0,86,-0.063,-0.293,0.378
+0.5.5,exalted per divine,0,86,-0.211,-0.354,0.107
+0.5.5,mirror price,0,86,-0.090,-0.239,0.348
+all,exalted per divine,-3,439,-0.075,-0.148,0.042
+all,exalted per divine,-2,445,0.002,-0.080,0.134
+all,exalted per divine,-1,451,-0.137,-0.222,-0.051
+all,exalted per divine,0,457,-0.080,-0.188,0.063
+all,exalted per divine,1,454,0.003,-0.072,0.084
+all,exalted per divine,2,452,-0.078,-0.162,0.018
+all,exalted per divine,3,450,-0.049,-0.140,0.078
+all,mirror price,-3,432,-0.017,-0.094,0.100
+all,mirror price,-2,438,-0.064,-0.142,0.082
+all,mirror price,-1,444,-0.076,-0.190,0.031
+all,mirror price,0,450,-0.008,-0.121,0.099
+all,mirror price,1,449,-0.087,-0.175,0.024
+all,mirror price,2,449,-0.066,-0.156,0.037
+all,mirror price,3,449,-0.028,-0.109,0.064
+all,trade volume,-3,439,-0.042,-0.139,0.043
+all,trade volume,-2,445,-0.091,-0.198,0.002
+all,trade volume,-1,451,-0.066,-0.163,0.037
+all,trade volume,0,457,0.244,0.169,0.397
+all,trade volume,1,454,0.048,-0.070,0.165
+all,trade volume,2,452,-0.073,-0.150,0.026
+all,trade volume,3,450,0.122,0.040,0.215
