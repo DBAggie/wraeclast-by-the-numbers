@@ -61,7 +61,7 @@ for v, s, free in L:
                "normal_midweek_dip_week2": round(100 * mid2 / sat2, 1) if mid2 and sat2 else "", "estimated_day": int(s + timedelta(1) in est), "_dip2": mid2 / sat2 if mid2 and sat2 else None, "_w": sat1, "_m": mid1})
 # How big a drop to expect after a launch weekend: each league's own week-2 dip from weekend to midweek,
 # times the average of (launch dip / week-2 dip) over the leagues that had no free weekend and are not 1.0.
-paid = [r["_m"] / r["_w"] / r["_dip2"] for r in wk if r["_dip2"] and not r["free_weekend"]]
+paid = [r["_m"] / r["_w"] / r["_dip2"] for r in wk if r["_dip2"] and not r["free_weekend"] and r["league"] != "1.0"]
 factor = sum(paid) / len(paid)
 for r in wk:
     dip2, w, m = r.pop("_dip2"), r.pop("_w"), r.pop("_m")

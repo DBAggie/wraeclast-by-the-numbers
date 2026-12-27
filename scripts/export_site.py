@@ -1,5 +1,5 @@
 """Turn the CSVs in data/ into the one file the website reads: data/site_data.json. Standard library only.
-Run after fetch_players.py, retention.py, analyze_economy.py and analyze_story.py."""
+Run after fetch_players.py, retention.py, analyze_economy.py, analyze_story.py and holidays.py."""
 import csv, json
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -52,7 +52,7 @@ for r in read("economy_summary.csv"):
     if r["volatility_pct_days7_60"]: volat[r["league"]][r["mode"][0]][K[r["currency"]]] = round(float(r["volatility_pct_days7_60"]), 1)
 corr = [[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv")]
 out = D / "site_data.json"
-out.write_text(json.dumps(dict(players_to=str(last), leagues=leagues, eco=eco, vol=vol, share=share, volat=volat, corr=corr, story=json.load(open(D / "story.json", encoding="utf-8"))), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+out.write_text(json.dumps(dict(players_to=str(last), leagues=leagues, eco=eco, vol=vol, share=share, volat=volat, corr=corr, story=json.load(open(D / "story.json", encoding="utf-8")), hol=json.load(open(D / "holidays.json", encoding="utf-8"))), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print(f"{out} written, {out.stat().st_size / 1000:.0f} KB")
 if __name__ == "__main__":
     for l in leagues: print(l["v"], l["days"], "prev", l["prev"], "gain", round(l["ret"]["settled"]["w1"] / l["prev"], 1) if l["prev"] else None)

@@ -88,5 +88,8 @@ time_utc,league,type,major,title,detail,source,source_type,likely_effect
 2026-12-11 19:00,1.0,launch,1,"1.0 full release, free-to-play",Hour to be confirmed from the trade feed,,GGG,
 2026-12-11 20:00,1.0,server,1,Login queues at 1.0 launch,Long queues and connection problems reported,https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-is-live-server-status-queues-and-known-issues,press,
 2026-12-14 20:35,1.0,patch,0,1.0.0b,,https://pathofexile2.com/community/post/8442,GGG,
-2026-12-17 00:06,1.0,patch,0,1.0.0c,"Large patch; endgame troop costs halved, ten new endgame maps",https://pathofexile2.com/community/patch-notes,GGG,
+2026-12-17 00:06,1.0,patch,0,1.0.0c,"Large patch; endgame troop costs halved, ten new endgame maps",https://pathofexile2.com/community/post/12865,GGG,
 2026-12-18 03:00,1.0,exploit_fix,0,Enemy army power floor and Citadel boss respawns (1.0.0c Hotfix 5),"Army power could be pushed below 1,800; Citadel bosses respawned after dying to the map boss",https://pathofexile2.com/community/post/15409,GGG,progression
+2026-12-23 20:34,1.0,content_patch,1,"Patch 1.0.1: traps, items and balance","First major patch of 1.0: trap rework, cheaper crossbow skills, new items and supports, better ring and amulet modifiers",https://pathofexile2.com/community/post/24252,GGG,
+2026-12-24 21:05,1.0,announcement,0,Free mystery box for existing accounts,"Holiday gift, claimed in the shop until January 8, 2027",https://pathofexile2.com/community/post/23006,GGG,
+2026-12-25 00:29,1.0,patch,0,New temple bonus switched off (1.0.1 Hotfix 5),"A 1.0.1 passive let players place an extra Restricted Room in the temple. GGG disabled it about 28 hours later and plans to bring it back",https://pathofexile2.com/community/post/26966,GGG,

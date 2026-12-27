@@ -22,6 +22,7 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/retention.py           # player retention
     python scripts/analyze_economy.py     # prices, trade value, volatility, correlations
     python scripts/analyze_story.py       # launches, event impact, volatility by phase, timing, outliers, projections
+    python scripts/holidays.py            # Christmas and New Year
     python scripts/export_site.py         # data/site_data.json, the one file the website reads
 
 If `python` is not recognized, use `py`. Every step can be re-run safely; the first three only fetch or load what is new.
@@ -49,6 +50,7 @@ Re-running updates every chart. Headlines and sentences in the `.html` files are
 | event_impact.csv | Price and player changes around each event, next to what is usual at that league age |
 | outliers.csv | Days and three-day price moves that fit the pattern least |
 | projections.csv | Estimates for 1.0, with the size of the miss when tested on past leagues |
+| holidays.csv | Players and prices around Christmas and New Year in 0.1, 0.4 and 1.0 (made by holidays.py) |
 
 Each formula and the reason for it is on the site's Methods page.
 

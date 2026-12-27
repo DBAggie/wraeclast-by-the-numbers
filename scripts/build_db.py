@@ -19,6 +19,7 @@ raw = Path(a.data) / "raw_exchange"
 db = Path(a.db) if a.db else Path(a.data) / "poe2.duckdb"
 t0 = time.time()
 con = duckdb.connect(str(db))
+con.execute("set TimeZone = 'UTC'")      # without this, hours follow the computer's own time zone
 con.execute("""
 create table if not exists files(name varchar primary key);
 create table if not exists items(id integer, path varchar);

@@ -1,0 +1,42 @@
+league,measure,change_pct,usual_change_pct,lowest_in_leagues_without_a_holiday,highest_in_leagues_without_a_holiday
+0.1,"Christmas Eve evening, 16 to 22 UTC, against the same weekday a week before",-22.0,,,
+0.1,December 21 to 23 against a week before,-12.9,-29.5,-40.7,-17.4
+0.1,December 24 to 26 against a week before,-9.3,-24.8,-41.4,-20.2
+0.1,December 31 against December 30,-10.7,-6.5,-10.2,-2.3
+0.1,January 1 against December 31,7.5,-7.9,-9.8,-4.5
+0.4,"Christmas Eve evening, 16 to 22 UTC, against the same weekday a week before",-30.5,,,
+0.4,December 21 to 23 against a week before,-28.6,-23.1,-33.9,-15.3
+0.4,December 24 to 26 against a week before,-18.8,-26.5,-36.9,-19.4
+0.4,December 31 against December 30,-8.7,-5.5,-10.3,-5.2
+0.4,January 1 against December 31,6.6,-5.0,-5.8,0.8
+1.0,"Christmas Eve evening, 16 to 22 UTC, against the same weekday a week before",-16.5,,,
+1.0,December 21 to 23 against a week before,-9.0,-22.9,-36.4,-18.5
+1.0,December 24 to 26 against a week before,-9.3,-30.7,-36.3,-18.6
+0.1,exalted: December 24 to 26 against 20 to 22 (bigger than 73% of similar periods),-1.6,-20.3,,
+0.1,mirror: December 24 to 26 against 20 to 22 (bigger than 3% of similar periods),27.8,26.1,,
+0.1,annulment: December 24 to 26 against 20 to 22 (bigger than 37% of similar periods),-0.0,9.2,,
+0.1,chaos: December 24 to 26 against 20 to 22 (bigger than 43% of similar periods),-3.4,6.2,,
+0.1,whittling: December 24 to 26 against 20 to 22 (bigger than 43% of similar periods),5.4,17.1,,
+0.1,total trade value: December 24 to 26 against 20 to 22 (bigger than 78% of similar periods),57.8,17.2,,
+0.4,exalted: December 24 to 26 against 20 to 22 (bigger than 79% of similar periods),-39.4,-22.0,,
+0.4,mirror: December 24 to 26 against 20 to 22 (bigger than 71% of similar periods),64.1,27.8,,
+0.4,annulment: December 24 to 26 against 20 to 22 (bigger than 75% of similar periods),41.4,8.2,,
+0.4,chaos: December 24 to 26 against 20 to 22 (bigger than 47% of similar periods),-6.4,5.3,,
+0.4,whittling: December 24 to 26 against 20 to 22 (bigger than 21% of similar periods),20.5,15.0,,
+0.4,fracturing: December 24 to 26 against 20 to 22 (bigger than 61% of similar periods),41.9,8.8,,
+0.4,perfect_exalted: December 24 to 26 against 20 to 22 (bigger than 23% of similar periods),0.3,5.2,,
+0.4,hinekora: December 24 to 26 against 20 to 22 (bigger than 21% of similar periods),58.7,44.6,,
+0.4,perfect_chaos: December 24 to 26 against 20 to 22 (bigger than 58% of similar periods),46.2,14.4,,
+0.4,light: December 24 to 26 against 20 to 22 (bigger than 23% of similar periods),14.6,19.6,,
+0.4,total trade value: December 24 to 26 against 20 to 22 (bigger than 3% of similar periods),25.6,23.8,,
+1.0,exalted: December 24 to 26 against 20 to 22 (bigger than 61% of similar periods),-6.4,-24.4,,
+1.0,mirror: December 24 to 26 against 20 to 22 (bigger than 36% of similar periods),14.6,33.1,,
+1.0,annulment: December 24 to 26 against 20 to 22 (bigger than 27% of similar periods),12.5,6.4,,
+1.0,chaos: December 24 to 26 against 20 to 22 (bigger than 3% of similar periods),5.0,5.6,,
+1.0,whittling: December 24 to 26 against 20 to 22 (bigger than 8% of similar periods),15.5,14.0,,
+1.0,fracturing: December 24 to 26 against 20 to 22 (bigger than 22% of similar periods),31.7,16.6,,
+1.0,perfect_exalted: December 24 to 26 against 20 to 22 (bigger than 42% of similar periods),-3.9,4.5,,
+1.0,hinekora: December 24 to 26 against 20 to 22 (bigger than 97% of similar periods),-9.4,43.0,,
+1.0,perfect_chaos: December 24 to 26 against 20 to 22 (bigger than 31% of similar periods),-0.3,13.1,,
+1.0,light: December 24 to 26 against 20 to 22 (bigger than 36% of similar periods),12.5,19.0,,
+1.0,total trade value: December 24 to 26 against 20 to 22 (bigger than 35% of similar periods),37.8,23.2,,
