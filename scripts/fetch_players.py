@@ -1,4 +1,4 @@
-"""Collect Steam player counts for Path of Exile 2 (app 2694490). Standard library only.
+"""Collect Steam player counts for Path of Exile 1 (app 238960) or 2 (app 2694490). Standard library only.
 
 Safe to re-run: archived pages are cached in data/raw_players, only new data is fetched.
 Sources, in order of preference:
@@ -8,26 +8,31 @@ Sources, in order of preference:
 The Game Census (CC BY 4.0) peaks are kept in their own column as a cross-check only: against SteamCharts
 they run low, on some days by half, so they are never used to fill a gap.
 
-Usage:  python fetch_players.py [--contact "optional name or link"] [--max-seconds N]
+Usage:  python fetch_players.py [--game poe2] [--contact "optional name or link"] [--max-seconds N]
 """
 import argparse, csv, gzip, io, json, re, sys, time, urllib.error, urllib.request
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-APP = 2694490
-START = date(2024, 12, 6)
-LAUNCHES = [date(2024, 12, 6), date(2025, 4, 4), date(2025, 8, 29), date(2025, 12, 12),
-            date(2026, 5, 29), date(2026, 9, 4), date(2026, 12, 11)]
+GAMES = {
+    "poe2": (2694490, "", ["2024-12-06", "2025-04-04", "2025-08-29", "2025-12-12", "2026-05-29", "2026-09-04", "2026-12-11"]),
+    "poe1": (238960, "poe1", ["2022-02-04", "2022-05-13", "2022-08-19", "2022-12-09", "2023-04-07", "2023-08-18", "2023-12-08", "2024-03-29",
+                              "2024-07-26", "2025-06-13", "2025-10-31", "2026-03-06", "2026-07-24", "2026-11-13"])}
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw_players"
 CENSUS = "https://raw.githubusercontent.com/aimaniac555/thegamecensus-data/main/data/ccu-daily-top2000.csv"
 CDX = "https://web.archive.org/cdx/search/cdx?output=txt&fl=timestamp,original&filter=statuscode:200&url="
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--game", choices=GAMES, default="poe2")
 ap.add_argument("--contact", default="")
 ap.add_argument("--max-seconds", type=int, default=0, help="stop fetching after N seconds, keep what was cached")
 args = ap.parse_args()
+APP, SUB, LAUNCHES = GAMES[args.game]
+LAUNCHES = [date.fromisoformat(d) for d in LAUNCHES]
+START = LAUNCHES[0]                 # days before the first launch listed are not looked for
+DATA = ROOT / "data" / SUB
+RAW = DATA / "raw_players"
 UA = "poe2-stat-project/0.1" + (f" (contact: {args.contact})" if args.contact else "")
 T0 = time.time()
 
@@ -98,7 +103,7 @@ def add_chart(b):
 
 
 def add_ranking(b):
-    """Daily player-hours for PoE2, or False if it is not on this page."""
+    """Daily player-hours for the game, or False if it is not on this page."""
     html = b.decode("utf-8", "replace")
     m = re.search(r"spark_%d'\);\s*elem\.datax = (\[.*?\]);\s*elem\.datay = (\[.*?\]);" % APP, html, re.S)
     if not m:
@@ -140,11 +145,11 @@ def main():
         by_day[datetime.fromtimestamp(t, timezone.utc).date()].append(v)
     for f in RAW.glob("rank_*.gz"):
         add_ranking(gzip.decompress(f.read_bytes()))
-    miss_f = RAW / "rank_without_poe2.txt"
+    miss_f = RAW / "rank_without_poe2.txt" if args.game == "poe2" else RAW / "rank_without_poe1.txt"
     miss = set(miss_f.read_text().split()) if miss_f.exists() else set()
     today = datetime.now(timezone.utc).date()
     try:
-        pages = cdx("cdx_top", "steamcharts.com/top&matchType=prefix&from=20241206") + cdx("cdx_home", "steamcharts.com/&from=20241206")
+        pages = cdx("cdx_top", f"steamcharts.com/top&matchType=prefix&from={START:%Y%m%d}") + cdx("cdx_home", f"steamcharts.com/&from={START:%Y%m%d}")
         snaps = []
         for ts, u in pages:
             m = re.search(r"steamcharts\.com(?::80)?/(?:top(?:/p\.(\d+))?)?/?$", u)
@@ -174,7 +179,14 @@ def main():
     except OutOfTime:
         done = False
 
-    out = ROOT / "data"
+    out = DATA
+    b = get(f"https://steamcharts.com/app/{APP}") if done else None
+    if b:                           # monthly averages and peaks since the game appeared on Steam
+        rows = re.findall(r'month-cell[^>]*>\s*([A-Z][a-z]+ \d{4})\s*</td>\s*<td[^>]*>([\d.,]+)</td>.*?<td class="right num">([\d,]+)</td>', b.decode("utf-8", "replace"), re.S)
+        with open(out / "players_monthly.csv", "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["month", "average", "peak"])
+            for m, a, p in reversed(rows):
+                w.writerow([f"{datetime.strptime(m, '%B %Y'):%Y-%m}", a.replace(",", ""), p.replace(",", "")])
     with open(out / "players_hourly.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["utc_time", "players"])
         for t in sorted(hourly):

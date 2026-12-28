@@ -1,25 +1,30 @@
-"""Download GGG's hourly Path of Exile 2 currency exchange history. Standard library only.
+"""Download GGG's hourly currency exchange history for Path of Exile 1 or 2. Standard library only.
 
 One compressed file per hour, saved exactly as GGG returns it. Safe to stop (Ctrl+C) and re-run:
 hours already on disk are skipped, so a later run only fetches what is new.
 
-Usage:  python fetch_exchange.py [--out C:/Dev/poe2-data] [--delay 0.5] [--limit N] [--contact "optional"]
+Usage:  python fetch_exchange.py [--game poe2] [--workers 1] [--out C:/Dev/poe2-data] [--delay 0.5] [--limit N] [--contact "optional"]
 """
 import argparse, gzip, json, os, shutil, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-URL = "https://web.poecdn.com/api/currency-exchange/poe2/"
-FIRST = 1733515200              # 2024-12-06 20:00 UTC, first hour in the feed
+FEED = "https://web.poecdn.com/api/currency-exchange/"
+GAMES = {"poe2": (FEED + "poe2/", 1733515200, ""),        # first hour in the feed: 2024-12-06 20:00 UTC
+         "poe1": (FEED, 1722024000, "poe1")}              # first hour in the feed: 2024-07-26 20:00 UTC, the 3.25 launch
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--game", choices=GAMES, default="poe2")
+ap.add_argument("--workers", type=int, default=1, help="downloads at the same time, at most 4")
 ap.add_argument("--out", default="C:/Dev/poe2-data", help="keep this outside OneDrive")
 ap.add_argument("--delay", type=float, default=0.5, help="seconds between requests")
 ap.add_argument("--limit", type=int, default=0, help="stop after N downloads (for testing)")
 ap.add_argument("--contact", default="")
 args = ap.parse_args()
+URL, FIRST, SUB = GAMES[args.game]
 UA = "poe2-stat-project/0.1" + (f" (contact: {args.contact})" if args.contact else "")
-OUT = Path(args.out) / "raw_exchange"
+OUT = Path(args.out) / SUB / "raw_exchange"
 
 
 def path_for(t):
@@ -74,9 +79,27 @@ def main():
     print(f"{len(todo):,} hours to download, roughly {len(todo) * (args.delay + 0.5) / 3600:.1f} hours")
     n = size = bad = skipped = 0
     t0 = time.time()
-    for t in todo:
+    if args.limit:
+        todo = todo[:args.limit]
+
+    def job(t):
         try:
-            b, j = fetch(t)
+            return fetch(t)
+        except Failed as e:
+            return e
+        finally:
+            time.sleep(args.delay)
+
+    def results():                              # hands back hours in order, a few hundred at a time
+        with ThreadPoolExecutor(max(1, min(4, args.workers))) as pool:
+            for i in range(0, len(todo), 200):
+                yield from zip(todo[i:i + 200], pool.map(job, todo[i:i + 200]))
+
+    for t, got in results():
+        try:
+            if isinstance(got, Failed):
+                raise got
+            b, j = got
             bad = 0
         except Failed as e:                     # leave it out; the next run tries it again
             bad += 1
@@ -91,7 +114,6 @@ def main():
                 break
             with open(OUT / "hours_without_data.txt", "a") as g:      # a hole in the middle: note it, move on
                 g.write(f"{datetime.fromtimestamp(t, timezone.utc):%Y-%m-%d %H:00}\n")
-            time.sleep(args.delay)
             continue
         f = path_for(t)
         f.parent.mkdir(exist_ok=True)
@@ -106,7 +128,6 @@ def main():
                   f"{size / 1e6:.0f} MB  about {left:.1f} h left", flush=True)
         if args.limit and n >= args.limit:
             break
-        time.sleep(args.delay)
     print(f"Downloaded {n:,} files, {size / 1e6:.1f} MB this run.")
     if skipped:
         print(f"{skipped} hours were skipped. Re-run to fetch them.")
