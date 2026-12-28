@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 </head>
 <body data-src="../data/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -32,6 +32,7 @@
 <section aria-label="Two years of players" style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
 <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">Every league is a wave</h2>
 <p style="margin: 14px 0 0; color: #cfccd0; max-width: 68ch">Each jump below is a new league. People arrive for the opening weekend, play for a few weeks, leave and come back for the next one. The studio, Grinding Gear Games (GGG), <a href="players.html#plan">plans it that way</a>.</p>
+<p class="ax" style="margin: 26px 0 0"><span aria-hidden="true">↑ </span>Average players on Steam each day</p>
 <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); margin-top: 56px">
 <div style="position: relative; height: 380px"><template data-for="grid" data-as="g"><span data-set-style="position: absolute; right: 10px; top: {{ g.top }}; transform: translateY(-50%); font-size: 13px; color: #b5b1b6">{{ g.label }}</span></template></div>
 <div data-on-pointermove="{{ move }}" data-on-pointerdown="{{ move }}" data-on-pointerleave="{{ leave }}" style="position: relative; height: 380px; touch-action: pan-y">
@@ -40,7 +41,7 @@
 <svg role="img" aria-label="Average Steam players per day from December 2024 to December 2026" viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path data-set-d="{{ area }}" fill="#338ced" fill-opacity="0.16"></path><path data-set-d="{{ line }}" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg>
 <template data-if="tip"><div data-set-style="position: absolute; top: 0; bottom: 0; left: {{ tip.x }}; width: 1px; background: #b5b1b6; pointer-events: none"></div><div data-set-style="position: absolute; top: 8px; left: {{ tip.x }}; transform: {{ tip.shift }}; background: #29272b; border: 1px solid #4c494f; border-radius: 6px; padding: 10px 14px; font-size: 14px; pointer-events: none; white-space: nowrap"><div style="font-weight: 600">{{ tip.date }}</div><div>{{ tip.val }}</div><div style="color: #b5b1b6">{{ tip.lg }}</div></div></template>
 </div><span></span>
-<div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: translateX(-50%); white-space: nowrap">{{ t.label }}</span></template></div>
+<div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: translateX(-50%); white-space: nowrap">{{ t.label }}</span></template></div><p class="ax x">Date, with each league launch marked at the top<span aria-hidden="true"> →</span></p>
 </div>
 <p style="margin: 14px 0 0; font-size: 14px; color: #b5b1b6; max-width: 80ch">Average players on Steam, day by day. Gaps are days with no data. The labels mark where each league began.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 36px; margin-top: 36px"><div><h3 style="margin: 0 0 6px; font-size: 16px">League</h3><p style="margin: 0; font-size: 15px; color: #cfccd0">A fresh start for everyone. New characters, an empty economy and usually new content. Most players come for the start of one and leave before it ends.</p></div><div><h3 style="margin: 0 0 6px; font-size: 16px">Average players</h3><p style="margin: 0; font-size: 15px; color: #cfccd0">How many people were in the game at a typical moment that day on Steam. It is lower than the number who played at some point.</p></div><div><h3 style="margin: 0 0 6px; font-size: 16px">Divine and Exalted Orbs</h3><p style="margin: 0; font-size: 15px; color: #cfccd0">Path of Exile 2 has no gold-style money for trading between players. They pay each other in crafting items. The Divine Orb is the main one for big purchases, so we price everything in it.</p></div><div><h3 style="margin: 0 0 6px; font-size: 16px">Softcore and hardcore</h3><p style="margin: 0; font-size: 15px; color: #cfccd0">In hardcore, a character that dies leaves the league. Each mode has its own market, and hardcore's is much smaller.</p></div></div>
@@ -61,7 +62,7 @@
 <footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js"></script>
+<script src="../assets/app.js?v=2"></script>
 <script>
 class Component extends Page {
   constructor() { super(); this.state = Object.assign({ d: null }, { i: null }); }

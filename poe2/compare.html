@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 </head>
 <body data-src="../data/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -48,6 +48,7 @@
 <div style="flex: 999 1 600px; min-width: 0">
 <h2 style="margin: 0 0 14px; font-size: 18px; font-weight: 600">{{ title }}</h2>
 <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr)">
+<p class="ax"><span aria-hidden="true">↑ </span>{{ title }}</p>
 <div style="position: relative; height: 400px"><template data-for="grid" data-as="g"><span data-set-style="position: absolute; right: 10px; top: {{ g.top }}; transform: translateY(-50%); font-size: 13px; color: #b5b1b6">{{ g.label }}</span></template></div>
 <div data-on-pointermove="{{ move }}" data-on-pointerdown="{{ move }}" data-on-pointerleave="{{ leave }}" style="position: relative; height: 400px; touch-action: pan-y">
 <template data-for="grid" data-as="g"><div data-set-style="position: absolute; left: 0; right: 0; top: {{ g.top }}; height: 1px; background: #343236"></div></template>
@@ -62,7 +63,7 @@
 </template>
 </div>
 <span></span>
-<div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: {{ t.shift }}; white-space: nowrap">{{ t.label }}</span></template></div>
+<div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: {{ t.shift }}; white-space: nowrap">{{ t.label }}</span></template></div><p class="ax x">Days since launch<span aria-hidden="true"> →</span></p>
 </div>
 <p style="margin: 14px 0 0; font-size: 14px; color: #b5b1b6; min-height: 22px">{{ note }}</p>
 <details class="how" style="margin-top: 8px"><summary><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b5b1b6; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">?</span>How this is calculated</summary><div style="padding: 16px 18px 8px; background: #302d33; border-radius: 6px; font-size: 15px; max-width: 84ch; font-variant-numeric: tabular-nums"><p style="margin: 0 0 10px">{{ how }}</p><p style="margin: 0 0 10px"><a href="methods.html">See every formula</a></p></div></details>
@@ -97,7 +98,7 @@
 <footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js"></script>
+<script src="../assets/app.js?v=2"></script>
 <script>
 class Component extends Page {
   constructor() { super(); this.state = { d: null, a: '0.3', b: '0.2', m: 'ex', md: 's', day: null }; }
@@ -139,7 +140,7 @@ class Component extends Page {
       grid: k.g.map((v) => ({ top: Y(v) / 10 + '%', label: m === 'n' ? (v ? v / 1000 + 'K' : '0') : m === 's' ? v + '%' : this.lab(v) })),
       ticks: [0, 30, 60, 90, 120].map((i) => ({ x: X(i) / 10 + '%', label: i ? 'Day ' + i : 'Launch', shift: i ? 'translateX(-50%)' : 'none' })),
       others: V.filter((v) => v !== a && v !== b).map((v) => path(series(v))).join(' ').trim() || 'M0 0', pa: path(sa) || 'M0 0', pb: path(sb) || 'M0 0',
-      note: none.length ? k.name + ' has no price in ' + none.join(' or ') + ': it either didn\'t exist or was traded too little.' : 'Grey lines are the other leagues. A break in a line means no data for those days.',
+      note: (k.log ? 'On a log scale, the same step up is always the same percentage rise. ' : '') + (none.length ? k.name + ' has no price in ' + none.join(' or ') + ': it either didn\'t exist or was traded too little.' : 'Grey lines are the other leagues. A break in a line means no data for those days.'),
       rows: ['Opening weekend average', 'First full week average', 'Half had moved on by', 'Still playing in week 5', 'First week against the week before', 'Exalted per Divine, day 32', 'Mirror in Divines, day 32', 'Trade value on day 32, in Divines'].map((q, i) => ({ k: q, a: S[a][i], b: S[b][i] })),
       move: (e) => { const r = e.currentTarget.getBoundingClientRect(); const i = Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left) / r.width * (N - 1)))); if (i !== this.state.day) this.setState({ day: i }); },
       leave: () => this.setState({ day: null })

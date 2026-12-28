@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 </head>
 <body data-src="../data/poe1/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -26,10 +26,10 @@
 <section class="hero"><div class="w"><h1>Path of Exile 1 grew for a decade by bringing players back.</h1><p>Thirteen years of leagues, player counts and prices: what drew people in, how long they stayed, what brought them back, and what their currency was worth.</p></div></section>
 <section class="sec alt" aria-label="Thirteen years"><div class="w">
 <h2>Thirteen years of players</h2>
-<p class="lead">Every spike is a new league. People arrive, play for a few weeks, leave and come back for the next one. GGG <a href="players.html#plan">designs it that way</a>.</p><div style="margin-top: 22px"></div><div class="ch"><div class="y"><template data-for="m.grid" data-as="g"><span data-set-style="{{ g.st }}">{{ g.label }}</span></template></div>
+<p class="lead">Every spike is a new league. People arrive, play for a few weeks, leave and come back for the next one. GGG <a href="players.html#plan">designs it that way</a>.</p><div style="margin-top: 22px"></div><div class="ch"><p class="ax"><span aria-hidden="true">↑ </span>Average players on Steam each month</p><div class="y"><template data-for="m.grid" data-as="g"><span data-set-style="{{ g.st }}">{{ g.label }}</span></template></div>
 <div class="p" data-on-pointermove="{{ hm.move }}" data-on-pointerdown="{{ hm.move }}" data-on-pointerleave="{{ hm.leave }}"><template data-for="m.grid" data-as="g"><div class="g" data-set-style="{{ g.st }}"></div></template><div role="img" aria-label="Monthly average Steam players since October 2013"><template data-for="m.lines" data-as="l"><svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path data-set-d="{{ l.d }}" data-set-stroke="{{ l.c }}" data-set-stroke-width="{{ l.w }}"></path></svg></template></div>
 <template data-if="m.tip"><div class="v" data-set-style="{{ m.tip.line }}"></div><div class="tip" data-set-style="{{ m.tip.st }}"><b>{{ m.tip.head }}</b><template data-for="m.tip.rows" data-as="r"><div><i data-set-style="{{ r.st }}"></i><strong>{{ r.v }}</strong><span>{{ r.n }}</span></div></template></div></template></div>
-<div class="ticks"><template data-for="m.ticks" data-as="t"><span data-set-style="{{ t.st }}">{{ t.label }}</span></template></div></div><p class="note">Monthly average players on Steam. December 2026 isn't over, so it isn't shown.</p><div class="cards"><div><h3>Up five times by 2023</h3><p>The yearly average rose from about 6,000 players in 2014 to 33,000 in 2023. In 2025 and 2026, with Path of Exile 2 running beside it, it was about 21,000.</p></div><div><h3>The biggest launch</h3><p>3.25 Settlers of Kalguur averaged 145,342 players on its opening weekend in July 2024, the most of any league.</p></div><div><h3>The latest one</h3><p>3.30 Covens of Umbra opened with 88,757. That is the smallest opening since late 2022.</p></div></div>
+<div class="ticks"><template data-for="m.ticks" data-as="t"><span data-set-style="{{ t.st }}">{{ t.label }}</span></template></div><p class="ax x">Date<span aria-hidden="true"> →</span></p></div><p class="note">Monthly average players on Steam. December 2026 isn't over, so it isn't shown.</p><div class="cards"><div><h3>Up five times by 2023</h3><p>The yearly average rose from about 6,000 players in 2014 to 33,000 in 2023. In 2025 and 2026, with Path of Exile 2 running beside it, it was about 21,000.</p></div><div><h3>The biggest launch</h3><p>3.25 Settlers of Kalguur averaged 145,342 players on its opening weekend in July 2024, the most of any league.</p></div><div><h3>The latest one</h3><p>3.30 Covens of Umbra opened with 88,757. That is the smallest opening since late 2022.</p></div></div>
 </div></section>
 <section class="sec" aria-label="What we found"><div class="w">
 <h2>What the numbers say</h2>
@@ -42,7 +42,7 @@
 <footer class="foot"><div class="w"><p>Data to December 27, 2026. Player counts are Steam only, from SteamCharts, live and archived, and an <a href="https://doi.org/10.17632/ycy3sy3vj2.1">open dataset</a> by Wannigamage and others (CC BY 4.0). Prices come from Grinding Gear Games' public currency exchange feed, and before 3.25 from <a href="https://poe.ninja/">poe.ninja</a> (CC BY-SA 3.0).</p><p>The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js"></script>
+<script src="../assets/app.js?v=2"></script>
 <script>
 const CN = { ex: 'Exalted Orb', ch: 'Chaos Orb', ann: 'Orb of Annulment', fra: 'Fracturing Orb', val: "Valdo's Puzzle Box", msh: 'Mirror Shard', apo: 'The Apothecary', hin: "Hinekora's Lock", hou: 'House of Mirrors', mir: 'Mirror of Kalandra', div: 'Divine Orb', hh: 'Headhunter', vol: 'Trade value' };
 const SHORT = { ex: 'Exalted', ch: 'Chaos', ann: 'Annulment', fra: 'Fracturing', val: "Valdo's Box", msh: 'Mirror Shard', apo: 'The Apothecary', hin: "Hinekora's Lock", hou: 'House of Mirrors', mir: 'Mirror', div: 'Divine', hh: 'Headhunter', vol: 'Trade value' };

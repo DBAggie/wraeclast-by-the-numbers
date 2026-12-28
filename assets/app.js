@@ -74,6 +74,36 @@ function start(Component, link, allowed) {
     .catch(() => { const p = document.createElement('p'); p.className = 'load-error'; p.setAttribute('role', 'alert'); p.textContent = "The charts couldn't load. Refresh the page to try again."; document.getElementById('app').prepend(p); });
 }
 
+/* What a launch or patch did to the player count, shown in one of three ways. Each entry is { t, s, c, q }: title, subtitle, color
+   and [change %, usual %, lowest and highest % in other leagues, players before, players after]. */
+const IMPACT = {
+  a: ['Players', 'Bar length is average players on Steam over seven days, starting at zero. Each box has its own scale, so compare bars inside a box and read the numbers across boxes.'],
+  b: ['Out of 10', 'Each figure stands for a tenth of the players from the week before. Colored figures were still playing a week later, and grey ones weren\u2019t. It counts how many were playing, not which people.'],
+  c: ['Size of drop', 'Bar length is the share of players lost in a week, from 0% to 100%. A full bar would mean everyone left.'],
+};
+function impact(page, entries, view) {
+  const n0 = (x) => Math.round(x).toLocaleString('en-US'), to100 = (x) => Math.round(x / 100) * 100, GREY = '#8a868d';
+  const times = (r) => r < 0.28 ? 'About a fifth of' : r < 0.42 ? 'About a third of' : r < 0.6 ? 'About half' : r < 0.7 ? 'About two-thirds of' : r < 0.77 ? 'About three-quarters of' : r < 0.87 ? 'About four-fifths of' : r < 1.15 ? 'About the same as' : r < 1.3 ? 'A little more than' : r < 1.7 ? 'About one and a half times' : r < 1.95 ? 'Almost twice' : r < 2.5 ? 'About twice' : 'About ' + (['', '', '', 'three', 'four', 'five'][Math.round(r)] || Math.round(r)) + ' times';
+  return { views: Object.keys(IMPACT).map((k) => ({ name: IMPACT[k][0], on: k === view ? 'true' : 'false', pick: () => page.setState({ iv: k }) })), cap: IMPACT[view][1], list: entries.map((e) => {
+    const [ch, us, lo, hi, was, now] = e.q, known = us != null, o = { t: e.t, s: e.s, a: null, b: null };
+    if (view === 'b') {
+      const ten = (x) => Math.max(0, Math.min(10, Math.round(10 + x / 10))), men = (n, c) => Array.from({ length: 10 }, (_, i) => ({ st: 'color:' + (i < n ? c : '#454148') })), k = ten(ch), u = known ? ten(us) : null;
+      o.b = [{ n: 'What happened', p: men(k, e.c), t: k + ' in 10' }].concat(known ? [{ n: 'A normal week', p: men(u, '#c9c5ca'), t: u + ' in 10' }] : []);
+      o.p = !known ? '' : k === u ? 'The same as in a normal week.' : Math.abs(u - k) + (k < u ? ' fewer' : ' more') + ' in every 10 than in a normal week.';
+    } else if (view === 'c') {
+      const bar = (x, c) => 'width:' + Math.max(0, -x) + '%;background:' + c, say = (x) => x > 0 ? 'Gained ' + Math.round(x) + '%' : 'Lost ' + Math.round(-x) + '%';
+      o.a = [{ n: 'What happened', st: bar(ch, e.c), t: say(ch) }].concat(known ? [{ n: 'A normal week', st: bar(us, '#c9c5ca'), t: say(us) }] : []); o.track = 'track';
+      o.p = !known ? '' : ch > 0 ? 'The count rose, when it normally falls.' : times(ch / us) + ' the normal drop.';
+    } else {
+      const ex = known ? to100(was * (1 + us / 100)) : null, mx = Math.max(was, now, ex || 0), bar = (x, c) => 'width:' + 100 * x / mx + '%;background:' + c, gap = known ? now - ex : 0;
+      o.a = [{ n: 'The week before', st: bar(was, GREY), t: n0(was) }].concat(known ? [{ n: 'Expected a week later', st: bar(ex, '#c9c5ca'), t: n0(ex) }] : [], [{ n: 'What happened', st: bar(now, e.c), t: n0(now) }]);
+      o.p = !known ? '' : 'About ' + n0(Math.max(100, to100(Math.abs(gap)))) + (gap < 0 ? ' fewer' : ' more') + ' players than expected.';
+    }
+    o.r = !known ? 'No other league ran this long, so we can\u2019t say what was normal.' : ch < lo ? 'No other league fell this much at the same age.' : ch > hi ? (ch > 0 ? 'Every other league lost players at the same age.' : 'Every other league fell more at the same age.') : 'Other leagues have moved by as much at the same age.';
+    return o;
+  }) };
+}
+
 /* Helpers for the comparison and Path of Exile 1 pages. */
 class Tools extends Page {
   constructor(state) { super(); this.state = Object.assign({ d: null }, state); }
@@ -100,5 +130,4 @@ class Tools extends Page {
   }
   hover(key, n) { return { move: (e) => { const r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))); if (i !== this.state[key]) this.setState({ [key]: i }); }, leave: () => this.setState({ [key]: null }) }; }
   days(n) { const st = n > 100 ? 30 : n > 45 ? 20 : 7, t = []; for (let k = 0; k < n; k += st) t.push([k, k ? 'Day ' + k : 'Launch']); return t; }
-  dots(e, lo, hi) { const x = (v) => 100 * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) + '%'; return e.map((q) => ({ t: q.t, s: q.s, v: this.sg(q.x), u: q.u == null ? 'nothing to compare with' : 'usual ' + this.sg(q.u), r: q.u == null ? 'display:none' : 'left:' + x(q.a) + ';width:calc(' + x(q.b) + ' - ' + x(q.a) + ')', m: q.u == null ? 'display:none' : 'left:' + x(q.u), d: 'left:' + x(q.x) + ';background:' + (q.c || '#338ced') })); }
 }

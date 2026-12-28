@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 </head>
 <body data-src="../data/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -50,7 +50,7 @@
 <h2 style="margin: 0; font-size: 18px; font-weight: 600">Average players</h2>
 <div style="display: flex; gap: 8px"><template data-for="ranges" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 15px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.v }}</button></template></div>
 </div>
-<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); margin-top: 76px">
+<p class="ax" style="margin: 18px 0 0"><span aria-hidden="true">↑ </span>Average players on Steam each day</p><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); margin-top: 60px">
 <div style="position: relative; height: 260px"><template data-for="g1" data-as="g"><span data-set-style="position: absolute; right: 10px; top: {{ g.top }}; transform: translateY(-50%); font-size: 13px; color: #b5b1b6">{{ g.label }}</span></template></div>
 <div data-on-pointermove="{{ move }}" data-on-pointerdown="{{ move }}" data-on-pointerleave="{{ leave }}" style="position: relative; height: 260px; touch-action: pan-y">
 <template data-for="g1" data-as="g"><div data-set-style="position: absolute; left: 0; right: 0; top: {{ g.top }}; height: 1px; background: #343236"></div></template>
@@ -59,6 +59,7 @@
 <template data-if="tip"><div data-set-style="position: absolute; top: 0; bottom: 0; left: {{ tip.x }}; width: 1px; background: #eceaea; pointer-events: none"></div>
 <div data-set-style="position: absolute; top: 8px; left: {{ tip.x }}; transform: {{ tip.shift }}; background: #29272b; border: 1px solid #4c494f; border-radius: 6px; padding: 10px 14px; font-size: 14px; white-space: nowrap; pointer-events: none"><div style="font-weight: 600">{{ tip.head }}</div><div><strong>{{ tip.p }}</strong> <span style="color: #b5b1b6">players</span></div><div><strong>{{ tip.e }}</strong> <span style="color: #b5b1b6">{{ cur }}</span></div></div></template>
 </div>
+<span></span><div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: {{ t.shift }}; white-space: nowrap">{{ t.label }}</span></template></div><p class="ax x">Days since launch<span aria-hidden="true"> →</span></p>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; margin-top: 32px">
@@ -66,7 +67,7 @@
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><template data-for="curs" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 15px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.v }}</button></template></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><template data-for="modes" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.name }}</button></template></div>
-<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); margin-top: 20px">
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); margin-top: 20px"><p class="ax"><span aria-hidden="true">↑ </span>{{ cur }}</p>
 <div style="position: relative; height: 240px"><template data-for="g2" data-as="g"><span data-set-style="position: absolute; right: 10px; top: {{ g.top }}; transform: translateY(-50%); font-size: 13px; color: #b5b1b6">{{ g.label }}</span></template></div>
 <div data-on-pointermove="{{ move }}" data-on-pointerdown="{{ move }}" data-on-pointerleave="{{ leave }}" style="position: relative; height: 240px; touch-action: pan-y">
 <template data-for="g2" data-as="g"><div data-set-style="position: absolute; left: 0; right: 0; top: {{ g.top }}; height: 1px; background: #343236"></div></template>
@@ -76,7 +77,7 @@
 <template data-if="tip"><div data-set-style="position: absolute; top: 0; bottom: 0; left: {{ tip.x }}; width: 1px; background: #eceaea; pointer-events: none"></div></template>
 </div>
 <span></span>
-<div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: {{ t.shift }}; white-space: nowrap">{{ t.label }}</span></template></div>
+<div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: {{ t.shift }}; white-space: nowrap">{{ t.label }}</span></template></div><p class="ax x">Days since launch<span aria-hidden="true"> →</span></p>
 </div>
 <p style="margin: 14px 0 0; font-size: 14px; color: #b5b1b6">{{ L.note }}</p>
 <details class="how" style="margin-top: 10px"><summary><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b5b1b6; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">?</span>How this is calculated</summary><div style="padding: 16px 18px 8px; background: #302d33; border-radius: 6px; font-size: 15px; max-width: 84ch; font-variant-numeric: tabular-nums"><p style="margin: 0 0 10px"><strong>Average players:</strong> the day's hourly Steam readings added up, divided by how many there are.</p><p style="margin: 0 0 10px"><strong>Price</strong> is all of the currency traded that day ÷ what was paid for it, in Divines. It counts trades against Divine, Exalted and Chaos Orbs, converting the last two at that day's own rates.</p><p style="margin: 0 0 10px"><strong>Event markers</strong> sit at the exact time GGG posted the change.</p><p style="margin: 0 0 10px"><a href="methods.html">See every formula</a></p></div></details>
@@ -103,7 +104,7 @@
 <footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js"></script>
+<script src="../assets/app.js?v=2"></script>
 <script>
 class Component extends Page {
   constructor() { super(); this.state = { d: null, v: '0.4', c: 'ex', md: 's', full: false, i: null }; }

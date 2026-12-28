@@ -1,7 +1,7 @@
 @font-face{font-family:'Marcellus';src:url(marcellus.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
 /* column widths that change on phones */
-:root{--two:span 2;--row:minmax(150px,240px) minmax(0,1fr) 90px;--row-wide:minmax(150px,240px) minmax(0,1fr) 190px;--row-rank:minmax(150px,300px) minmax(0,1fr) 150px;--row-bar:150px minmax(0,1fr) 70px;--row-dot:minmax(0,1fr) 150px;color-scheme:dark}
+:root{--two:span 2;--row:minmax(150px,240px) minmax(0,1fr) 90px;--row-wide:minmax(150px,240px) minmax(0,1fr) 190px;--row-rank:minmax(150px,300px) minmax(0,1fr) 150px;--row-bar:150px minmax(0,1fr) 70px;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#1a191b;color:#eceaea;font-family:'Instrument Sans',system-ui,sans-serif}
@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .f span:first-child{border-bottom:1px solid #eceaea;padding:0 6px 2px}
 .f span:last-child{padding:2px 6px 0}
 @media (max-width:720px){
-  :root{--two:auto;--row:104px minmax(0,1fr) 62px;--row-wide:88px minmax(0,1fr) 104px;--row-rank:124px minmax(0,1fr) 72px;--row-bar:104px minmax(0,1fr) 54px;--row-dot:minmax(0,1fr) 104px}
+  :root{--two:auto;--row:104px minmax(0,1fr) 62px;--row-wide:88px minmax(0,1fr) 104px;--row-rank:124px minmax(0,1fr) 72px;--row-bar:104px minmax(0,1fr) 54px}
   .t{min-width:620px}
   .wide::before{content:'Swipe the table sideways to see more';position:sticky;left:0;display:block;width:max-content;font-size:13px;color:#b5b1b6;padding-bottom:4px}
   .t th:first-child{position:sticky;left:0;z-index:1;background:var(--bg,#1a191b);max-width:118px;padding-left:0}
@@ -42,7 +42,9 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .sw a+a{margin-left:-2px}
 .sw a:first-child{border-radius:5px 0 0 5px}.sw a:last-child{border-radius:0 5px 5px 0}
 .sw a:hover{color:#fff}
-.sw a[aria-current]{color:#fff;border-color:#4cbf87;background:#1d252c;box-shadow:0 0 9px rgba(76,191,135,.5);position:relative}
+.sw button{display:flex;align-items:center;min-height:44px;padding:0 15px;border:2px solid #39434c;background:transparent;font:700 15px 'Instrument Sans',sans-serif;color:#a9b2ba;white-space:nowrap;cursor:pointer}
+.sw button+button{margin-left:-2px}.sw button:first-of-type{border-radius:5px 0 0 5px}.sw button:last-of-type{border-radius:0 5px 5px 0}.sw button:hover{color:#fff}
+.sw button[aria-pressed=true],.sw a[aria-current]{color:#fff;border-color:#4cbf87;background:#1d252c;box-shadow:0 0 9px rgba(76,191,135,.5);position:relative}
 
 /* shared layout for the comparison and Path of Exile 1 pages */
 .top{padding:20px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;background:#5c1518}
@@ -73,12 +75,19 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .ch .v{position:absolute;top:0;bottom:0;width:1px;background:#b5b1b6;pointer-events:none}
 .ch .tip{position:absolute;top:8px;background:#29272b;border:1px solid #4c494f;border-radius:6px;padding:10px 14px;font-size:14px;pointer-events:none;white-space:nowrap;z-index:2}
 .ch .tip div{display:flex;gap:8px;align-items:center}.ch .tip i{width:12px;height:4px;border-radius:2px}.ch .tip b{font-weight:600}
+/* axis titles: what a chart counts and what runs along it */
+.ax{grid-column:1/-1;margin:0 0 16px;font-size:14px;color:#cfccd0}
+.mk .ax:first-child{margin-bottom:36px}.ax.x{margin:2px 0 0;text-align:center;padding-left:56px}
+.cap{margin:18px 0 0;font-size:14px;color:#cfccd0;max-width:80ch}.cap+.rows{margin-top:12px}
 .rows{display:flex;flex-direction:column;gap:8px;margin-top:20px;max-width:940px}
 .row{display:grid;grid-template-columns:var(--row);gap:14px;align-items:center}.row i{height:18px;border-radius:0 4px 4px 0}.row strong{font-variant-numeric:tabular-nums}
-.dot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px;align-items:center;padding:9px 0;border-top:1px solid #3a383e}
-.dot>div:first-child div{font-size:14px;color:#b5b1b6}.dot>div:last-child{grid-column:var(--two);min-width:0;display:grid;grid-template-columns:var(--row-dot);gap:16px;align-items:center}
-.dot .a{position:relative;height:22px}.dot .a i{position:absolute}.dot .a i:nth-child(1){top:6px;height:10px;background:#4c494f;border-radius:5px}.dot .a i:nth-child(2){top:3px;width:3px;height:16px;margin-left:-1px;background:#eceaea}.dot .a i:nth-child(3){top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--bg,#1a191b)}
-.dot small{font-size:15px;color:#b5b1b6}
+/* one box per launch: before, expected and after */
+.imp{margin-top:18px}.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px;margin-top:20px}
+.ic{padding:18px 0 20px;border-top:1px solid #46434a}.ic h4{margin:0;font-size:17px;font-weight:600}.ic p{margin:2px 0 0;font-size:15px;color:#cfccd0}.ic .s{font-size:14px;color:#b5b1b6;margin-bottom:12px}.ic .r{color:#b5b1b6}
+.ir{display:grid;grid-template-columns:158px minmax(0,1fr) 76px;gap:12px;align-items:center;margin-bottom:8px;font-size:15px}.ir strong{text-align:right;font-variant-numeric:tabular-nums}
+.ir i{display:block;height:18px;border-radius:0 4px 4px 0;min-width:2px}.ir>.track{background:#343138;border-radius:0 4px 4px 0}
+.ir .m10{display:flex;gap:3px;max-width:300px}.ir .m10 svg{flex:1 1 0;min-width:0;height:30px;fill:currentColor}
+.ir+p{margin-top:12px}
 .qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 40px;padding:24px 0;border-top:1px solid #46434a}.qa h3{margin:0;font-size:20px;line-height:1.3;font-weight:600}
 .qa>div{grid-column:var(--two);min-width:0}.qa .s{margin:0;font-size:20px;line-height:1.35}.qa p{margin:8px 0 0;color:#cfccd0;max-width:66ch}.qa .s{color:#eceaea}
 .wide{overflow-x:auto;margin-top:22px}
@@ -92,3 +101,5 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .ch path{stroke-linecap:round}
 .row>span{font-variant-numeric:tabular-nums}
 @media (max-width:720px){.ch .tip{white-space:normal;max-width:138px;font-size:13px;padding:8px 10px}.ch .tip div{align-items:baseline;flex-wrap:wrap;gap:0 6px}}
+@media (max-width:720px){.ir{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;margin-bottom:10px}.ir>:nth-child(2){grid-row:2;grid-column:1/-1}.ax.x{padding-left:0}}
+@media (max-width:400px){.sw button{padding:0 12px}}

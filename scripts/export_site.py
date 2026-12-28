@@ -51,8 +51,14 @@ volat = defaultdict(lambda: defaultdict(dict))
 for r in read("economy_summary.csv"):
     if r["volatility_pct_days7_60"]: volat[r["league"]][r["mode"][0]][K[r["currency"]]] = round(float(r["volatility_pct_days7_60"]), 1)
 corr = [[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv")]
+story = json.load(open(D / "story.json", encoding="utf-8"))
+def around(day):                                           # average players in the 7 days before and the 7 days after an event
+    m = lambda s: [avg.get(date.fromisoformat(day) + timedelta(s * i)) for i in range(1, 8)]
+    b, c = m(-1), m(1); return [round(sum(b) / 7), round(sum(c) / 7)] if all(b) and all(c) else [None, None]
+for e in story["events"].values():
+    if e["players"]: e["players"] = e["players"][:4] + around(e["date"])
 out = D / "site_data.json"
-out.write_text(json.dumps(dict(players_to=str(last), leagues=leagues, eco=eco, vol=vol, share=share, volat=volat, corr=corr, story=json.load(open(D / "story.json", encoding="utf-8")), hol=json.load(open(D / "holidays.json", encoding="utf-8")), back=json.load(open(D / "returns.json", encoding="utf-8"))["poe2"]), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+out.write_text(json.dumps(dict(players_to=str(last), leagues=leagues, eco=eco, vol=vol, share=share, volat=volat, corr=corr, story=story, hol=json.load(open(D / "holidays.json", encoding="utf-8")), back=json.load(open(D / "returns.json", encoding="utf-8"))["poe2"]), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print(f"{out} written, {out.stat().st_size / 1000:.0f} KB")
 if __name__ == "__main__":
     for l in leagues: print(l["v"], l["days"], "prev", l["prev"], "gain", round(l["ret"]["settled"]["w1"] / l["prev"], 1) if l["prev"] else None)

@@ -15,6 +15,11 @@ story, long = clean(story), clean(long)
 for q in json.load(open(ROOT / "data" / "compare.json", encoding="utf-8"))["overlap"]:   # Path of Exile 2 launches: the same figures as the comparison page
     for e in story["events"].values():
         if q["hit"] == "poe1" and q["date"] == e["date"]: e["players"] = [q["change"], q["usual"], q["lo"], q["hi"]] if q["change"] is not None else None
+def around(day):                                                          # average players in the 7 days before and the 7 days after an event
+    m = lambda s: [avg.get(date.fromisoformat(day) + T(s * i)) for i in range(1, 8)]
+    b, c = m(-1), m(1); return [round(sum(b) / 7), round(sum(c) / 7)] if all(b) and all(c) else [None, None]
+for e in story["events"].values():
+    if e["players"]: e["players"] = e["players"][:4] + around(e["date"])
 FULL = {"3.25": "Settlers of Kalguur", "3.26": "Mercenaries of Trarthus", "3.27": "Keepers of the Flame", "3.29": "Curse of the Allflame", "3.30": "Covens of Umbra"}
 feed = {v for v, *_ in feed_leagues(POE1)}; events = read("events.csv"); leagues = []; g4 = lambda x: float(f"{x:.4g}")
 ret = defaultdict(dict)
