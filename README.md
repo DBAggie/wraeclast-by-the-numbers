@@ -91,8 +91,8 @@ Each formula and the reason for it is on the site's Methods pages.
 `data/compare_launches.csv`, `compare_overlap.csv` and `compare_economy.csv` hold the comparison of the two games.
 `data/returns.json` holds each launch next to the one before it, how full each league was at its end, and the weeks between launches.
 
-GGG designs its leagues for people to play a few weeks, leave and come back for the next launch, so the site judges a league by the next
-opening and treats how fast it empties as a description. Sources: Chris Wilson's GDC 2019 talk (https://youtu.be/pM_5S55jUzk) and
+GGG designs its leagues for people to play a few weeks, leave and come back for the next launch. The site looks at how many return, and at how
+long they stayed next to the leagues around it. Staying power is read as a sign of satisfaction and never as proof of it. Sources: Chris Wilson's GDC 2019 talk (https://youtu.be/pM_5S55jUzk) and
 Jonathan Rogers in PC Gamer (March 2025).
 
 ## data/players_daily.csv (UTC days)
