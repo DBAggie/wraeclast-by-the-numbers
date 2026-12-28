@@ -4,19 +4,20 @@ Only files not loaded before are read, so re-run it after fetch_exchange.py to a
 Kept: every market with at least one trade, in public leagues. The raw files stay untouched, so
 anything left out here (private leagues, markets without trades) can still be recovered.
 
-Usage:  python build_db.py [--data C:/Dev/poe2-data] [--db PATH] [--max-seconds N]
+Usage:  python build_db.py [--game poe2] [--data C:/Dev/poe2-data] [--db PATH] [--max-seconds N]
 """
 import argparse, time
 from pathlib import Path
 import duckdb
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--game", choices=["poe1", "poe2"], default="poe2")
 ap.add_argument("--data", default="C:/Dev/poe2-data")
-ap.add_argument("--db", default="", help="default: poe2.duckdb inside --data")
+ap.add_argument("--db", default="", help="default: poe1.duckdb or poe2.duckdb inside --data")
 ap.add_argument("--max-seconds", type=int, default=0)
 a = ap.parse_args()
-raw = Path(a.data) / "raw_exchange"
-db = Path(a.db) if a.db else Path(a.data) / "poe2.duckdb"
+raw = Path(a.data) / ("poe1" if a.game == "poe1" else "") / "raw_exchange"
+db = Path(a.db) if a.db else Path(a.data) / f"{a.game}.duckdb"
 t0 = time.time()
 con = duckdb.connect(str(db))
 con.execute("set TimeZone = 'UTC'")      # without this, hours follow the computer's own time zone
@@ -49,7 +50,7 @@ for i in range(0, len(todo), 250):
       where v[a] > 0 and v[b] > 0 and not regexp_matches(league, '\\(PL\\d+\\)')""", [part])
     con.execute("""insert into items select (select coalesce(max(id), 0) from items) + row_number() over (order by path), path
       from (select distinct unnest([a, b]) path from t) where path not in (select path from items)""")
-    con.execute("""insert into trades select h, regexp_replace(league, '^HC ', ''), league like 'HC %' or league = 'Hardcore',
+    con.execute("""insert into trades select h, regexp_replace(league, '^(HC|Hardcore) (.+)$', '\\2'), league like 'HC %' or league like 'Hardcore%',
       x.id, y.id, va, vb, la, lb, ha, hb from t join items x on x.path = t.a join items y on y.path = t.b order by h, league""")
     con.executemany("insert into files values (?)", [(Path(f).name,) for f in part])
     con.execute("commit")
