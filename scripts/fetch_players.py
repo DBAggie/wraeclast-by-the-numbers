@@ -207,6 +207,12 @@ def main():
         if (n := next(filter(known, near), None)) and hours_daily[d] / 24 < 0.85 * level(n) and not hours_daily[d] / 24 >= 0.62 * peak_daily.get(d, 1e9):
             print("  partly counted, left out:", d); del hours_daily[d]
 
+    # SteamCharts sometimes stopped counting for part of a day. The average then falls far below what that day's peak allows, except on launch days, which start late.
+    low = lambda d, r: d in hours_daily and d in peak_daily and hours_daily[d] / 24 < r * peak_daily[d]
+    for d in sorted(hours_daily):
+        if low(d, 0.35) and not any(x in LAUNCHES for x in (d, d + timedelta(1))):
+            for x in [d] + [y for y in (d - timedelta(1), d + timedelta(1)) if low(y, 0.6)]: print("  partly counted, left out:", x); hours_daily.pop(x, None)
+
     out = DATA
     b = get(f"https://steamcharts.com/app/{APP}") if done else None
     if b:                           # monthly averages and peaks since the game appeared on Steam

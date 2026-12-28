@@ -29,14 +29,14 @@ def week(v, i): return full(A[v][i:i + 7]) if i + 7 <= len(A[v]) else None      
 def below(v, base):                                         # day in the middle of the first 7-day average at or below base
     for i in range(1, len(A[v]) - 6):
         w = week(v, i)
-        if w and w <= base: return i + 3
+        if w and w <= base: return i + 3 if i == 1 or week(v, i - 1) else None      # missing days just before: it could have happened earlier
 P = {}
 for v in V:
     x = A[v]; op, w1, st = full(x[1:4]), week(v, 1), week(v, 4)
     P[v] = dict(days=[None if np.isnan(q) else round(q) for q in x[:4]], open=round(op), week=round(w1), settled=round(st) if st else None,
                 sun_mon=round(100 * (x[3] / x[2] - 1)), half_open=below(v, op / 2), half_week=below(v, w1 / 2), half_settled=below(v, st / 2) if st else None, quarter=below(v, op / 4),
                 weeks=[round(q) if (q := week(v, 1 + 7 * k)) else None for k in range(16)],
-                hours68=round(np.nansum(x[1:69]) * 24 / 1e6 * 68 / np.isfinite(x[1:69]).sum(), 1) if len(x) > 68 else None)
+                hours68=round(np.nansum(x[1:69]) * 24 / 1e6 * 68 / np.isfinite(x[1:69]).sum(), 1) if np.isfinite(x[1:69]).sum() >= 60 else None)            # too many missing days would skew the total
 out["players"] = P
 d0 = date(2024, 12, 7) if G["key"] == "poe2" else min(avg)
 out["daily"] = dict(start=str(d0), avg=[round(avg[d]) if (d := d0 + timedelta(i)) in avg else None for i in range((last - d0).days + 1)])

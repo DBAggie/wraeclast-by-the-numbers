@@ -56,7 +56,7 @@ def half_life(s, start, last, n):
     for i in range(start, n):
         m = mean(s, i, i + 6, last)
         if m is not None and m <= base / 2:
-            return i - start
+            return i - start if i == start or mean(s, i - 1, i + 5, last) is not None else None      # missing days just before: it could have happened earlier
     return None
 
 

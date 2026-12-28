@@ -113,9 +113,9 @@ class Component extends Page {
   renderVals() {
     const { d, v, c, md, full, i } = this.state;
     const T = {
-      '0.1': { kicker: '0.1 Early Access launch, December 2024 to April 2025', h: 'The launch that kept its players longest', sub: 'It took 43 days to fall below half of its opening weekend. No later league has lasted more than 22. New endgame content in January held players in, and the Exalted Orb had its sharpest fall in two years in the second week.' },
-      '0.2': { kicker: '0.2 Dawn of the Hunt, April to August 2025', h: 'Half the opening crowd was gone by day 16', sub: 'There was no free weekend to blame. A Ritual exploit was closed on day 4 and the people who abused it were banned. Better loot in May brought a one-day jump of 26%, but the slide carried on.' },
-      '0.3': { kicker: '0.3 Rise of the Abyssal, August to December 2025', h: 'The first free weekend brought 23 times the players', sub: 'The first full week averaged 202,227 players, up from 8,742 in the last week of the league before. They left as fast as in 0.2. A new Path of Exile 1 league in late October made the slide steeper.' },
+      '0.1': { kicker: '0.1 Early Access launch, December 2024 to April 2025', h: 'The longest visit of any league so far', sub: 'It took 43 days to fall below half of its opening weekend. In later leagues it took 22 at most. New endgame content in January brought people back, and the Exalted Orb had its sharpest fall in two years in the second week.' },
+      '0.2': { kicker: '0.2 Dawn of the Hunt, April to August 2025', h: 'Fewer came back, and half had moved on by day 16', sub: 'Its opening weekend was 45% of the original launch\u2019s. A Ritual exploit was closed on day 4 and the people who abused it were banned. Better loot in May brought a one-day jump of 26%.' },
+      '0.3': { kicker: '0.3 Rise of the Abyssal, August to December 2025', h: 'The first free weekend brought 23 times the players', sub: 'The first full week averaged 202,227 players, up from 8,742 in the last week of the league before. Visits were as short as in 0.2. In late October a new Path of Exile 1 league drew many of them over.' },
       '0.4': { kicker: '0.4 Fate of the Vaal, December 2025 to May 2026', h: 'The Divine Orb lost 45% of its Exalted value in five days', sub: 'It fell from 462 to 252 Exalted between December 28 and January 2, while players were farming an exploit in the Vaal temple. The rarest items doubled or tripled at the same time. In hardcore most currencies moved the same way, but the Divine kept gaining on the Exalted.' },
       '0.5': { kicker: '0.5 Runes of Aldur, May to December 2026', h: 'The biggest league between the two launches', sub: 'It opened with 295,327 average players and stayed above half until day 22. Exploits were closed quickly, and the market stayed orderly apart from a wild ride for the Fracturing Orb.' },
       '0.5.5': { kicker: '0.5.5 Forbidden Rites, September to December 2026', h: 'A side event that changed what players trade with', sub: 'Forbidden Rites ran alongside Runes of Aldur. By day 7 it had 92% of their combined softcore trade, and Chaos Orbs had replaced Exalted Orbs for everyday trades. Player counts include both leagues, because Steam doesn\'t separate them.' },
@@ -136,15 +136,15 @@ class Component extends Page {
     const btn = (on, name, pick) => ({ v: name, pick, on: on ? 'true' : 'false', bg: on ? '#4c494f' : 'transparent', line: on ? '#eceaea' : '#6d6a70' });
     const step = n > 100 ? 30 : n > 45 ? 20 : n > 20 ? 7 : 2, ticks = [];
     for (let k = 0; k < n; k += step) ticks.push({ x: X(k) / 10 + '%', label: k ? 'Day ' + k : 'Launch', shift: k ? (k > n * 0.96 ? 'translateX(-100%)' : 'translateX(-50%)') : 'none' });
-    const has = E.some((q) => q != null), K = ['Opening weekend average', 'First full week average', 'Below half of the weekend', 'Left in week 5', 'First week against the week before', 'Exalted per Divine, day 32', 'Mirror in Divines, day 32'];
+    const has = E.some((q) => q != null), K = ['Opening weekend average', 'First full week average', 'Half had moved on by', 'Still playing in week 5', 'First week against the week before', 'Exalted per Divine, day 32', 'Mirror in Divines, day 32'];
     const p32 = (q) => { const x = (d.eco[v][md][q] || [])[32]; return x == null ? (v === '1.0' ? 'Jan 13' : 'No price') : this.num(x); }, nf = (q) => Math.round(q).toLocaleString('en-US');
     const mw = (s, e) => { let t = 0; for (let k = s; k <= e; k++) { if (!l || l.avg[k] == null) return null; t += l.avg[k]; } return t / (e - s + 1); };
     const Z = l ? d.story.players[v] : null, W5 = Z ? Z.weeks[4] : null;
     const calc = !l ? '' : [
       'Opening weekend: (' + nf(Z.days[1]) + ' + ' + nf(Z.days[2]) + ' + ' + nf(Z.days[3]) + ') \u00f7 3 = ' + nf(Z.open) + ' for Saturday, Sunday and Monday.',
       'First full week: seven daily averages, days 1 to 7, added up and divided by 7 = ' + nf(Z.week) + '.',
-      Z.half_open == null ? 'Below half: not reached yet.' : 'Below half: half the weekend is ' + nf(Z.open / 2) + '. The seven days centered on day ' + Z.half_open + ' are the first to average less.',
-      W5 == null ? 'Left in week 5: needs days 29 to 35, which are still to come.' : 'Left in week 5: ' + nf(W5) + ' (days 29 to 35) \u00f7 ' + nf(Z.week) + ' = ' + (100 * W5 / Z.week).toFixed(1) + '%.',
+      Z.half_open == null ? 'Half had moved on: not yet.' : 'Half had moved on: half the weekend is ' + nf(Z.open / 2) + '. The seven days centered on day ' + Z.half_open + ' are the first to average less.',
+      W5 == null ? 'Still playing in week 5: needs days 29 to 35, which are still to come.' : 'Still playing in week 5: ' + nf(W5) + ' (days 29 to 35) \u00f7 ' + nf(Z.week) + ' = ' + (100 * W5 / Z.week).toFixed(1) + '%.',
       l.prev ? 'Against the week before: ' + nf(Z.week) + ' \u00f7 ' + nf(l.prev) + ' (last seven full days before the old league closed) = ' + (Z.week / l.prev).toFixed(1) + ' times.' : 'Against the week before: nothing came before 0.1.'
     ].join('\n');
     const sw = d ? ((d.story.swing[md][c] || {})[v] || []) : [], pr0 = d ? ((c === 'vol' ? d.vol[v][md] : d.eco[v][md][c]) || []) : [];

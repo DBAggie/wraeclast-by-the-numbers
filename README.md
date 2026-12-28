@@ -30,6 +30,7 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/analyze_economy.py     # prices, trade value, volatility, correlations
     python scripts/analyze_story.py       # launches, event impact, volatility by phase, timing, outliers, projections
     python scripts/holidays.py            # Christmas and New Year
+    python scripts/compare_games.py       # data/compare.json and data/returns.json, needs both games analyzed
     python scripts/export_site.py         # data/site_data.json
 
 Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
@@ -88,6 +89,11 @@ Each formula and the reason for it is on the site's Methods pages.
 | players_monthly.csv | SteamCharts monthly averages since October 2013 |
 
 `data/compare_launches.csv`, `compare_overlap.csv` and `compare_economy.csv` hold the comparison of the two games.
+`data/returns.json` holds each launch next to the one before it, how full each league was at its end, and the weeks between launches.
+
+GGG designs its leagues for people to play a few weeks, leave and come back for the next launch, so the site judges a league by the next
+opening and treats how fast it empties as a description. Sources: Chris Wilson's GDC 2019 talk (https://youtu.be/pM_5S55jUzk) and
+Jonathan Rogers in PC Gamer (March 2025).
 
 ## data/players_daily.csv (UTC days)
 
