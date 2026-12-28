@@ -35,3 +35,61 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
   .ticks>span:nth-of-type(even),.ends>span:nth-child(2){display:none}
   .ends{gap:12px}.ends>span:last-child{text-align:right}
 }
+
+/* the switch between the games */
+.sw{display:inline-flex;border-radius:5px;background:#161b20}
+.sw a{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #39434c;font-weight:700;font-size:15px;color:#a9b2ba;text-decoration:none;white-space:nowrap}
+.sw a:first-child{border-radius:5px 0 0 5px;border-right-width:0}
+.sw a:last-child{border-radius:0 5px 5px 0;border-left-width:0}
+.sw a:hover{color:#fff}
+.sw a[aria-current],.sw.none a{border-width:2px}
+.sw a[aria-current]{color:#fff;border-color:#4cbf87;background:#1d252c;box-shadow:0 0 9px rgba(76,191,135,.5);position:relative}
+.sw.none a:first-child{border-right-width:1px}.sw.none a:last-child{border-left-width:1px}.sw.none a{color:#fff}
+
+/* shared layout for the comparison and Path of Exile 1 pages */
+.top{padding:20px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;background:#5c1518}
+.top .brand{font-family:Marcellus,serif;font-size:24px;text-decoration:none;color:#fff}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-left:auto}
+.top nav a{color:#fff;padding:10px 0;text-decoration:none}.top nav a:hover{text-decoration:underline}
+.top nav a[aria-current]{font-weight:600;text-decoration:underline}
+.hero{background:#5c1518;padding:28px max(4vw,16px) 48px}
+.hero h1{margin:0;font-family:Marcellus,serif;font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.06;max-width:25ch;text-wrap:balance}
+.hero p{margin:18px 0 0;max-width:66ch;font-size:18px;color:#f6dfdf}
+.sec{padding:52px max(4vw,16px)}.alt{--bg:#252327;background:#252327}
+.w{max-width:1180px;margin:0 auto}
+.sec h2{margin:0;font-family:Marcellus,serif;font-weight:400;font-size:36px;line-height:1.12;max-width:26ch;text-wrap:balance}
+.sec h3{margin:0 0 6px;font-size:18px}
+.lead{margin:14px 0 0;color:#cfccd0;max-width:68ch}
+.note{margin:14px 0 0;font-size:14px;color:#b5b1b6;max-width:80ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px;margin-top:28px}.cards p{margin:0;color:#cfccd0}
+.bs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bs>span{font-size:14px;color:#b5b1b6;margin-right:4px}
+.b{min-height:44px;min-width:48px;padding:0 14px;border-radius:6px;border:1px solid #6d6a70;background:transparent;color:#fff;font:500 16px 'Instrument Sans',sans-serif;cursor:pointer}
+.b[aria-pressed=true]{background:#4c494f;border-color:#eceaea}
+.keys{display:flex;flex-wrap:wrap;gap:6px 24px;margin:18px 0 12px;font-size:15px}.keys span{display:inline-flex;align-items:center;gap:8px}.keys i{width:22px;height:4px;border-radius:2px}
+.ch{display:grid;grid-template-columns:56px minmax(0,1fr)}.ch .y,.ch .p{position:relative;height:340px}.ch .p{touch-action:pan-y}
+.ch .y span{position:absolute;right:10px;transform:translateY(-50%);font-size:13px;color:#b5b1b6}
+.ch .g{position:absolute;left:0;right:0;height:1px;background:#3a383e}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch path{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ch .ticks{position:relative;height:30px;font-size:13px;color:#b5b1b6;grid-column:2}.ch .ticks span{position:absolute;top:8px;white-space:nowrap}
+.ch .v{position:absolute;top:0;bottom:0;width:1px;background:#b5b1b6;pointer-events:none}
+.ch .tip{position:absolute;top:8px;background:#29272b;border:1px solid #4c494f;border-radius:6px;padding:10px 14px;font-size:14px;pointer-events:none;white-space:nowrap;z-index:2}
+.ch .tip div{display:flex;gap:8px;align-items:center}.ch .tip i{width:12px;height:4px;border-radius:2px}.ch .tip b{font-weight:600}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:20px;max-width:940px}
+.row{display:grid;grid-template-columns:var(--row);gap:14px;align-items:center}.row i{height:18px;border-radius:0 4px 4px 0}.row strong{font-variant-numeric:tabular-nums}
+.dot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px;align-items:center;padding:9px 0;border-top:1px solid #3a383e}
+.dot>div:first-child div{font-size:14px;color:#b5b1b6}.dot>div:last-child{grid-column:var(--two);min-width:0;display:grid;grid-template-columns:var(--row-dot);gap:16px;align-items:center}
+.dot .a{position:relative;height:22px}.dot .a i{position:absolute}.dot .a i:nth-child(1){top:6px;height:10px;background:#4c494f;border-radius:5px}.dot .a i:nth-child(2){top:3px;width:3px;height:16px;margin-left:-1px;background:#eceaea}.dot .a i:nth-child(3){top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--bg,#1a191b)}
+.dot small{font-size:15px;color:#b5b1b6}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 40px;padding:24px 0;border-top:1px solid #46434a}.qa h3{margin:0;font-size:20px;line-height:1.3;font-weight:600}
+.qa>div{grid-column:var(--two);min-width:0}.qa .s{margin:0;font-size:20px;line-height:1.35}.qa p{margin:8px 0 0;color:#cfccd0;max-width:66ch}.qa .s{color:#eceaea}
+.wide{overflow-x:auto;margin-top:22px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}.big a.go{display:block;background:#1f1e21;border:1px solid #46434a;border-radius:8px;padding:22px 24px;text-decoration:none}.big a.go:hover{border-color:#eceaea;color:#eceaea}
+.big h3{font-size:22px}.big dl{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0 0}.big dt{font-size:14px;color:#b5b1b6}.big dd{margin:0;font-size:22px;font-weight:600}
+.how>div{padding:20px 22px 8px;background:#302d33;border-radius:6px;font-size:15px;max-width:84ch;font-variant-numeric:tabular-nums}
+.how{margin-top:12px}.how .q{width:22px;height:22px;border-radius:50%;border:1.5px solid #b5b1b6;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.foot{background:#5c1518;padding:32px max(4vw,16px);color:#f6dfdf}.foot p{margin:0 0 10px;max-width:84ch}.foot a{color:#fff}
+@media (max-width:720px){.top nav{margin-left:0}.ch .y,.ch .p{height:280px}.sec h2{font-size:31px}}
+.ch path{stroke-linecap:round}
+.row>span{font-variant-numeric:tabular-nums}
+@media (max-width:720px){.ch .tip{white-space:normal;max-width:138px;font-size:13px;padding:8px 10px}.ch .tip div{align-items:baseline;flex-wrap:wrap;gap:0 6px}}

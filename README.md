@@ -1,12 +1,19 @@
 # Wraeclast by the numbers
 
-Two years of Path of Exile 2 player counts and currency prices, from Early Access to 1.0: how each league did, what patches
-and exploits changed, and what may come next.
+Player counts and currency prices of Path of Exile 1 (since 2013) and Path of Exile 2 (since Early Access): how each league did,
+what patches and exploits changed, what may come next, and how the two games compare.
 
 **Website:** https://dbaggie.github.io/wraeclast-by-the-numbers/
 
-The site is plain HTML, CSS and JavaScript with no libraries, tracking or server. Pages are the `.html` files in this folder,
-`assets/app.js` draws them, and every chart reads `data/site_data.json`.
+The site is plain HTML, CSS and JavaScript with no libraries, tracking or server. `assets/app.js` draws the pages.
+
+| Pages | Data they read |
+|---|---|
+| `index.html`, the comparison of both games | `data/compare.json` |
+| `poe1/` | `data/poe1/site_data.json` |
+| `poe2/` | `data/site_data.json` |
+
+The other `.html` files in this folder only forward old links to `poe2/`.
 
 Found a mistake, or know what caused one of the unexplained moves? Please open an issue.
 
@@ -14,7 +21,7 @@ To look at the site on your own computer, run `python -m http.server` in this fo
 
 ## Run it
 
-One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in this order:
+One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in this order. Path of Exile 2:
 
     python scripts/fetch_exchange.py      # new trade hours to C:\Dev\poe2-data
     python scripts/fetch_players.py       # Steam player counts
@@ -23,14 +30,31 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/analyze_economy.py     # prices, trade value, volatility, correlations
     python scripts/analyze_story.py       # launches, event impact, volatility by phase, timing, outliers, projections
     python scripts/holidays.py            # Christmas and New Year
-    python scripts/export_site.py         # data/site_data.json, the one file the website reads
+    python scripts/export_site.py         # data/site_data.json
+
+Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
+
+    python scripts/fetch_exchange.py --game poe1 --workers 4 --delay 0.2
+    python scripts/fetch_ninja.py         # poe.ninja price dumps, for leagues before 3.25
+    python scripts/fetch_players.py --game poe1
+    python scripts/build_db.py --game poe1
+    python scripts/retention.py --game poe1
+    python scripts/analyze_economy.py --game poe1
+    python scripts/analyze_story.py --game poe1
+    python scripts/analyze_long.py        # ten years of prices in Chaos Orbs
+    python scripts/compare_games.py       # data/compare.json, needs both games
+    python scripts/export_poe1.py         # data/poe1/site_data.json
+
+Leagues, dates and currencies of both games are in `scripts/games.py`.
 
 If `python` is not recognized, use `py`. Every step can be re-run safely; the first three only fetch or load what is new.
-Trade history is about 1.3 GB, so it is not in this repository. `fetch_exchange.py` downloads it from GGG's public feed, which takes many hours.
+Trade history is about 1.3 GB per game, so it is not in this repository. `fetch_exchange.py` downloads it from GGG's public feed, which takes many hours.
 
 Re-running updates every chart. Headlines and sentences in the `.html` files are written by hand, so check them against the new numbers.
 
-## Economy files in data/
+The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 1 in `data/poe1/`.
+
+## Economy files
 
 | File | Contents |
 |---|---|
@@ -40,7 +64,7 @@ Re-running updates every chart. Headlines and sentences in the `.html` files are
 | players_vs_economy.csv | Correlation of daily changes, with 95% ranges |
 | leagues.csv | First and last trade in each league |
 
-## Story files in data/ (made by analyze_story.py)
+## Story files (made by analyze_story.py)
 
 | File | Contents |
 |---|---|
@@ -52,7 +76,18 @@ Re-running updates every chart. Headlines and sentences in the `.html` files are
 | projections.csv | Estimates for 1.0, with the size of the miss when tested on past leagues |
 | holidays.csv | Players and prices around Christmas and New Year in 0.1, 0.4 and 1.0 (made by holidays.py) |
 
-Each formula and the reason for it is on the site's Methods page.
+Each formula and the reason for it is on the site's Methods pages.
+
+## Only for Path of Exile 1
+
+| File in data/poe1/ | Contents |
+|---|---|
+| long_prices.csv | Daily price in Chaos Orbs, 2.4 to today. `source` is poe.ninja (listings) or GGG (trades) |
+| long_events.csv, long.json | Prices at the same league age, growth and event effects in Chaos Orbs |
+| players_hourly_2017_2020.csv | Readings from the open dataset by Wannigamage and others |
+| players_monthly.csv | SteamCharts monthly averages since October 2013 |
+
+`data/compare_launches.csv`, `compare_overlap.csv` and `compare_economy.csv` hold the comparison of the two games.
 
 ## data/players_daily.csv (UTC days)
 
@@ -80,13 +115,20 @@ Events show timing only. They do not prove that something caused a price or play
 ## Known limits
 
 - Steam only. No console, Epic or standalone client players.
+- Path of Exile 1: no complete first week of player counts for 1.0, 1.1 and 2.0, and no prices for 1.0 to 2.3.
 - Concurrent players, not unique players. Steam does not split softcore and hardcore.
 - 0.3, 0.4 and 0.5 launched with free weekends (Friday to Monday).
 - 0.5.5 Forbidden Rites ran alongside 0.5 Runes of Aldur; Steam shows both together.
 
 ## Sources
 
-SteamCharts (live and via the Wayback Machine), GGG currency exchange API, The Game Census.
+- SteamCharts, live and via the Wayback Machine, and The Game Census (CC BY 4.0) as a check.
+- Grinding Gear Games' currency exchange API.
+- Path of Exile 1 player counts, December 2017 to August 2020: Wannigamage and others, https://doi.org/10.17632/ycy3sy3vj2.1, CC BY 4.0.
+- Path of Exile 1 prices before 3.25, and Headhunter in every league: poe.ninja, https://poe.ninja/poe1/data, CC BY-SA 3.0. The files made from them (`long_prices.csv`, `long_events.csv`, `long.json`
+  and the matching parts of `site_data.json` in `data/poe1/`) are shared under the same licence, https://creativecommons.org/licenses/by-sa/3.0/. They were filtered, matched to league days and rounded.
+- Background on some Path of Exile 1 leagues: Snap, "The Kalandrification of PoE", https://youtu.be/PqJoIAWYqak.
+
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 
 Fonts: Marcellus and Instrument Sans, SIL Open Font License 1.1 (licenses in `assets/`).

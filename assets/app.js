@@ -70,6 +70,35 @@ function start(Component, link, allowed) {
     };
     addEventListener('hashchange', () => { const v = decodeURIComponent(location.hash.slice(1)); if (allowed.includes(v) && v !== page.state[link]) pick({ [link]: v }); });
   }
-  fetch('data/site_data.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { page.setState({ d }); const at = !link && want && document.getElementById(want); if (at) at.scrollIntoView(); })
+  fetch(document.body.dataset.src || 'data/site_data.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { page.setState({ d }); const at = !link && want && document.getElementById(want); if (at) at.scrollIntoView(); })
     .catch(() => { const p = document.createElement('p'); p.className = 'load-error'; p.setAttribute('role', 'alert'); p.textContent = "The charts couldn't load. Refresh the page to try again."; document.getElementById('app').prepend(p); });
+}
+
+/* Helpers for the comparison and Path of Exile 1 pages. */
+class Tools extends Page {
+  constructor(state) { super(); this.state = Object.assign({ d: null }, state); }
+  btn(on, name, change) { return { name, on: on ? 'true' : 'false', pick: () => this.setState(change) }; }
+  n0(x) { return x == null ? 'No data' : Math.round(x).toLocaleString('en-US'); }
+  num(v) { return v == null ? '\u2013' : v === 0 ? '0' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : v >= 10 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(1) : v.toFixed(v < 0.1 ? 3 : 2); }
+  sg(x) { const r = Math.round(Math.abs(x)); return (x < 0 && r ? '\u2212' : r ? '+' : '') + r.toLocaleString('en-US') + '%'; }
+  mult(x) { return '\u00d7' + (x >= 10 ? Math.round(x) : x >= 1 ? x.toFixed(1) : x.toFixed(2)); }
+  date(s, o) { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', Object.assign({ month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }, o || {})); }
+  mix(a, b, t) { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), x = h(a), y = h(b); return 'rgb(' + x.map((q, i) => Math.round(q + (y[i] - q) * Math.max(0, Math.min(1, t)))).join(', ') + ')'; }
+  heat(x) { const l = Math.log(x) / Math.log(10); return l >= 0 ? this.mix('#2f2d33', '#235f9f', Math.min(1, l * 1.3 + (x > 1.05 ? 0.12 : 0))) : this.mix('#2f2d33', '#8a2f33', Math.min(1, -l * 1.3 + (x < 0.95 ? 0.12 : 0))); }
+  /* A line chart: lines are [{ s: values, c: color, n: name }], drawn on one scale. log needs positive values. */
+  plot(lines, o = {}) {
+    const n = o.n || Math.max(1, ...lines.map((l) => l.s.length)), q = lines.flatMap((l) => l.s.slice(0, n)).filter((x) => x != null && (!o.log || x > 0)); let lo = 0, hi = 1, g = [0, 1];
+    if (q.length && o.log) { const p = (x) => Math.pow(10, Math.floor(Math.log10(x) + 1e-9)), mn = Math.min(...q), mx = Math.max(...q); lo = [5, 2, 1].map((k) => k * p(mn)).find((k) => k <= mn * 1.0001); hi = [1, 2, 5, 10].map((k) => k * p(mx)).find((k) => k >= mx * 0.9999); if (hi <= lo) hi = lo * 10; g = [];
+      for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) for (const k of hi / lo < 200 ? [1, 3] : [1]) { const v = Number((k * Math.pow(10, e)).toPrecision(2)); if (v >= lo * 0.999 && v <= hi * 1.001) g.push(v); } }
+    else if (q.length) { const m = o.top || Math.max(...q), p = Math.pow(10, Math.floor(Math.log10(m))), st = [0.2, 0.25, 0.5, 1, 2].map((k) => k * p).find((k) => m / k <= 5.01) || p * 2; hi = Math.ceil(m / st - 1e-9) * st; g = []; for (let v = 0; v <= hi + st / 9; v += st) g.push(v); }
+    const X = (i) => 1000 * i / Math.max(1, n - 1), Y = (v) => 1000 * (1 - (o.log ? Math.log(v / lo) / Math.log(hi / lo) : v / hi)), f = o.f || ((v) => this.num(v));
+    const path = (s) => { let r = '', up = true; s.slice(0, n).forEach((v, i) => { if (v == null || (o.log && !(v > 0))) { up = true; return; } r += (up ? 'M' : 'L') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); if (up && (s[i + 1] == null)) r += 'l0.1 0'; up = false; }); return r; };
+    const i = o.at, rows = i == null ? [] : lines.filter((l) => l.n && l.s[i] != null).map((l) => ({ v: f(l.s[i]), n: l.n, st: 'background:' + l.c })), z = [];
+    for (const l of lines) { const e = z.find((k) => k.c === l.c && k.w === (l.w || 2.5)); if (e) e.d += path(l.s); else z.push({ c: l.c, w: l.w || 2.5, d: path(l.s) }); }
+    return { X, Y, grid: g.map((v) => ({ st: 'top:' + Y(v) / 10 + '%', label: f(v) })), lines: z.map((k) => ({ d: k.d || 'M0 0', c: k.c, w: k.w })), tip: rows.length ? { head: o.head ? o.head(i) : 'Day ' + i, rows, line: 'left:' + X(i) / 10 + '%', st: 'left:' + X(i) / 10 + '%;transform:translateX(' + (i > n / 2 ? 'calc(-100% - 12px)' : '12px') + ')' } : null,
+      ticks: (o.ticks || []).map(([k, label]) => ({ label, st: 'left:' + X(k) / 10 + '%;transform:' + (k <= 0 ? 'none' : k >= (n - 1) * 0.97 ? 'translateX(-100%)' : 'translateX(-50%)') })) };
+  }
+  hover(key, n) { return { move: (e) => { const r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))); if (i !== this.state[key]) this.setState({ [key]: i }); }, leave: () => this.setState({ [key]: null }) }; }
+  days(n) { const st = n > 100 ? 30 : n > 45 ? 20 : 7, t = []; for (let k = 0; k < n; k += st) t.push([k, k ? 'Day ' + k : 'Launch']); return t; }
+  dots(e, lo, hi) { const x = (v) => 100 * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) + '%'; return e.map((q) => ({ t: q.t, s: q.s, v: this.sg(q.x), u: q.u == null ? 'nothing to compare with' : 'usual ' + this.sg(q.u), r: q.u == null ? 'display:none' : 'left:' + x(q.a) + ';width:calc(' + x(q.b) + ' - ' + x(q.a) + ')', m: q.u == null ? 'display:none' : 'left:' + x(q.u), d: 'left:' + x(q.x) + ';background:' + (q.c || '#338ced') })); }
 }

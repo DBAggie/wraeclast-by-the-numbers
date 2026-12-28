@@ -2,105 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outlook · Wraeclast by the numbers</title>
-<meta name="description" content="What earlier leagues suggest for Path of Exile 2 1.0, and how far to trust it.">
-<meta name="theme-color" content="#5c1518">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Wraeclast by the numbers">
-<meta property="og:title" content="Outlook">
-<meta property="og:description" content="What earlier leagues suggest for Path of Exile 2 1.0, and how far to trust it.">
-<meta property="og:url" content="https://dbaggie.github.io/wraeclast-by-the-numbers/outlook.html">
-<meta property="og:image" content="https://dbaggie.github.io/wraeclast-by-the-numbers/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<title>Moved · Wraeclast by the numbers</title>
+<link rel="canonical" href="https://dbaggie.github.io/wraeclast-by-the-numbers/poe2/outlook.html">
+<meta name="robots" content="noindex">
+<script>location.replace('poe2/outlook.html' + location.hash)</script>
+<meta http-equiv="refresh" content="1; url=poe2/outlook.html">
 </head>
-<body>
-<noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
-<div id="app"></div>
-<template id="page">
-<div style="font-size: 16px; line-height: 1.55; background: #1a191b">
-
-<header style="padding: 20px max(4vw, 16px); display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; background: #5c1518">
-<a href="./" style="font-family: Marcellus, serif; font-size: 24px; text-decoration: none; color: #ffffff">Wraeclast by the numbers</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 26px">
-<a href="./" style="color: #ffffff; padding: 10px 0; text-decoration: none">Story</a>
-<a href="players.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Players</a>
-<a href="economy.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Economy</a>
-<a href="events.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Events</a>
-<a href="outlook.html" aria-current="page" style="color: #ffffff; padding: 10px 0; font-weight: 600">Outlook</a>
-<a href="leagues.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Leagues</a>
-<a href="compare.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Compare</a>
-<a href="methods.html" style="color: #ffffff; padding: 10px 0; text-decoration: none">Methods</a>
-</nav>
-</header>
-
-<section style="background: #5c1518; padding: 28px max(4vw, 16px) 48px"><div style="max-width: 1180px; margin: 0 auto">
-<h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.06; max-width: 22ch; text-wrap: balance">1.0 will shrink. The question is how fast.</h1>
-<p style="margin: 18px 0 0; max-width: 66ch; font-size: 18px; color: #f6dfdf">What earlier leagues suggest for the next two months, how far those guesses have missed before, and which patterns are strong enough to rely on.</p></div></section>
-
-<section aria-label="Players" style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">Players over the next ten weeks</h2>
-<p style="margin: 14px 0 0; color: #cfccd0; max-width: 68ch">If 1.0 follows the middle of the pack, it will average about 240,000 players in the week of January 2 and 90,000 in the week of January 30. If it lasts like the original launch, those would be about 326,000 and 182,000.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 12px; font-size: 15px"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 4px; border-radius: 2px; background: #e5484d"></span>1.0 so far</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 4px; border-radius: 2px; background: #338ced"></span>Middle of earlier leagues</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 12px; border-radius: 2px; background: #2b4a6b"></span>Range of earlier leagues</span></div>
-<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr)"><div style="position: relative; height: 340px"><template data-for="grid" data-as="g"><span data-set-style="position: absolute; right: 10px; top: {{ g.top }}; transform: translateY(-50%); font-size: 13px; color: #b5b1b6">{{ g.label }}</span></template></div>
-<div style="position: relative; height: 340px"><template data-for="grid" data-as="g"><div data-set-style="position: absolute; left: 0; right: 0; top: {{ g.top }}; height: 1px; background: #343236"></div></template><svg role="img" aria-label="Projected weekly average players for 1.0, with the range of earlier leagues" viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path data-set-d="{{ band }}" fill="#338ced" fill-opacity="0.28"></path><path data-set-d="{{ mid }}" fill="none" stroke="#338ced" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path><path data-set-d="{{ act }}" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg><template data-for="dots" data-as="q"><span data-set-style="position: absolute; left: {{ q.x }}; top: {{ q.y }}; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #338ced; box-shadow: 0 0 0 2px #1a191b"></span></template></div>
-<span></span><div class="ticks" style="position: relative; height: 30px; font-size: 13px; color: #b5b1b6"><template data-for="ticks" data-as="t"><span data-set-style="position: absolute; top: 8px; left: {{ t.x }}; transform: {{ t.s }}; white-space: nowrap">{{ t.label }}</span></template></div></div>
-<div class="wide" tabindex="0" style="overflow-x: auto; margin-top: 20px"><table class="t"><thead><tr><th scope="col">Week starting</th><th scope="col">Middle estimate</th><th scope="col">Lowest league</th><th scope="col">Highest league</th><th scope="col">Typical miss in tests</th><th scope="col">Worst miss</th></tr></thead><tbody><template data-for="pt" data-as="r"><tr><th scope="row"><span>{{ r.w }}</span></th><td><strong>{{ r.m }}</strong></td><td><span>{{ r.l }}</span></td><td><span>{{ r.h }}</span></td><td><span>{{ r.e }}</span></td><td><span>{{ r.o }}</span></td></tr></template></tbody></table></div>
-<p style="margin: 14px 0 0; font-size: 14px; color: #b5b1b6; max-width: 80ch">Weekly average players on Steam. Projected from the last seven days up to December 26. Christmas falls in those days, but it <a href="players.html#christmas">barely changed the pace</a>.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 48px; margin-top: 28px"><div><h3 style="margin: 0 0 6px; font-size: 18px">Reasons it could do better</h3><p style="margin: 0; color: #cfccd0">The other two December launches, 0.1 and 0.4, held players best at four weeks. The second weekend of 1.0 kept 92% of the first, close to the original launch's 94%. New players can still join for free at any time.</p></div><div><h3 style="margin: 0 0 6px; font-size: 18px">Reasons it could do worse</h3><p style="margin: 0; color: #cfccd0">People who paid nothing have less reason to stay. After each free weekend, more players left by midweek than a normal launch would lose. No earlier league tells us how a permanently free launch behaves.</p></div></div><details class="how" style="margin-top: 12px"><summary><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b5b1b6; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">?</span>What this means and how it's calculated</summary><div style="padding: 20px 22px 8px; background: #302d33; border-radius: 6px; font-size: 15px; max-width: 84ch; font-variant-numeric: tabular-nums"><h4>In plain words</h4><p>We take the last week of 1.0 and ask what happened to each earlier league from the same age. That gives six possible futures. The line is the middle one, and the band runs from the worst to the best.</p><h4>Why we chose it</h4><p>It is simple, it uses only this game's own history, and anyone can check it. A more complicated model would look more precise without being so, because there are only six leagues to learn from.</p><h4>The math</h4><div class="m"><span><b>estimate</b> = x̄<sub>1.0</sub><b>(last 7 days)</b> × <b>median over leagues of</b></span> <span class="f"><span>x̄<b>(week</b> k<b>)</b></span><span>x̄<b>(same 7 days)</b></span></span></div><p>To test it, we hid each past league, predicted it from the other five, and measured the miss. The typical error was 12% to 42%. The original launch was missed by far more, because it held on much longer than anything else.</p><p><a href="methods.html">Every method in one place</a></p></div></details>
-
-</div></section>
-
-<section aria-label="Prices" style="--bg: #252327; background: #252327; padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">Prices: the direction is clear, the number isn't</h2>
-<p style="margin: 14px 0 0; color: #cfccd0; max-width: 68ch">The same method applied to currency gives ranges too wide to plan around. Exalted Orbs will almost certainly keep losing value. How much is anyone's guess.</p>
-<div class="wide" tabindex="0" style="overflow-x: auto; margin-top: 20px"><table class="t"><thead><tr><th scope="col">Softcore price</th><th scope="col">Now, day 15</th><th scope="col">Around January 10</th><th scope="col">Range</th><th scope="col">Typical miss</th><th scope="col">Around February 7</th><th scope="col">Range</th><th scope="col">Typical miss</th></tr></thead><tbody><template data-for="ct" data-as="r"><tr><th scope="row"><span>{{ r.n }}</span></th><td><span>{{ r.now }}</span></td><td><strong>{{ r.a }}</strong></td><td><span>{{ r.ar }}</span></td><td><span>{{ r.am }}</span></td><td><strong>{{ r.b }}</strong></td><td><span>{{ r.br }}</span></td><td><span>{{ r.bm }}</span></td></tr></template></tbody></table></div>
-<p style="margin: 14px 0 0; font-size: 14px; color: #b5b1b6; max-width: 80ch">Now is the average of days 13 to 15. January 10 is day 30 and February 7 is day 58. A typical miss of 100% means the guess was usually out by a factor of two.</p>
-<details class="how" style="margin-top: 12px"><summary><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b5b1b6; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">?</span>What this means and how it's calculated</summary><div style="padding: 20px 22px 8px; background: #302d33; border-radius: 6px; font-size: 15px; max-width: 84ch; font-variant-numeric: tabular-nums"><h4>In plain words</h4><p>Chaos is the steadiest of the three. By February, Exalted and Mirror prices have ended up in very different places in different leagues, so a forecast that far out would mostly be luck.</p><h4>Why we chose it</h4><p>We show this because people ask for it, and because knowing a forecast is weak is useful too. If someone offers you a precise price for next month, this is how much to trust it.</p><h4>The math</h4><div class="m"><span><b>estimate</b> = p<sub>1.0</sub><b>(now)</b> × <b>median over leagues of</b></span> <span class="f"><span>p<b>(later day)</b></span><span>p<b>(same day as now)</b></span></span></div><div class="m"><span><b>miss</b> = <b>exp</b> | <b>ln</b>(<b>predicted</b> ÷ <b>actual</b>) | − <b>1</b></span></div><p>Each past league was hidden in turn and predicted from the others.</p><p><a href="methods.html">Every method in one place</a></p></div></details>
-
-</div></section>
-
-<section aria-label="Patterns" style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">Which patterns you can rely on</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 36px 48px; margin-top: 24px"><div><h3 style="margin: 0 0 12px; font-size: 20px">Seen every time</h3><ul style="margin: 0; padding: 0 0 0 20px; color: #cfccd0; display: flex; flex-direction: column; gap: 12px"><li><strong style="color: #eceaea">Exalted Orbs lose value.</strong> Six softcore leagues out of six, by at least 62% from the first week to days 46 to 60.</li><li><strong style="color: #eceaea">The rarest items gain.</strong> Mirrors, Hinekora's Locks and Omens of Light rose in every league that had them.</li><li><strong style="color: #eceaea">Prices calm down after two weeks.</strong> In softcore, a typical day then moves 4% to 11%, down from 40% or more on day 1.</li><li><strong style="color: #eceaea">Half the players leave.</strong> Within 22 days in five leagues, and 43 in the other.</li></ul></div><div><h3 style="margin: 0 0 12px; font-size: 20px">Leaning that way</h3><ul style="margin: 0; padding: 0 0 0 20px; color: #cfccd0; display: flex; flex-direction: column; gap: 12px"><li><strong style="color: #eceaea">Content patches slow the losses.</strong> Four out of four, but only one by a wide margin.</li><li><strong style="color: #eceaea">Path of Exile 1 leagues pull players away.</strong> Two out of three that we can measure.</li><li><strong style="color: #eceaea">December launches last longer.</strong> They held the most players at four weeks, but there are only two, and both had the holidays.</li><li><strong style="color: #eceaea">Launches are getting bigger.</strong> True for 0.5 and 1.0, but not for 0.2, 0.4 or 0.5.5.</li></ul></div><div><h3 style="margin: 0 0 12px; font-size: 20px">Can't tell yet</h3><ul style="margin: 0; padding: 0 0 0 20px; color: #cfccd0; display: flex; flex-direction: column; gap: 12px"><li><strong style="color: #eceaea">Whether free-to-play players stay.</strong> 1.0 is the first test, and it is 15 days old.</li><li><strong style="color: #eceaea">Whether the core audience is growing.</strong> The quiet weeks between leagues show no clear trend.</li><li><strong style="color: #eceaea">What any price will be in a month.</strong> Past leagues disagree too much.</li></ul></div></div>
-</div></section>
-
-<footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
-</div>
-</template>
-<script src="assets/app.js"></script>
-<script>
-class Component extends Page {
-  constructor() { super(); this.state = Object.assign({ d: null }, {}); }
-  btn(on, name, pick, bg) { return { name, pick, on: on ? 'true' : 'false', bg: on ? (bg || '#4c494f') : 'transparent', line: on ? '#eceaea' : '#6d6a70' }; }
-  n0(x) { return Math.round(x).toLocaleString('en-US'); }
-  k(x) { return x >= 1e6 ? (x / 1e6).toFixed(1) + 'M' : x >= 1e4 ? Math.round(x / 1e3) + 'K' : this.n0(x); }
-  sg(x, u) { const r = Math.abs(x) >= 10 ? Math.round(Math.abs(x)) : Number(Math.abs(x).toFixed(0)); return (x < 0 && r ? '\u2212' : r ? '+' : '') + r.toLocaleString('en-US') + (u == null ? '%' : u); }
-  date(s, o) { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', Object.assign({ month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }, o || {})); }
-  num(v) { return v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 10 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(1) : v.toFixed(v < 0.1 ? 3 : 2); }
-  mix(a, b, t) { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), x = h(a), y = h(b); return 'rgb(' + x.map((q, i) => Math.round(q + (y[i] - q) * Math.max(0, Math.min(1, t)))).join(', ') + ')'; }
-  renderVals() {
-    const { d } = this.state, S = d ? d.story : null;
-    const V = ['0.1', '0.2', '0.3', '0.4', '0.5', '0.5.5', '1.0'], OLD = V.slice(0, 6);
-    const NM = { '0.1': 'Early Access launch', '0.2': 'Dawn of the Hunt', '0.3': 'Rise of the Abyssal', '0.4': 'Fate of the Vaal', '0.5': 'Runes of Aldur', '0.5.5': 'Forbidden Rites', '1.0': 'Conquerors of Wraeclast' };
-    const CN = { ex: 'Exalted Orb', ch: 'Chaos Orb', ann: 'Orb of Annulment', whi: 'Omen of Whittling', fra: 'Fracturing Orb', pex: 'Perfect Exalted Orb', pch: 'Perfect Chaos Orb', lig: 'Omen of Light', hin: "Hinekora's Lock", mir: 'Mirror of Kalandra' };
-    const J = S ? S.proj : null, W = [3, 4, 6, 8, 10], top = 550000, X = (w) => 1000 * (w - 0.5) / 10, Y = (v) => 1000 * (1 - v / top);
-    const pts = J ? W.map((w) => ({ w, ...J.players[w] })) : [], l0 = d ? d.leagues.find((l) => l.v === '1.0') : null, a = l0 ? l0.avg : [];
-    const act = a.map((v, i) => i < 1 || v == null ? null : [1000 * (i - 0.5) / 70, Y(v)]).filter((q) => q), end = J ? [1000 * (J.day - 3 - 0.5) / 70, Y(J.recent)] : null;
-    const pth = (q) => q.map((z, i) => (i ? 'L' : 'M') + z[0].toFixed(1) + ' ' + z[1].toFixed(1)).join('') || 'M0 0';
-    const wd = (w) => this.date(new Date(Date.UTC(2026, 11, 12 + 7 * (w - 1))).toISOString().slice(0, 10), { year: undefined });
-    const NMS = { ex: 'Exalted Orbs per Divine', ch: 'Chaos Orbs per Divine', mir: 'Mirror of Kalandra, in Divines' }, f = (x) => this.n0(x);
-    return { grid: [0, 1, 2, 3, 4, 5].map((q) => ({ top: Y(q * 1e5) / 10 + '%', label: q ? q * 100 + 'K' : '0' })), act: pth(act), mid: J ? pth([end].concat(pts.map((q) => [X(q.w), Y(q.mid)]))) : 'M0 0',
-      band: J ? pth([end].concat(pts.map((q) => [X(q.w), Y(q.hi)])).concat(pts.slice().reverse().map((q) => [X(q.w), Y(q.lo)]))) + 'Z' : 'M0 0', dots: pts.map((q) => ({ x: X(q.w) / 10 + '%', y: Y(q.mid) / 10 + '%' })),
-      ticks: [1, 3, 4, 6, 8, 10].map((w) => ({ x: (w === 1 ? 0 : X(w) / 10) + '%', s: w === 1 ? 'none' : 'translateX(-50%)', label: w === 1 ? 'Launch' : wd(w) })),
-      pt: pts.map((q) => ({ w: wd(q.w), m: f(q.mid), l: f(q.lo), h: f(q.hi), e: q.miss + '%', o: q.worst + '%' })),
-      ct: J ? ['ex', 'ch', 'mir'].map((k) => { const p = J[k], r = (z) => { const u = [z.lo, z.hi].sort((x, y) => x - y); return f(u[0]) + ' to ' + f(u[1]); }; return { n: NMS[k], now: f(p.now), a: f(p['30'].mid), ar: r(p['30']), am: p['30'].miss + '%', b: f(p['58'].mid), br: r(p['58']), bm: p['58'].miss + '%' }; }) : [] };
-  }
-}
-start(Component);
-</script>
-</body>
+<body><p>This page moved to <a href="poe2/outlook.html">Path of Exile 2, outlook</a>.</p></body>
 </html>
