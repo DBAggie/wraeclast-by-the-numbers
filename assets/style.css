@@ -38,18 +38,16 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 
 /* the switch between the games */
 .sw{display:inline-flex;border-radius:5px;background:#161b20}
-.sw a{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #39434c;font-weight:700;font-size:15px;color:#a9b2ba;text-decoration:none;white-space:nowrap}
-.sw a:first-child{border-radius:5px 0 0 5px;border-right-width:0}
-.sw a:last-child{border-radius:0 5px 5px 0;border-left-width:0}
+.sw a{display:flex;align-items:center;min-height:44px;padding:0 15px;border:2px solid #39434c;font-weight:700;font-size:15px;color:#a9b2ba;text-decoration:none;white-space:nowrap}
+.sw a+a{margin-left:-2px}
+.sw a:first-child{border-radius:5px 0 0 5px}.sw a:last-child{border-radius:0 5px 5px 0}
 .sw a:hover{color:#fff}
-.sw a[aria-current],.sw.none a{border-width:2px}
 .sw a[aria-current]{color:#fff;border-color:#4cbf87;background:#1d252c;box-shadow:0 0 9px rgba(76,191,135,.5);position:relative}
-.sw.none a:first-child{border-right-width:1px}.sw.none a:last-child{border-left-width:1px}.sw.none a{color:#fff}
 
 /* shared layout for the comparison and Path of Exile 1 pages */
 .top{padding:20px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;background:#5c1518}
 .top .brand{font-family:Marcellus,serif;font-size:24px;text-decoration:none;color:#fff}
-.top nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-left:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
 .top nav a{color:#fff;padding:10px 0;text-decoration:none}.top nav a:hover{text-decoration:underline}
 .top nav a[aria-current]{font-weight:600;text-decoration:underline}
 .hero{background:#5c1518;padding:28px max(4vw,16px) 48px}
@@ -89,7 +87,8 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .how>div{padding:20px 22px 8px;background:#302d33;border-radius:6px;font-size:15px;max-width:84ch;font-variant-numeric:tabular-nums}
 .how{margin-top:12px}.how .q{width:22px;height:22px;border-radius:50%;border:1.5px solid #b5b1b6;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .foot{background:#5c1518;padding:32px max(4vw,16px);color:#f6dfdf}.foot p{margin:0 0 10px;max-width:84ch}.foot a{color:#fff}
-@media (max-width:720px){.top nav{margin-left:0}.ch .y,.ch .p{height:280px}.sec h2{font-size:31px}}
+@media (max-width:1240px){.top nav{margin-left:0;gap:4px 24px}}
+@media (max-width:720px){.ch .y,.ch .p{height:280px}.sec h2{font-size:31px}}
 .ch path{stroke-linecap:round}
 .row>span{font-variant-numeric:tabular-nums}
 @media (max-width:720px){.ch .tip{white-space:normal;max-width:138px;font-size:13px;padding:8px 10px}.ch .tip div{align-items:baseline;flex-wrap:wrap;gap:0 6px}}
