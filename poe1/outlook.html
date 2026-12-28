@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body data-src="../data/poe1/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -42,13 +42,15 @@
 <footer class="foot"><div class="w"><p>Data to December 27, 2026. Player counts are Steam only, from SteamCharts, live and archived, and an <a href="https://doi.org/10.17632/ycy3sy3vj2.1">open dataset</a> by Wannigamage and others (CC BY 4.0). Prices come from Grinding Gear Games' public currency exchange feed, and before 3.25 from <a href="https://poe.ninja/">poe.ninja</a> (CC BY-SA 3.0).</p><p>The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js?v=2"></script>
+<script src="../assets/app.js?v=3"></script>
 <script>
 const CN = { ex: 'Exalted Orb', ch: 'Chaos Orb', ann: 'Orb of Annulment', fra: 'Fracturing Orb', val: "Valdo's Puzzle Box", msh: 'Mirror Shard', apo: 'The Apothecary', hin: "Hinekora's Lock", hou: 'House of Mirrors', mir: 'Mirror of Kalandra', div: 'Divine Orb', hh: 'Headhunter', vol: 'Trade value' };
 const SHORT = { ex: 'Exalted', ch: 'Chaos', ann: 'Annulment', fra: 'Fracturing', val: "Valdo's Box", msh: 'Mirror Shard', apo: 'The Apothecary', hin: "Hinekora's Lock", hou: 'House of Mirrors', mir: 'Mirror', div: 'Divine', hh: 'Headhunter', vol: 'Trade value' };
-const minor = (v) => +v.split('.')[1], ERA = { a: ['3.25 to 3.30', (v) => v[0] === '3' && minor(v) >= 25], b: ['3.13 to 3.24', (v) => v[0] === '3' && minor(v) >= 13 && minor(v) < 25], c: ['3.0 to 3.12', (v) => v[0] === '3' && minor(v) < 13], d: ['Before 3.0', (v) => v[0] < '3'] };
+const minor = (v) => +v.split('.')[1], ERA = { a: ['3.25 to 3.30', (v) => v[0] === '3' && minor(v) >= 25, '2024 to now', 'The years with two games. Path of Exile 2 came out while 3.25 was running, and players have had two games to choose from ever since.'], b: ['3.13 to 3.24', (v) => v[0] === '3' && minor(v) >= 13 && minor(v) < 25, '2021 to 2024', 'The second half of the years between the big 3.0 expansion and Path of Exile 2. We split that stretch in two only to keep the lists short.'], c: ['3.0 to 3.12', (v) => v[0] === '3' && minor(v) < 13, '2017 to 2020', 'The first half of the years between the big 3.0 expansion and Path of Exile 2. 3.0 added six new acts to the story, and its opening was 62% bigger than the one before.'], d: ['Before 3.0', (v) => v[0] < '3', '2013 to 2017', 'The early years, before the 3.0 expansion, when the game was much smaller.'] };
+const mid = (a) => { const s = a.filter((x) => x != null).sort((p, q) => p - q), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 class Base extends Tools {
-  eras(e) { return Object.keys(ERA).map((k) => this.btn(k === e, ERA[k][0], { era: k })); }
+  eras(e) { return Object.keys(ERA).map((k) => Object.assign(this.btn(k === e, ERA[k][0], { era: k }), { y: ERA[k][2] })); }
+  eraWhy(e) { if (!this.state.d || !ERA[e]) return ''; const P = this.state.d.story.players, x = this.vs(e).filter((v) => P[v]).map((v) => P[v].open); return ERA[e][3] + ' The middle opening weekend here drew about ' + this.n0(Math.round(mid(x) / 1000) * 1000) + ' players.'; }
   name(v) { const l = this.state.d.leagues.find((x) => x.v === v) || this.state.d.side.find((x) => x.v === v); return !l ? v : /^\d/.test(v) ? v + ' ' + l.name : l.name; }
   vs(e) { return this.state.d ? this.state.d.leagues.map((l) => l.v).filter((v) => ERA[e][1](v)) : []; }
   modes(m) { return [['s', 'Softcore'], ['h', 'Hardcore']].map(([k, n]) => this.btn(m === k, n, { m: k })); }

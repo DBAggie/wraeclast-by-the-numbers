@@ -65,6 +65,8 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .bs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bs>span{font-size:14px;color:#b5b1b6;margin-right:4px}
 .b{min-height:44px;min-width:48px;padding:0 14px;border-radius:6px;border:1px solid #6d6a70;background:transparent;color:#fff;font:500 16px 'Instrument Sans',sans-serif;cursor:pointer}
 .b[aria-pressed=true]{background:#4c494f;border-color:#eceaea}
+/* league group buttons: versions, with the years below */
+.eb .b{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 14px;line-height:1.25;text-align:left}.eb small{font-size:13px;font-weight:400;color:#d6d2d7}
 .keys{display:flex;flex-wrap:wrap;gap:6px 24px;margin:18px 0 12px;font-size:15px}.keys span{display:inline-flex;align-items:center;gap:8px}.keys i{width:22px;height:4px;border-radius:2px}
 .ch{display:grid;grid-template-columns:56px minmax(0,1fr)}.ch .y,.ch .p{position:relative;height:340px}.ch .p{touch-action:pan-y}
 .ch .y span{position:absolute;right:10px;transform:translateY(-50%);font-size:13px;color:#b5b1b6}
@@ -102,4 +104,5 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .row>span{font-variant-numeric:tabular-nums}
 @media (max-width:720px){.ch .tip{white-space:normal;max-width:138px;font-size:13px;padding:8px 10px}.ch .tip div{align-items:baseline;flex-wrap:wrap;gap:0 6px}}
 @media (max-width:720px){.ir{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;margin-bottom:10px}.ir>:nth-child(2){grid-row:2;grid-column:1/-1}.ax.x{padding-left:0}}
+@media (max-width:720px){.eb{display:grid;grid-template-columns:1fr 1fr}}
 @media (max-width:400px){.sw button{padding:0 12px}}
