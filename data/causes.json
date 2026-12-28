@@ -1,20 +1,26 @@
 {
  "rules": {
-  "rival": "Any Diablo or World of Warcraft release (games, expansions and first launches of a Classic version), and any other PC game that passed 500,000 players at once on Steam. Counted for an opening if it came out up to 28 days before the launch or within 2 days after it, and for staying if it came out on days 3 to 35.",
+  "rival": "Any Diablo or World of Warcraft release (games, expansions and first launches of a Classic version), any other PC game that passed 500,000 players at once on Steam, and any PC game outside Steam that reported 10 million players within a month. Counted for an opening if it came out up to 28 days before the launch or within 2 days after it, and for staying if it came out on days 3 to 35.",
   "objected": "GGG acknowledged complaints about a league's changes, or the gaming press reported them, before the launch or in the first weeks.",
   "tech": "GGG acknowledged crashes, queues or server trouble around the launch, or the gaming press reported it.",
   "exploit": "An exploit GGG closed in the first two weeks.",
   "expansion": "The league launched together with an expansion that has its own name.",
   "wait": "More than 17 weeks, or four months, since the launch before.",
-  "december": "Launched in December."
+  "december": "Launched in December.",
+  "other": "Notes that aren't counted in any test. Some were found by looking harder at one league, which would tilt a count."
  },
  "releases": [
   ["Diablo III: Reaper of Souls", "2014-03-25", "https://www.co-optimus.com/franchise/3/diablo.html"],
   ["World of Warcraft: Warlords of Draenor", "2014-11-13", "https://siliconera.com/all-world-of-warcraft-expansions-listed"],
+  ["Overwatch", "2016-05-24", "https://gamedeveloper.com/business/-i-overwatch-i-player-count-hits-10-million-after-three-weeks"],
   ["World of Warcraft: Legion", "2016-08-30", "https://siliconera.com/all-world-of-warcraft-expansions-listed"],
   ["Diablo III: Rise of the Necromancer", "2017-06-27", "https://primagames.com/tips/every-past-diablo-game-in-chronological-order-listed"],
+  ["Fortnite Battle Royale", "2017-09-26", "https://www.notebookcheck.net/Call-of-Duty-Warzone-goes-ballistic-by-amassing-15-million-players-faster-than-both-Apex-Legends-and-Fortnite.457536.0.html"],
   ["World of Warcraft: Battle for Azeroth", "2018-08-13", "https://siliconera.com/all-world-of-warcraft-expansions-listed"],
+  ["Apex Legends", "2019-02-04", "https://www.videogameschronicle.com/news/call-of-duty-warzone-tops-30-million-players-in-10-days"],
   ["World of Warcraft Classic", "2019-08-26", "https://fortune.com/2019/08/28/world-of-warcraft-classic/"],
+  ["Call of Duty: Warzone", "2020-03-10", "https://www.videogameschronicle.com/news/call-of-duty-warzone-tops-30-million-players-in-10-days"],
+  ["Genshin Impact", "2020-09-28", "https://gamesradar.com/genshin-impact-downloads-on-mobile-hits-17-million-in-its-first-four-days"],
   ["World of Warcraft: Shadowlands", "2020-11-23", "https://siliconera.com/all-world-of-warcraft-expansions-listed"],
   ["Cyberpunk 2077", "2020-12-10", "https://www.dexerto.com/gaming/top-10-steam-games-peak-player-counts-of-all-time-most-popular-steam-games-ever-2293599/"],
   ["World of Warcraft: Burning Crusade Classic", "2021-06-01", "https://dotesports.com/wow/news/all-world-of-warcraft-expansions-in-order"],
@@ -70,7 +76,7 @@
    "3.25": ["The Scrying exploit was closed on day 3", "https://www.pathofexile.com/forum/view-thread/3537376"],
    "3.28": ["The Memory Altar loop was closed on day 5", "https://www.pathofexile.com/forum/view-thread/3918360"]
   },
-  "other": {"3.10": ["Started as pandemic lockdowns began", "https://gamesbeat.com/path-of-exile-interview-an-expedition-into-some-big-changes/"]}
+  "other": {"1.2": ["Diablo III's first ever Season began on day 9", "https://cinemablend.com/games/Diablo-3-Patch-2-1-Launches-Double-Treasure-Week-Begins-66955.html"], "2.3": ["Players disliked the backtracking in Prophecy, and GGG cut it back in the third week", "https://www.pathofexile.com/forum/view-thread/1710256"], "3.3": ["GGG called it very popular a month in, so its short stay is a puzzle", "https://www.pathofexile.com/forum/view-thread/2176946"], "3.24": ["GGG made the league more rewarding on day 4, after player feedback", "https://outof.games/news/7221-path-of-exiles-necropolis-league-to-receive-major-quality-of-life-changes/"], "3.10": ["Started as pandemic lockdowns began", "https://gamesbeat.com/path-of-exile-interview-an-expedition-into-some-big-changes/"]}
  },
  "poe2": {
   "expansion": {},

@@ -18,7 +18,7 @@ def add_causes(back, starts):
         R = [r for r in back[g]["rows"] if not r["side"]]; op = [r["open"] for r in R]; K = C[g]
         for i, r in enumerate(R):
             s = date.fromisoformat(r["start"]); near = [op[j] for j in range(max(0, i - 4), min(len(R), i + 5)) if j != i]; r["open_usual"] = round(med(near)); r["open_vs"] = round(100 * r["open"] / med(near))
-            v = [x for x in (r.get("w5_vs"), r.get("half_vs")) if x]; r["stay_vs"] = round(sum(v) / len(v)) if v else None
+            v = [100 * r[k] / r[k + "_usual"] for k in ("w5", "half") if r.get(k) and r.get(k + "_usual")]; r["stay_vs"] = round(sum(v) / len(v)) if v else None
             r["kind"] = None if not v else "weak" if max(v) < 90 else "strong" if min(v) > 110 else "usual"
             r["size"] = "small" if r["open_vs"] <= 85 else "big" if r["open_vs"] >= 120 else "usual"
         for i, r in enumerate(R):

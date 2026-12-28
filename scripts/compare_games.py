@@ -64,30 +64,18 @@ for g in GAMES:
                          half=P[v]["half_open"], days=(e - s).days if e else None, end=round(100 * end / P[v]["week"], 1) if end else None, end_n=round(end) if end else None, side=v in SIDE[g]))
     R = {q["v"]: q for q in rows}; x = [q for q in rows if q["ratio"]]
     out["back"][g] = dict(rows=rows, n=len(x), same=sum(q["ratio"] >= 90 for q in x), more=sum(q["ratio"] > 100 for q in x), link=link([(R[q["before"]]["half"], q["ratio"]) for q in x if R[q["before"]]["half"]]))
-# How long players stayed, next to the leagues around it, and what the next launch did. "Usual" is the median of up to four regular leagues before and four after
-def usual_for(x, i, before=4, after=4):
-    q = [x[j] for j in range(max(0, i - before), min(len(x), i + after + 1)) if j != i and x[j] is not None]
+# How long players stayed, next to the leagues around it: the median of the four before and the four after. December leagues hold players much
+# longer (see causes.py), so they aren't used as a yardstick. Path of Exile 2 has too few leagues to leave any out.
+def usual_for(x, i, skip):
+    q = [x[j] for side in (range(i - 1, -1, -1), range(i + 1, len(x))) for j in [j for j in side if not skip[j]][:4] if x[j] is not None]
     return float(np.median(q)) if len(q) >= 3 else None
-def gap(a, b):          # difference between the two medians, against 10,000 random splits
-    d, z, n, rng = abs(np.median(a) - np.median(b)), np.array(a + b, float), len(a), np.random.default_rng(1)
-    return round(float(np.mean([abs(np.median(q[:n]) - np.median(q[n:])) >= d - 1e-9 for q in (rng.permutation(z) for _ in range(10000))])), 3)
-def follow(nx, X, U):   # leagues below and above usual: what the next launch drew, and how long people stayed in it
-    o = {}; side = {"below": [], "above": []}
-    for i in range(len(X) - 1):
-        if X[i] is None or U[i] is None or nx[i] is None: continue      # nx is empty where the next league has no launch figures
-        side["below" if X[i] < U[i] else "above"].append((nx[i], 100 * X[i + 1] / U[i + 1] if X[i + 1] is not None and U[i + 1] else None))
-    for k, z in side.items(): s = [b for _, b in z if b is not None]; o[k] = dict(n=len(z), next=round(med([a for a, _ in z])), grew=sum(a > 100 for a, _ in z), stay=round(med(s)), stay_n=len(s))
-    B, A = side["below"], side["above"]; o["p_next"] = gap([a for a, _ in B], [a for a, _ in A]); o["p_stay"] = gap([b for _, b in B if b is not None], [b for _, b in A if b is not None])
-    return o
 for g in GAMES:
-    reg = [q for q in out["back"][g]["rows"] if not q["side"]]; nx = [100 * b["open"] / a["open"] if b["ratio"] else None for a, b in zip(reg, reg[1:])] + [None]; res = {}
+    reg = [q for q in out["back"][g]["rows"] if not q["side"]]; skip = [g == "poe1" and q["start"][5:7] == "12" for q in reg]
     for q in reg: w = ST[g]["players"][q["v"]]["weeks"]; q["w5"] = round(100 * w[4] / w[0], 1) if w[0] and w[4] else None
     for k in ("half", "w5"):
-        X = [q[k] for q in reg]; U = [usual_for(X, i) for i in range(len(X))]
-        for q, x, u in zip(reg, X, U): q[k + "_usual"] = round(u, 1) if u else None; q[k + "_vs"] = round(100 * x / u) if x is not None and u else None
-        if g == "poe1": res[k] = follow(nx, X, U); res[k]["earlier"] = follow(nx, X, [usual_for(X, i, 5, 0) for i in range(len(X))]); res[k]["link"] = link([(q[k + "_vs"], z) for q, z in zip(reg, nx) if q[k + "_vs"] and z])
+        X = [q[k] for q in reg]
+        for i, (q, x) in enumerate(zip(reg, X)): u = usual_for(X, i, skip); q[k + "_usual"] = round(u, 1) if u else None; q[k + "_vs"] = round(100 * x / u) if x is not None and u else None
     for q, u in zip(reg, reg[1:]): q["next"] = u["v"] if u["ratio"] else None; q["next_ratio"] = u["ratio"]
-    out["back"][g]["after"] = res
 D26 = date(2025, 6, 1); cal = sorted((s, v, g) for g in GAMES for v, s in START[g].items() if s >= D26)
 out["calendar"] = [dict(g=g, v=v, name=NAME[g][v], start=str(s), weeks=round((s - cal[i - 1][0]).days / 7, 1) if i else None) for i, (s, v, g) in enumerate(cal)]
 from causes import add_causes; add_causes(out["back"], START)          # what came with each league: scripts/causes.py
