@@ -90,6 +90,7 @@ for g in GAMES:
     out["back"][g]["after"] = res
 D26 = date(2025, 6, 1); cal = sorted((s, v, g) for g in GAMES for v, s in START[g].items() if s >= D26)
 out["calendar"] = [dict(g=g, v=v, name=NAME[g][v], start=str(s), weeks=round((s - cal[i - 1][0]).days / 7, 1) if i else None) for i, (s, v, g) in enumerate(cal)]
+from causes import add_causes; add_causes(out["back"], START)          # what came with each league: scripts/causes.py
 (D / "returns.json").write_text(json.dumps(out["back"], separators=(",", ":")), encoding="utf-8")
 
 # 3. Do they take players from each other? Seven days after the other game's launch against seven days before, next to the same age in the game's other leagues
