@@ -70,7 +70,7 @@ function start(Component, link, allowed) {
     };
     addEventListener('hashchange', () => { const v = decodeURIComponent(location.hash.slice(1)); if (allowed.includes(v) && v !== page.state[link]) pick({ [link]: v }); });
   }
-  fetch(document.body.dataset.src || 'data/site_data.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { page.setState({ d }); const at = !link && want && document.getElementById(want); if (at) at.scrollIntoView(); })
+  fetch(document.body.dataset.src || 'data/site_data.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { page.setState({ d }); const at = want && !(link && allowed.includes(want)) && document.getElementById(want); if (at) at.scrollIntoView(); })
     .catch(() => { const p = document.createElement('p'); p.className = 'load-error'; p.setAttribute('role', 'alert'); p.textContent = "The charts couldn't load. Refresh the page to try again."; document.getElementById('app').prepend(p); });
 }
 

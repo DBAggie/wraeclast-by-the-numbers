@@ -127,7 +127,7 @@ Events show timing only. They do not prove that something caused a price or play
 - Path of Exile 1 player counts, December 2017 to August 2020: Wannigamage and others, https://doi.org/10.17632/ycy3sy3vj2.1, CC BY 4.0.
 - Path of Exile 1 prices before 3.25, and Headhunter in every league: poe.ninja, https://poe.ninja/poe1/data, CC BY-SA 3.0. The files made from them (`long_prices.csv`, `long_events.csv`, `long.json`
   and the matching parts of `site_data.json` in `data/poe1/`) are shared under the same licence, https://creativecommons.org/licenses/by-sa/3.0/. They were filtered, matched to league days and rounded.
-- Background on some Path of Exile 1 leagues: Snap, "The Kalandrification of PoE", https://youtu.be/PqJoIAWYqak.
+- Claims about Path of Exile 1 leagues that the site compares with the data: Snap, "The Kalandrification of PoE", https://youtu.be/PqJoIAWYqak.
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 
