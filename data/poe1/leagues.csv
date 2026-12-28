@@ -1,0 +1,19 @@
+league,name,mode,first_trade_hour_utc,last_trade_hour_utc
+3.25,Settlers,softcore,2024-07-26 20:00:00,2025-06-09 21:00:00
+3.25,Settlers,hardcore,2024-07-26 20:00:00,2025-06-09 21:00:00
+3.26,Mercenaries,softcore,2025-06-13 22:00:00,2025-10-27 21:00:00
+3.26,Mercenaries,hardcore,2025-06-14 02:00:00,2025-10-27 20:00:00
+3.27,Keepers,softcore,2025-10-31 21:00:00,2026-03-02 21:00:00
+3.27,Keepers,hardcore,2025-10-31 22:00:00,2026-03-02 20:00:00
+3.28,Mirage,softcore,2026-03-06 21:00:00,2026-07-20 22:00:00
+3.28,Mirage,hardcore,2026-03-06 23:00:00,2026-07-20 21:00:00
+3.29,Allflame,softcore,2026-07-24 22:00:00,2026-11-11 00:00:00
+3.29,Allflame,hardcore,2026-07-24 23:00:00,2026-11-11 00:00:00
+3.30,Covens,softcore,2026-11-13 21:00:00,2026-12-28 14:00:00
+3.30,Covens,hardcore,2026-11-13 22:00:00,2026-12-28 14:00:00
+Phrecia,Phrecia,softcore,2025-02-20 20:00:00,2025-04-23 21:00:00
+Phrecia,Phrecia,hardcore,2025-02-20 23:00:00,2025-04-23 19:00:00
+Phrecia 2,Phrecia 2.0,softcore,2026-01-29 23:00:00,2026-02-19 21:00:00
+Phrecia 2,Phrecia 2.0,hardcore,2026-01-30 04:00:00,2026-02-19 19:00:00
+Ancestors,Ancestors,softcore,2026-06-26 00:00:00,2026-07-16 22:00:00
+Ancestors,Ancestors,hardcore,2026-06-26 05:00:00,2026-07-16 21:00:00

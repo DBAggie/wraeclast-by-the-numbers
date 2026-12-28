@@ -1,28 +1,21 @@
 """Economy statistics from the trade database. Needs: pip install duckdb numpy
 
 Writes to data/: economy_daily.csv, market_daily.csv, economy_summary.csv, players_vs_economy.csv, leagues.csv
-Usage:  python analyze_economy.py [--db C:/Dev/poe2-data/poe2.duckdb]
+Usage:  python analyze_economy.py [--game poe2] [--db C:/Dev/poe2-data/poe2.duckdb]
 """
-import argparse, csv, math
+import csv, math
 from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 import duckdb, numpy as np
+from games import parse, feed_leagues
 
-ap = argparse.ArgumentParser(); ap.add_argument("--db", default="C:/Dev/poe2-data/poe2.duckdb"); a = ap.parse_args()
-OUT = Path(__file__).resolve().parent.parent / "data"
+a = parse(__doc__, db=True); G, OUT = a.g, a.out
 c = duckdb.connect(a.db, read_only=True)
-CUR = "Metadata/Items/Currency/"
-ITEMS = {"exalted": "CurrencyAddModToRare", "chaos": "CurrencyRerollRare", "annulment": "CurrencyRemoveMod",
-         "whittling": "OmenOnChaosLowestLevelMod", "fracturing": "CurrencyFractureRare", "perfect_exalted": "CurrencyAddModToRare3",
-         "perfect_chaos": "CurrencyRerollRare3", "light": "OmenOnAnnulRemoveAbyssMod", "hinekora": "CurrencyHinekorasLock", "mirror": "CurrencyDuplicate"}
-ident = lambda s: c.execute("select id from items where path = ?", [CUR + s]).fetchone()[0]
-D = ident("CurrencyModValues"); ID = {k: ident(v) for k, v in ITEMS.items()}; NAME = {v: k for k, v in ID.items()}
+ident = lambda s: c.execute("select id from items where path = ?", [s]).fetchone()[0]
+ITEMS = G["items"]; D = ident("Metadata/Items/Currency/CurrencyModValues"); ID = {k: ident(v) for k, v in ITEMS.items()}; NAME = {v: k for k, v in ID.items()}
 E, H = ID["exalted"], ID["chaos"]
-# version, league in the feed, launch day, launch of the next one (0.1 carries on forever as the permanent league, so it is cut there)
-LEAGUES = [("0.1", "Early Access", "2024-12-06", "2025-04-04"), ("0.2", "Dawn of the Hunt", "2025-04-04", ""), ("0.3", "Rise of the Abyssal", "2025-08-29", ""),
-           ("0.4", "Fate of the Vaal", "2025-12-12", ""), ("0.5", "Runes of Aldur", "2026-05-29", ""), ("0.5.5", "Forbidden Rites", "2026-09-04", ""),
-           ("1.0", "Conquerors of Wraeclast", "2026-12-11", "")]
+LEAGUES = feed_leagues(G)                         # version, league in the feed, launch day, launch of the next one if trades must be cut there
 START = {v: date.fromisoformat(s) for v, _, s, _ in LEAGUES}
 last_full = c.execute("select max(hour)::date - 1 from trades").fetchone()[0]          # today is never complete
 c.execute("create temp table lg(v varchar, league varchar, s date, e date)")
@@ -46,7 +39,7 @@ c.execute(f"""create temp table val as select t.v,t.hc,t.d,a,b, case when a={D} 
 tot = {(v, hc, d): (x, n) for v, hc, d, x, n in c.execute("select v,hc,d,sum(dv),count(*) from val group by all").fetchall() if x}
 inv = {(v, hc, d, i): x for v, hc, d, i, x in c.execute(f"select v,hc,d,i,sum(dv) from (select v,hc,d,a i,dv from val union all select v,hc,d,b,dv from val) where i in ({','.join(map(str, [D, *ID.values()]))}) group by all").fetchall() if x}
 
-MIN_DIV, MIN_UNITS = 20, {"mirror": 3, "hinekora": 3}
+MIN_DIV, MIN_UNITS = 20, G["min_units"]
 rows, series = [], defaultdict(dict)
 for v, hc, d, i, units, dv, p in c.execute(f"select v,hc,d,i,units,dv,p from price2 where i in ({','.join(map(str, ID.values()))}) order by v,hc,i,d").fetchall():
     k = NAME[i]; ok = dv is not None and p is not None and dv >= MIN_DIV and units >= MIN_UNITS.get(k, 0); day = (d - START[v]).days
@@ -93,14 +86,14 @@ def boot(pairs, n=2000, block=7):               # moving blocks of 7 days inside
         z = np.concatenate(z)[:size]; out.append(corr(z[:, 0], z[:, 1]))
     return np.percentile(out, [2.5, 97.5])
 res, pool = [], defaultdict(list)
-CUT = {"0.5": 97}                                # after this day Steam counts Forbidden Rites players too
+CUT = G["cut"]                                # after this day Steam counts Forbidden Rites players too
 for v, *_ in LEAGUES:
     hi = min(90, CUT.get(v, 999), max((d - START[v]).days for (vv, h, d) in tot if vv == v))
     if hi < 40: continue
     P = {i: pl.get(START[v] + timedelta(i)) for i in range(0, hi + 1)}
     V = defaultdict(float)
     for (vv, h, d), (x, n) in tot.items():
-        if vv == v or (v == "0.5.5" and vv == "0.5"): V[(d - START[v]).days] += x     # both leagues, softcore and hardcore, like Steam
+        if vv == v or vv == G["together"].get(v): V[(d - START[v]).days] += x     # both leagues, softcore and hardcore, like Steam
     dp = changes(P, v, hi=hi)
     for name, s in (("trade volume", V), ("exalted per divine", {i: 1 / q for i, q in series[v, False, "exalted"].items()}), ("mirror price", series[v, False, "mirror"])):
         dq = changes(s, v, hi=hi)

@@ -1,0 +1,256 @@
+event,league,day,time_utc,title,mode,measure,change_pct,usual_change_pct,bigger_than_pct_of_similar_periods
+scry,3.25,3,2024-07-29 08:35,Scrying and scarab exploit shut down,s,ch,-39.3,-6.8,100
+scry,3.25,3,2024-07-29 08:35,Scrying and scarab exploit shut down,s,ann,-25.1,-13.1,64
+scry,3.25,3,2024-07-29 08:35,Scrying and scarab exploit shut down,s,hin,156.4,39.2,100
+scry,3.25,3,2024-07-29 08:35,Scrying and scarab exploit shut down,s,vol,424.8,42.0,100
+scry,3.25,3,2024-07-29 08:35,Scrying and scarab exploit shut down,h,ch,-37.3,-13.8,97
+scry,3.25,3,2024-07-29 08:35,Scrying and scarab exploit shut down,h,vol,341.2,16.7,100
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,ex,2.5,-3.0,28
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,ch,-4.5,-3.5,12
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,ann,3.3,-5.5,45
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,fra,-4.5,0.4,27
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,val,6.5,6.6,1
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,msh,14.9,18.3,17
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,apo,3.9,0.5,35
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,hin,46.0,28.8,53
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,hou,9.0,17.2,28
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,mir,15.9,19.1,16
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,s,vol,24.2,11.8,40
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,h,ex,-20.0,4.4,72
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,h,ch,-12.3,-4.0,79
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,h,vol,-8.0,-1.5,19
+p3251,3.25,19,2024-08-14 21:00,Patch 3.25.1: Kingsmarch and Tier 17 maps,all,players,-18.2,-16.6,
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,ex,-17.8,9.5,88
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,ch,-5.5,-8.6,12
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,ann,-24.2,-6.1,62
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,fra,-18.3,10.4,88
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,val,-4.5,0.0,53
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,msh,12.2,1.4,100
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,apo,1.0,2.1,0
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,hin,18.3,1.8,94
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,hou,4.1,2.3,38
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,mir,13.5,0.8,100
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,s,vol,-67.8,-0.6,100
+ea,3.25,133,2024-12-06 19:00,Path of Exile 2: Early Access,all,players,-41.1,19.8,
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,ex,37.8,-5.1,98
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,ch,-0.8,-4.2,31
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,ann,46.7,-7.8,93
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,fra,38.2,0.2,96
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,val,15.9,8.6,50
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,msh,13.5,20.4,38
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,apo,2.4,1.5,4
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,hin,26.3,31.0,21
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,hou,44.0,21.4,62
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,mir,16.3,22.4,35
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,s,vol,22.0,14.6,21
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,h,ex,-3.6,0.0,9
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,h,ch,-2.9,-5.3,33
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,h,ann,-3.1,-2.1,2
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,h,fra,9.4,5.1,16
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,h,vol,5.0,-2.0,21
+unravel,3.26,17,2025-06-30 23:00,Orb of Unravelling crafting bug fixed,all,players,-18.1,-17.6,
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,ex,6.5,1.9,26
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,ch,4.2,1.1,29
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,ann,13.9,4.3,52
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,fra,9.0,-0.8,67
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,val,2.3,-0.2,23
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,msh,0.7,2.6,19
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,apo,-6.3,-2.4,43
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,hin,24.6,8.6,72
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,hou,3.2,2.8,3
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,mir,2.1,3.0,9
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,s,vol,-11.6,-13.6,19
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,h,ex,-1.0,-2.5,13
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,h,ch,-2.8,-0.4,63
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,h,ann,-22.9,-2.1,93
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,h,fra,-3.2,-0.7,13
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,h,val,-0.6,1.0,12
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,h,vol,-20.0,-18.4,5
+valdo5,3.26,39,2025-07-22 23:33,Valdo's Map trade-in removed,all,players,-25.4,-17.6,
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,ex,2.5,-0.9,14
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,ch,-3.9,-1.7,37
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,ann,-4.1,2.3,33
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,fra,0.4,-1.1,21
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,val,-5.3,-2.2,41
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,msh,3.6,1.3,43
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,apo,9.0,-0.3,65
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,hin,7.4,1.4,67
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,hou,4.1,-0.3,50
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,mir,2.2,1.0,29
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,s,vol,-49.3,-13.0,96
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,h,ch,13.0,1.1,90
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,h,vol,-64.8,-14.1,99
+p03,3.26,77,2025-08-29 20:00,Path of Exile 2: 0.3,all,players,-37.9,-15.0,
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,ex,-0.5,-6.8,36
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,ch,16.2,-5.8,89
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,ann,-5.8,-8.6,14
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,fra,-2.6,1.6,26
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,val,21.7,7.9,66
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,msh,-9.1,23.4,99
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,apo,-0.6,1.6,21
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,hin,13.7,32.7,57
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,hou,-8.6,23.3,79
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,mir,-2.2,26.5,95
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,s,vol,38.2,21.2,40
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,ex,-9.2,-2.8,34
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,ch,-5.3,-6.6,14
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,ann,-16.1,-8.3,42
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,fra,5.3,1.1,28
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,val,25.5,16.5,20
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,msh,10.0,20.7,39
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,hin,65.5,40.7,51
+p327c,3.27,12,2025-11-12 22:30,Patch 3.27.0c: better Breach rewards,h,vol,17.0,3.9,36
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,ex,14.2,-0.9,83
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,ch,-1.0,1.6,25
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,ann,3.7,2.2,12
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,fra,-7.3,-0.4,57
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,val,-7.8,-1.9,58
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,msh,8.2,2.8,38
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,apo,-1.7,-3.8,27
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,hin,3.6,9.4,29
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,hou,22.1,3.4,79
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,mir,10.5,2.2,60
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,s,vol,-48.8,-12.8,97
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,h,ex,-8.4,-1.9,37
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,h,ch,1.3,-0.3,44
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,h,fra,-15.8,2.2,82
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,h,val,3.2,-0.5,23
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,h,msh,-3.9,8.6,56
+p04,3.27,42,2025-12-12 19:00,Path of Exile 2: 0.4,h,vol,-66.9,-17.6,100
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,ex,-16.5,-8.9,44
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,ch,-29.5,-5.5,95
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,ann,-1.6,-13.1,53
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,fra,15.1,3.0,68
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,val,83.0,13.6,95
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,msh,38.0,24.2,49
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,apo,8.6,3.5,26
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,hin,66.5,39.2,65
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,hou,31.9,21.5,31
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,mir,107.7,31.3,100
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,s,vol,177.4,38.3,90
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,h,ex,-35.5,-2.5,80
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,h,ch,-35.8,-7.9,100
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,h,ann,18.1,-10.6,89
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,h,fra,40.6,18.8,70
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,h,hin,91.1,48.6,84
+memory,3.28,5,2026-03-11 04:14,Memory Altar loop fixed,h,vol,122.7,15.7,86
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,ex,1.0,-5.9,39
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,ch,6.3,-5.6,69
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,ann,-0.4,-9.2,37
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,fra,-7.4,3.0,65
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,val,21.4,9.4,60
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,msh,15.2,21.4,28
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,apo,-6.3,2.9,66
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,hin,31.0,34.1,11
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,hou,23.7,21.6,10
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,mir,20.4,27.0,27
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,s,vol,30.7,21.2,29
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,h,ch,-13.3,-6.2,62
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,h,ann,7.0,-9.9,67
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,h,fra,27.0,2.6,79
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,h,val,67.2,21.6,84
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,h,apo,-4.8,9.3,57
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,h,hin,27.2,42.5,36
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,h,vol,26.1,1.6,59
+p328c,3.28,11,2026-03-17 22:32,Patch 3.28.0c: new Mirage wishes,all,players,-23.0,-18.5,
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,ex,6.4,1.4,26
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,ch,-9.5,-0.9,96
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,ann,1.1,3.8,12
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,fra,12.4,-1.3,80
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,val,-10.4,-0.5,88
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,msh,0.9,0.9,2
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,apo,13.3,1.7,71
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,hin,6.3,1.0,53
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,hou,2.9,-0.0,37
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,mir,2.2,0.6,33
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,s,vol,-66.5,-12.0,100
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,h,ch,2.4,1.0,13
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,h,vol,-65.1,-13.7,94
+p05,3.28,84,2026-05-29 20:00,Path of Exile 2: 0.5,all,players,-30.2,-11.2,
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,ex,-17.4,-8.1,54
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,ch,-25.1,-5.6,86
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,ann,-18.3,-11.4,41
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,fra,10.1,2.8,45
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,val,35.7,13.6,74
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,msh,2.3,24.9,78
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,apo,19.0,3.5,79
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,hin,-4.8,37.9,98
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,hou,4.1,22.3,54
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,mir,34.6,30.1,20
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,s,vol,82.4,33.5,71
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,h,ex,-69.3,-0.0,100
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,h,ch,-20.3,-6.7,80
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,h,ann,-0.8,-9.9,33
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,h,fra,89.1,11.7,100
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,h,hin,56.3,55.5,9
+p3291,3.29,6,2026-07-30 21:31,Patch 3.29.1: league improvements,h,vol,130.8,12.7,89
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,ex,13.8,-2.0,71
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,ch,4.8,-4.0,64
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,ann,2.1,-5.7,36
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,fra,-12.6,1.5,76
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,val,5.0,6.8,15
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,msh,17.9,18.0,1
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,apo,-4.6,1.6,53
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,hin,30.3,28.8,4
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,hou,24.3,17.7,24
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,mir,21.2,18.7,15
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,s,vol,5.2,13.7,29
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,ex,17.9,2.7,59
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,ch,-1.2,-4.9,44
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,ann,9.3,-5.0,60
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,fra,-0.4,5.1,32
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,val,10.8,14.9,11
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,msh,25.0,10.5,52
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,apo,-4.8,5.7,45
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,hin,78.4,34.3,75
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,h,vol,7.3,-3.2,30
+infamy,3.29,19,2026-08-12 21:30,Scarab mercenaries no longer drop loot unbeaten,all,players,-30.4,-16.6,
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,ex,-6.2,1.7,60
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,ch,-6.9,1.6,81
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,ann,40.9,2.2,100
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,fra,3.0,-1.7,41
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,val,7.2,-2.6,76
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,msh,22.7,2.3,98
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,apo,22.3,-4.2,100
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,hin,12.7,8.0,26
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,hou,35.0,2.7,94
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,mir,18.0,2.1,90
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,s,vol,-58.0,-12.8,100
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,h,ch,2.6,-0.4,75
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,h,ann,24.6,-2.2,100
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,h,fra,23.3,-0.8,89
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,h,val,7.5,0.9,35
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,h,apo,31.2,3.5,97
+p055,3.29,42,2026-09-04 20:00,Path of Exile 2: 0.5.5,h,vol,-33.6,-16.7,73
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,ex,-22.7,-8.7,81
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,ch,-20.2,-7.6,74
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,ann,-41.5,-12.8,88
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,fra,13.4,2.4,66
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,val,28.9,13.6,58
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,msh,14.3,24.9,42
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,apo,18.9,3.3,78
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,hin,38.5,35.8,11
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,hou,18.3,19.9,5
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,mir,72.7,29.3,98
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,s,vol,165.1,32.5,89
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,h,ch,-3.5,-8.2,33
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,h,ann,6.5,-12.2,63
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,h,fra,82.1,11.7,100
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,h,hin,24.3,45.6,71
+loot330,3.30,6,2026-11-19 20:32,Patch 3.30.0d: currency drops corrected,h,vol,169.3,12.7,93
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,ex,-6.0,3.9,59
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,ch,-3.9,-0.9,41
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,ann,26.5,2.0,86
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,fra,10.2,-1.9,72
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,val,-13.7,2.9,99
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,msh,-9.5,9.9,93
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,apo,1.0,-1.7,36
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,hin,-11.4,16.5,96
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,hou,-9.6,7.6,78
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,mir,-10.3,9.8,96
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,s,vol,-64.8,0.9,100
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,h,ch,2.0,-1.8,68
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,h,fra,13.7,0.2,67
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,h,val,-19.7,9.5,92
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,h,vol,-72.4,-8.6,99
+p10,3.30,28,2026-12-11 19:00,Path of Exile 2: 1.0,all,players,-66.9,-16.3,

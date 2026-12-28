@@ -1,4 +1,4 @@
-data/raw_players/
+raw_players/
 __pycache__/
 *.duckdb
 *.duckdb.wal

@@ -4,7 +4,9 @@ Safe to re-run: archived pages are cached in data/raw_players, only new data is 
 Sources, in order of preference:
   1. SteamCharts chart-data.json, live            (last ~30 days hourly, ~60 before that daily peaks)
   2. The same file as saved by the Wayback Machine (same shape, older windows)
-  3. SteamCharts ranking pages in the Wayback Machine (30 days of daily player-hours; / 24 = daily average)
+  3. For Path of Exile 1 only, an open dataset of five-minute readings, December 2017 to August 2020 (Wannigamage and others,
+     doi.org/10.17632/ycy3sy3vj2.1, CC BY 4.0), kept here as hourly averages in data/poe1/players_hourly_2017_2020.csv
+  4. SteamCharts ranking pages in the Wayback Machine (30 days of daily player-hours; / 24 = daily average)
 The Game Census (CC BY 4.0) peaks are kept in their own column as a cross-check only: against SteamCharts
 they run low, on some days by half, so they are never used to fill a gap.
 
@@ -31,6 +33,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--game", choices=GAMES, default="poe2")
 ap.add_argument("--contact", default="")
 ap.add_argument("--max-seconds", type=int, default=0, help="stop fetching after N seconds, keep what was cached")
+ap.add_argument("--offline", action="store_true", help="fetch nothing, rebuild the CSVs from pages already saved")
 args = ap.parse_args()
 APP, SUB, LAUNCHES = GAMES[args.game]
 LAUNCHES = [date.fromisoformat(d) for d in LAUNCHES]
@@ -46,6 +49,8 @@ class OutOfTime(Exception):
 
 
 def get(url, tries=4):
+    if args.offline:
+        return None
     for i in range(tries):
         if args.max_seconds and time.time() - T0 > args.max_seconds:
             raise OutOfTime
@@ -78,7 +83,7 @@ def cached(name, url):
 def cdx(name, query):
     """Archive listing, refreshed when older than a day."""
     f = RAW / (name + ".txt")
-    if not f.exists() or time.time() - f.stat().st_mtime > 86400:
+    if not args.offline and (not f.exists() or time.time() - f.stat().st_mtime > 86400):
         b = get(CDX + query)
         if b is not None:
             f.write_bytes(b)
@@ -147,6 +152,12 @@ def main():
     by_day = defaultdict(list)
     for t, v in hourly.items():
         by_day[datetime.fromtimestamp(t, timezone.utc).date()].append(v)
+    ds = {}                         # day -> (average, peak, hours) from the open dataset
+    if (DATA / "players_hourly_2017_2020.csv").exists():
+        q = defaultdict(list)
+        for r in csv.DictReader(open(DATA / "players_hourly_2017_2020.csv")):
+            q[date.fromisoformat(r["utc_hour"][:10])].append((float(r["average_players"]), int(r["peak_players"])))
+        ds = {d: (sum(a for a, _ in v) / len(v), max(p for _, p in v), len(v)) for d, v in q.items() if len(v) >= 20}
     for f in RAW.glob("rank_*.gz"):
         add_ranking(gzip.decompress(f.read_bytes()))
     miss_f = RAW / "rank_without_poe2.txt" if args.game == "poe2" else RAW / "rank_without_poe1.txt"
@@ -165,12 +176,16 @@ def main():
         # Weeks right after a launch first: they matter most, and PoE2 ranks high enough to be listed.
         order = sorted((START + timedelta(i) for i in range((today - START).days)),
                        key=lambda d: (d - max(l for l in LAUNCHES if l <= d)).days)
+        tried = 0
         for d in order:
-            if d in hours_daily or len(by_day[d]) >= 20:
+            if d in hours_daily or d in ds or len(by_day[d]) >= 20:
                 continue
+            if tried and tried % 50 == 0:
+                print(f"  {tried} pages fetched, now at days like {d}", flush=True)
             c = [s for s in snaps if d + timedelta(1) <= s[0] <= d + timedelta(29) and s[2] + str(s[1]) not in miss]
             c.sort(key=lambda s: (s[1] == 0, -s[0].toordinal(), s[1]))      # /top pages first, latest first
             for s in c[:5]:
+                tried += 1
                 key = s[2] + str(s[1])
                 b = get(f"https://web.archive.org/web/{s[2]}id_/{s[3]}")
                 if b and add_ranking(b):
@@ -182,6 +197,15 @@ def main():
                     miss_f.write_text("\n".join(sorted(miss)))
     except OutOfTime:
         done = False
+
+    # A ranking page's first and last days are partial and skipped above, but a day beside a gap can still be partly counted.
+    known = lambda d: len(by_day.get(d, [])) >= 20 or d in ds or d in hours_daily
+    level = lambda d: sum(by_day[d]) / len(by_day[d]) if len(by_day.get(d, [])) >= 20 else ds[d][0] if d in ds else hours_daily[d] / 24
+    for d in sorted(hours_daily):
+        near = [d + timedelta(k) for k in (-1, 1)]
+        if len(by_day.get(d, [])) >= 20 or d in ds or all(map(known, near)) or any(x in LAUNCHES for x in [d, *near]): continue
+        if (n := next(filter(known, near), None)) and hours_daily[d] / 24 < 0.85 * level(n) and not hours_daily[d] / 24 >= 0.62 * peak_daily.get(d, 1e9):
+            print("  partly counted, left out:", d); del hours_daily[d]
 
     out = DATA
     b = get(f"https://steamcharts.com/app/{APP}") if done else None
@@ -203,9 +227,11 @@ def main():
         for d in days:
             h = by_day.get(d, [])
             if len(h) >= 20: pk, ps = max(h), "steamcharts_hourly"
+            elif d in ds: pk, ps = ds[d][1], "open_dataset"
             elif d in peak_daily: pk, ps = peak_daily[d], "steamcharts_daily"
             else: pk, ps = "", ""
             if len(h) >= 20: av, s = round(sum(h) / len(h), 1), "steamcharts_hourly"
+            elif d in ds: av, s = round(ds[d][0], 1), "open_dataset"
             elif d in hours_daily: av, s = round(hours_daily[d] / 24, 1), "steamcharts_player_hours"
             else: av, s = "", ""
             n_peak += pk != ""; n_avg += av != ""
