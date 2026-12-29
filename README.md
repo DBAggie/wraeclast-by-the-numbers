@@ -13,6 +13,7 @@ The site is plain HTML, CSS and JavaScript with no libraries, tracking or server
 | `poe1/` | `data/poe1/site_data.json` |
 | `poe2/` | `data/site_data.json` |
 | `help.html`, open questions for the community | none |
+| `characters.html`, where players add a character | `data/characters/`, and the server in [`api/`](api/README.md) |
 
 `poe1/league/` and `poe2/league/` hold one page per league. They are made from each `leagues.html`, so edit that one and never the copies.
 
@@ -60,6 +61,7 @@ Trade history is about 1.3 GB per game, so it is not in this repository. `fetch_
 ## Publish it
 
     pip install playwright
+    python scripts/character_terms.py --poe1 PathOfBuilding --poe2 PathOfBuilding-PoE2     # word lists for submitted characters, after a new league
     python scripts/publish.py --clear     # before editing a page: takes the saved copies out
     python scripts/publish.py             # after editing or updating data, as the last step
 

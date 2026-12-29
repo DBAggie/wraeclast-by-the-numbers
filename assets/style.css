@@ -121,3 +121,15 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .hl{list-style:none;margin:20px 0 0;padding:0}.hl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;padding:20px 0;border-top:1px solid #46434a;scroll-margin-top:12px}.hl .id{font-weight:600;font-size:18px;color:#f0a0a0;font-variant-numeric:tabular-nums}
 .hl h3{margin:0;font-size:18px;line-height:1.35}.hl p{margin:6px 0 0;color:#cfccd0;max-width:72ch}.hl p strong{color:#eceaea}
 .toc{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}.toc a{display:inline-block;padding:10px 16px;border:1px solid #6d6a70;border-radius:6px;text-decoration:none}.toc a:hover{border-color:#eceaea}
+/* the page where players add a character */
+.form{margin-top:24px;max-width:760px}.form textarea,.form input[type=text],.form select{display:block;width:100%;margin-top:8px;padding:11px 13px;min-height:46px;border:1px solid #6d6a70;border-radius:6px;background:#141315;color:#eceaea;font:16px 'Instrument Sans',sans-serif}.form textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px;resize:vertical}
+.form :is(textarea,input,select):focus-visible{outline:2px solid #eceaea;outline-offset:2px}.form ol{margin:0 0 14px;padding-left:22px}.form li{margin:4px 0}
+.go2{margin-top:16px;padding:0 22px;background:#8a2327;border-color:#c0555a;font-weight:600}.go2:hover{background:#a32b30}.go2:disabled{opacity:.6;cursor:default}
+.msg{margin:12px 0 0;min-height:24px;color:#cfccd0}.msg.bad{color:#ff9ea0;font-weight:600}
+.box{margin-top:12px;padding:22px 24px;background:#252327;border:1px solid #46434a;border-radius:8px;max-width:760px}.box h3{font-size:22px;outline:0}.box p{margin:6px 0 0;color:#cfccd0}.box h4{margin:18px 0 4px;font-size:15px}.box ul{margin:0;padding-left:20px;color:#cfccd0}
+.box pre{margin:0 0 12px;max-height:380px;overflow:auto;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.form fieldset{margin:28px 0 0;padding:0;border:0;min-width:0}.form legend{padding:0}.form legend span{color:#b5b1b6}.ticks2{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:10px}.ticks2 label,.tick{display:flex;gap:10px;align-items:center;min-height:44px}.tick{align-items:flex-start;margin-top:16px}.form input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:#c0555a}.tick input{margin-top:3px!important}
+.know{margin:10px 0 0;padding-left:20px;color:#cfccd0}.form .know li{margin:8px 0}.know strong{color:#eceaea}
+.flag{margin:18px 0 0;padding:12px 16px;border-left:3px solid #e0a24a;background:#2c2822;max-width:760px}.key{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.key code{font:600 20px ui-monospace,Consolas,monospace;color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+.top:has(nav a:nth-child(10)){gap:10px 18px}.top nav:has(a:nth-child(10)){gap:4px 12px}@media (max-width:1365px){.top nav:has(a:nth-child(10)){margin-left:0;gap:4px 24px}}

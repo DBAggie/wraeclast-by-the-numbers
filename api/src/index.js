@@ -1,0 +1,84 @@
+// Stores submitted characters and serves them. Every record is rebuilt here by check(), so nothing outside its lists is stored, whatever is sent.
+import { terms, check, print } from "../../assets/character.js";
+import poe1 from "../../data/characters/terms-poe1.json";
+import poe2 from "../../data/characters/terms-poe2.json";
+import leagues from "../../data/characters/leagues.json";
+const T = { poe1: terms(JSON.parse(poe1)), poe2: terms(JSON.parse(poe2)) }, LEAGUES = JSON.parse(leagues);
+
+const TABLES = [
+  "CREATE TABLE IF NOT EXISTS characters (id TEXT PRIMARY KEY, week TEXT NOT NULL, game TEXT NOT NULL, league TEXT NOT NULL, class TEXT NOT NULL, ascendancy TEXT NOT NULL, print TEXT NOT NULL UNIQUE, code TEXT NOT NULL UNIQUE, data TEXT NOT NULL) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS by_league ON characters (game, league, id)", "CREATE INDEX IF NOT EXISTS by_class ON characters (game, class, id)", "CREATE INDEX IF NOT EXISTS by_ascendancy ON characters (game, ascendancy, id)",
+  "CREATE TABLE IF NOT EXISTS notes (name TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID"];
+let ready; const db = env => (ready ??= env.DB.batch(TABLES.map(s => env.DB.prepare(s))).catch(e => { ready = null; throw e; })).then(() => env.DB);
+
+const ABC = "23456789abcdefghjkmnpqrstuvwxyz", random = n => { let s = ""; while (s.length < n) for (const b of crypto.getRandomValues(new Uint8Array(n * 2))) if (b < 248 && s.length < n) s += ABC[b % 31]; return s; };
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const monday = () => { const d = new Date(); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };            // only the week is kept
+const cleanCode = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40);
+class Stop extends Error { constructor(status, message, more) { super(message); this.status = status; this.more = more; } }
+
+async function body(req) {
+  if (+(req.headers.get("content-length") || 0) > 200000) throw new Stop(413, "Too large.");
+  const s = await req.text(); if (s.length > 200000) throw new Stop(413, "Too large.");
+  try { const j = JSON.parse(s); if (j && typeof j === "object") return j; } catch { } throw new Stop(400, "This isn't valid JSON.");
+}
+
+async function add(req, env) {
+  const b = await body(req); if (b.consent !== true) throw new Stop(400, "Please agree to the terms first.");
+  const game = b.character?.game; if (!Object.hasOwn(T, game)) throw new Stop(400, "Unknown game.");
+  const { record, errors } = check(b.character, T[game], LEAGUES); if (errors.length) throw new Stop(422, errors[0], { errors });
+  const D = await db(env), today = new Date().toISOString().slice(0, 10), old = b.replace ? await sha(cleanCode(b.replace)) : null;
+  const [n, same, mine] = (await D.batch([
+    D.prepare("SELECT name, value FROM notes WHERE name IN ('total', ?)").bind("day " + today), D.prepare("SELECT code FROM characters WHERE print = ?").bind(await sha(print(record))), D.prepare("SELECT id FROM characters WHERE code = ?").bind(old || "-")])).map(r => r.results);
+  const note = k => +(n.find(x => x.name === k)?.value || 0);
+  if (old && !mine.length) throw new Stop(404, "We don't know that code. Check it, or leave it empty to add a new entry.");
+  if (same.length && same[0].code !== old) throw new Stop(409, "This exact character is already in the database.");
+  if (note("day " + today) >= +env.MAX_PER_DAY) throw new Stop(503, "We have reached today's limit. Please try again tomorrow.");
+  if (!old && note("total") >= +env.MAX_CHARACTERS) throw new Stop(503, "The database is full for now.");
+  const id = random(10), code = random(20), week = monday(), up = "INSERT INTO notes (name, value) VALUES (?, '1') ON CONFLICT (name) DO UPDATE SET value = value + 1";
+  await D.batch([...(old ? [D.prepare("DELETE FROM characters WHERE code = ?").bind(old)] : [D.prepare(up).bind("total")]), D.prepare(up).bind("day " + today), D.prepare("DELETE FROM notes WHERE name LIKE 'day %' AND name <> ?").bind("day " + today),
+    D.prepare("INSERT INTO characters VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, week, game, record.league, record.class, record.ascendancy || "", await sha(print(record)), await sha(code), JSON.stringify({ id, week, ...record }))]);
+  return [{ id, delete_code: code.match(/.{5}/g).join("-") }, 201];
+}
+
+async function remove(req, env) {
+  const c = cleanCode((await body(req)).code); if (c.length !== 20) throw new Stop(400, "A delete code has 20 letters and digits.");
+  const D = await db(env), r = await D.prepare("DELETE FROM characters WHERE code = ? RETURNING id").bind(await sha(c)).all(); if (!r.results.length) throw new Stop(404, "No character has that code. It may already be deleted.");
+  await D.prepare("UPDATE notes SET value = value - 1 WHERE name = 'total'").run(); return [{ deleted: r.results[0].id }];
+}
+
+async function list(q, env) {
+  const D = await db(env), limit = Math.min(40, Math.max(1, parseInt(q.get("limit")) || 20)), after = (q.get("after") || "").slice(0, 20), game = q.get("game"), by = ["league", "class", "ascendancy"].filter(k => q.get(k));
+  if (game && !Object.hasOwn(T, game)) throw new Stop(400, "game must be poe1 or poe2."); if (by.length > 1 || by.length && !game) throw new Stop(400, "Give game and at most one of league, class or ascendancy. For more, use the full download.");
+  const where = ["id > ?"], v = [after]; if (by.length) { where.unshift("game = ?", by[0] + " = ?"); v.unshift(game, q.get(by[0])); } else if (game) { const c = Object.keys(T[game].classes); where.unshift("game = ?", `class IN (${c.map(() => "?")})`); v.unshift(game, ...c); }
+  const r = (await D.prepare(`SELECT id, data FROM characters WHERE ${where.join(" AND ")} ORDER BY id LIMIT ?`).bind(...v, limit).all()).results;
+  return `{"next":${r.length === limit ? JSON.stringify(r.at(-1).id) : "null"},"characters":[${r.map(x => x.data).join(",")}]}`;          // the stored text as it is, to save work
+}
+
+async function stats(env) {          // counted once a minute while small, then once an hour, because every row read counts towards the free limit
+  const D = await db(env), k = (await D.prepare("SELECT value FROM notes WHERE name = 'stats'").first())?.value, s = k && JSON.parse(k); if (s && Date.now() - s.at < (s.stats.total < 500 ? 6e4 : 36e5)) return [s.stats];
+  const r = (await D.prepare("SELECT game, league, class, ascendancy, COUNT(*) AS n FROM characters GROUP BY game, league, class, ascendancy").all()).results, out = { total: r.reduce((a, x) => a + x.n, 0), counts: r };
+  await D.prepare("INSERT OR REPLACE INTO notes VALUES ('stats', ?)").bind(JSON.stringify({ at: Date.now(), stats: out })).run(); return [out];
+}
+
+const HOME = { name: "Wraeclast by the numbers: submitted characters", about: "https://dbaggie.github.io/wraeclast-by-the-numbers/characters.html", download: "https://github.com/DBAggie/wraeclast-by-the-numbers/tree/characters", limits: "60 requests a minute. For everything at once, use the download.",
+  read: ["/v1/stats", "/v1/characters?game=poe2&ascendancy=Deadeye&limit=20&after=ID", "/v1/characters/ID"] };
+
+async function route(req, env) {
+  const u = new URL(req.url), p = u.pathname.replace(/\/+$/, "") || "/", post = req.method === "POST"; if (!post && req.method !== "GET" && req.method !== "HEAD") throw new Stop(405, "Use GET or POST.");
+  if (post && req.headers.get("origin") !== env.SITE) throw new Stop(403, "Characters can only be added or deleted on the site.");
+  const who = req.headers.get("cf-connecting-ip") || "local"; if (!(await env[post ? "WRITES" : "READS"].limit({ key: who })).success) throw new Stop(429, "Too many requests. Wait a minute and try again.");
+  if (post) return p === "/v1/characters" ? add(req, env) : p === "/v1/delete" ? remove(req, env) : Promise.reject(new Stop(404, "Not found."));
+  if (p === "/") return [HOME]; if (p === "/v1/stats") return stats(env); if (p === "/v1/characters") return [await list(u.searchParams, env)];
+  const m = /^\/v1\/characters\/([a-z0-9]{10})$/.exec(p); if (m) { const r = await (await db(env)).prepare("SELECT data FROM characters WHERE id = ?").bind(m[1]).first(); if (r) return [r.data]; }
+  throw new Stop(404, "Not found.");
+}
+
+export default {
+  async fetch(req, env) {
+    const h = { "access-control-allow-origin": "*", "content-type": "application/json; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": "no-store" };
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...h, "access-control-allow-methods": "GET, POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
+    try { const [x, status = 200] = await route(req, env); return new Response(req.method === "HEAD" ? null : typeof x === "string" ? x : JSON.stringify(x), { status, headers: h }); }
+    catch (e) { const s = e instanceof Stop ? e.status : 500; return new Response(JSON.stringify({ error: s === 500 ? "Something went wrong on our side. Please try again later." : e.message, ...e.more }), { status: s, headers: { ...h, ...(s === 429 ? { "retry-after": "60" } : {}) } }); }
+  }
+};

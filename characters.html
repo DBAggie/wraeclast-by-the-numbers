@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characters</title>
+<meta name="description" content="Characters">
+<meta name="theme-color" content="#5c1518">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wraeclast by the numbers">
+<meta property="og:title" content="Characters">
+<meta property="og:description" content="Characters">
+<meta property="og:url" content="https://dbaggie.github.io/wraeclast-by-the-numbers/characters.html">
+<meta property="og:image" content="https://dbaggie.github.io/wraeclast-by-the-numbers/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=12">
+</head>
+<body>
+<noscript><p class="load-error">Adding a character needs JavaScript, because your browser does the cleaning.</p></noscript>
+<div id="app">
+<div style="font-size: 16px; line-height: 1.55; background: #1a191b">
+<header class="top"><a class="brand" href="./">Wraeclast by the numbers</a><div class="sw" role="group" aria-label="Choose a game, or both compared"><a href="poe1/">POE 1</a><a href="poe2/">POE 2</a><a href="./" aria-label="Path of Exile 1 and 2 compared">1 VS 2</a></div><nav aria-label="Main"><a href="poe1/">Path of Exile 1</a><a href="poe2/">Path of Exile 2</a><a href="help.html">Help</a></nav></header>
+<section class="hero"><div class="w"><h1>Add your character to the research</h1><p>For characters at level 90 or above, from Path of Exile 1 and 2. We keep the build. Your name, account and notes never leave your browser.</p></div></section>
+<section class="sec" aria-label="Add a character"><div class="w">
+<h2>Add a character</h2>
+<p class="flag" id="closed" hidden><strong>Not open yet.</strong> You can paste a code and see what we would keep, but nothing is sent.</p>
+<form id="read" class="form"><label for="code"><strong>1. Paste your Path of Building code</strong></label>
+<textarea id="code" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" required></textarea>
+<details class="how"><summary><span aria-hidden="true" class="q">?</span>How to get the code</summary><div><ol><li>Open Path of Building. Path of Exile 2 has <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">its own version</a>, and so does <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding">Path of Exile 1</a>.</li><li>Choose <strong>Import/Export Build</strong> and import your character, both the passive tree and the items and skills.</li><li>Under <strong>Build Sharing</strong>, press <strong>Generate</strong>, then <strong>Copy</strong>.</li><li>Paste the code here.</li></ol></div></details>
+<button class="b go2" type="submit">Read my code</button><p id="read-msg" class="msg" role="status"></p></form>
+<form id="send" class="form"><div id="step2" hidden>
+<div class="box"><h3 id="who" tabindex="-1"></h3><p id="what"></p><p class="flag" id="unsure" hidden>Most of these items don't look imported from the game. If this is a plan and not a character you play, please don't add it.</p>
+<h4>Taken out in your browser</h4><ul id="out"></ul>
+<details class="how"><summary><span aria-hidden="true" class="q">?</span>See exactly what is sent</summary><div><pre id="json" tabindex="0"></pre></div></details></div>
+<fieldset><legend><strong>2. Which league is it in?</strong> <span id="game"></span></legend><label for="league" class="vh">League</label><select id="league" required></select>
+<div class="ticks2"><label><input type="checkbox" id="hardcore"> Hardcore</label><label><input type="checkbox" id="ssf"> Solo self-found</label><label id="ruthless-row"><input type="checkbox" id="ruthless"> Ruthless</label></div></fieldset>
+<fieldset><legend><strong>3. Before you add it</strong></legend><ul class="know"><li><strong>Your gear could point to you.</strong> We store no name, but your exact items may also be on a public profile. Someone who goes to the trouble of comparing them could work out who you are.</li><li><strong>It becomes public.</strong> Anyone may download and reuse it, under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 license</a>.</li><li><strong>You can delete it later.</strong> You get a code for that. We can't take back copies that others have already downloaded.</li></ul>
+<label class="tick"><input type="checkbox" id="agree"> <span>This is my own character, and I agree that it is stored and made public as described here.</span></label>
+<details class="how"><summary><span aria-hidden="true" class="q">?</span>I added this character before</summary><div><label for="old">Enter its delete code, and the new version replaces the old one.</label><input id="old" type="text" autocomplete="off" spellcheck="false" placeholder="xxxxx-xxxxx-xxxxx-xxxxx"></div></details></fieldset>
+<button class="b go2" type="submit" id="add">Add this character</button><p id="send-msg" class="msg" role="status"></p></div></form>
+<div id="done" class="box" hidden><h3 id="thanks" tabindex="-1">Thank you, your character is in</h3><p>This is your delete code. Save it now, because we can't show it again or look it up for you.</p><p class="key"><code id="key"></code> <button class="b" type="button" id="copy">Copy</button></p><p>You need it to delete this character, or to replace it after you change your build. <a id="mine">See what we stored</a>.</p></div>
+</div></section>
+<section class="sec alt" aria-label="What we keep"><div class="w">
+<h2>What we keep and what we drop</h2>
+<div class="cards"><div><h3>We keep the build</h3><p>Class, ascendancy, level, league, passive tree, gems, items with their exact stats, and the numbers Path of Building worked out, such as life and damage.</p></div><div><h3>We drop the player</h3><p>Account and character names, their hidden markers, notes, links, the names of rare items, the game's number for each item, and any text you typed yourself.</p></div><div><h3>How we make sure</h3><p>We don't search for personal details to remove. We copy only words from lists of game terms, plus numbers. A word that isn't on a list can't get in. The server checks this a second time.</p></div><div><h3>We don't know when or where</h3><p>We store the week, not the day or time. We don't store your IP address. Cloudflare, which runs the server for us, sees it as any web host does.</p></div></div>
+</div></section>
+<section class="sec" aria-label="Get the data" id="data"><div class="w">
+<h2>Get the data</h2>
+<p class="lead"><span id="total">The database is free for everyone to use.</span></p><div class="cards"><div><h3>Everything at once</h3><p>Made once a day: <a href="https://raw.githubusercontent.com/DBAggie/wraeclast-by-the-numbers/characters/characters.csv">one row per character</a>, <a href="https://raw.githubusercontent.com/DBAggie/wraeclast-by-the-numbers/characters/items.csv.gz">one row per item</a>, or <a href="https://raw.githubusercontent.com/DBAggie/wraeclast-by-the-numbers/characters/characters.jsonl.gz">the full records</a>.</p></div><div><h3>Single requests</h3><p>The <a href="https://github.com/DBAggie/wraeclast-by-the-numbers/blob/main/api/README.md">API</a> gives you characters by game, league, class or ascendancy, up to 60 requests a minute. If you need them all, please use the daily files.</p></div><div><h3>What it can't tell you</h3><p>These are players who chose to take part. They aren't a fair sample of everyone who plays, and we can't check that each character is real. We mark how many items came straight from the game.</p></div></div>
+</div></section>
+<section class="sec alt" aria-label="Delete a character" id="delete"><div class="w">
+<h2>Delete your character</h2>
+<form id="remove" class="form"><label for="gone">Your delete code</label><input id="gone" type="text" autocomplete="off" spellcheck="false" required placeholder="xxxxx-xxxxx-xxxxx-xxxxx"><button class="b go2" type="submit">Delete it</button><p id="remove-msg" class="msg" role="status"></p></form><p class="note">It is gone from the database at once and from the daily files within a day. The host's backups keep it for up to seven more days. If you lose the code, we can't tell which character is yours, so we can't delete it for you.</p>
+</div></section>
+<footer class="foot"><div class="w"><p>Characters are read with word lists from <a href="https://github.com/PathOfBuildingCommunity">Path of Building Community</a> (MIT license). Game terms belong to Grinding Gear Games.</p><p>The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. The code is open source under the <a href="https://github.com/DBAggie/wraeclast-by-the-numbers/blob/main/LICENSE">MIT license</a>, and the data keeps the licenses of its sources. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
+</div>
+</div>
+<script type="module" src="assets/characters-page.js?v=12"></script>
+</body>
+</html>

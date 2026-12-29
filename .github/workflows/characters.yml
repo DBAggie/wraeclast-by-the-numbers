@@ -1,0 +1,26 @@
+# Once a day: saves all submitted characters to the "characters" branch, without history, so deleted ones don't stay behind.
+name: Daily character files
+on:
+  schedule: [{ cron: "23 9 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: characters
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - id: open
+        run: python3 -c "import json;print('yes=' + ('1' if json.load(open('data/characters/api.json'))['url'] else ''))" >> "$GITHUB_OUTPUT"
+      - if: steps.open.outputs.yes
+        run: python3 scripts/fetch_characters.py "$RUNNER_TEMP/out"
+      - if: steps.open.outputs.yes
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b characters && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Characters of $(date -u +%F)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" characters

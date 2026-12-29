@@ -33,6 +33,8 @@ P = {
     "poe2/compare.html": ("Compare Path of Exile 2 leagues by player count and prices", "Put any two PoE 2 leagues side by side by days since launch, on players and currency prices.", "Path of Exile 2 leagues"),
     "poe2/methods.html": ("How these Path of Exile 2 statistics are calculated", "Every PoE 2 figure on this site in plain words: what it means, why we chose it, its formula, and what it can't tell you.", "Path of Exile 2 methods"),
 }
+OPEN = bool(json.loads((R / "data/characters/api.json").read_text())["url"])          # is the server for characters running? Until then its page stays out of the menu and out of search
+if OPEN: P["characters.html"] = ("Add your Path of Exile character to a free, anonymous build database", "Share a level 90 or higher PoE 1 or PoE 2 character from Path of Building. Names and accounts are taken out in your browser. Anyone can download the data.", "")
 PART = {"players": "Players", "economy": "Economy", "events": "Events", "outlook": "Outlook", "leagues": "Leagues", "compare": "Compare", "methods": "Methods"}
 esc = lambda s: html.escape(s, quote=True)
 rd = lambda p: (R / p).read_text(encoding="utf-8")
@@ -67,6 +69,8 @@ def dress(p, t, title, desc, label, crumbs):          # step 1. Safe to run on a
     t = re.sub(r"<noscript>.*?</noscript>", f'<noscript><p class="load-error">The buttons on this page need JavaScript. Without it you see a saved copy. The data is <a href="{GH}">on GitHub</a>.</p></noscript>', t, count=1, flags=re.S)
     up = "../" * p.count("/"); i = t.index("<header"); j = t.index("</nav>", i)
     if "help.html" not in t[i:j]: t = t[:j] + f'<a href="{up}help.html">Help</a>' + t[j:]
+    t = re.sub(r'<a href="(?:\.\./)*characters\.html"[^>]*>Characters</a>', "", t)
+    if OPEN: t = re.sub(r'(<a href="(?:\.\./)*help\.html"[^>]*>Help</a>)</nav>', lambda m: f'<a href="{up}characters.html"{" aria-current=" + chr(34) + "page" + chr(34) if p == "characters.html" else ""}>Characters</a>{m[1]}</nav>', t, count=1); assert "characters.html" in t; t = t.replace('<meta name="robots" content="noindex">\n', "")
     if label and 'class="kick"' not in t: t = t.replace("<h1", f'<p class="kick">{label}</p><h1', 1)
     return t
 
