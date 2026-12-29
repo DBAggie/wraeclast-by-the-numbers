@@ -36,6 +36,7 @@ P = {
 OPEN = bool(json.loads((R / "data/characters/api.json").read_text())["url"])          # is the server for characters running? Until then its page stays out of the menu and out of search
 if OPEN: P["characters.html"] = ("Add your Path of Exile character to a free, anonymous build database", "Share a level 90 or higher PoE 1 or PoE 2 character from Path of Building. Names and accounts are taken out in your browser. Anyone can download the data.", "")
 PART = {"players": "Players", "economy": "Economy", "events": "Events", "outlook": "Outlook", "leagues": "Leagues", "compare": "Compare", "methods": "Methods"}
+COUNT = """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "cc82583eda534d6f8d2262a5e9ecb604"}'></script>\n"""          # visits to the site, without cookies
 esc = lambda s: html.escape(s, quote=True)
 rd = lambda p: (R / p).read_text(encoding="utf-8")
 def wr(p, t): (R / p).parent.mkdir(parents=True, exist_ok=True); (R / p).write_text(t, encoding="utf-8", newline="\n")
@@ -71,6 +72,9 @@ def dress(p, t, title, desc, label, crumbs):          # step 1. Safe to run on a
     if "help.html" not in t[i:j]: t = t[:j] + f'<a href="{up}help.html">Help</a>' + t[j:]
     t = re.sub(r'<a href="(?:\.\./)*characters\.html"[^>]*>Characters</a>', "", t)
     if OPEN: t = re.sub(r'(<a href="(?:\.\./)*help\.html"[^>]*>Help</a>)</nav>', lambda m: f'<a href="{up}characters.html"{" aria-current=" + chr(34) + "page" + chr(34) if p == "characters.html" else ""}>Characters</a>{m[1]}</nav>', t, count=1); assert "characters.html" in t; t = t.replace('<meta name="robots" content="noindex">\n', "")
+    t = re.sub(r'<p[^>]*>We count visits.*?</p>|<script[^>]*cloudflareinsights[^>]*></script>\n', "", t); i = t.rindex("</div></footer>")
+    t = t[:i] + '<p style="margin: 10px 0 0; max-width: 84ch">We count visits with <a style="color: #fff" href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which uses no cookies.</p>' + t[i:]
+    i = t.rindex("</body>"); t = t[:i] + COUNT + t[i:]
     if label and 'class="kick"' not in t: t = t.replace("<h1", f'<p class="kick">{label}</p><h1', 1)
     return t
 
@@ -108,7 +112,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(R.parent))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as w:
-    b = w.chromium.launch(executable_path=ARG.chrome, args=["--no-sandbox", "--no-proxy-server"]); tab = b.new_page(viewport={"width": 1280, "height": 900}); bad = []; tab.on("pageerror", lambda e: bad.append(str(e)))
+    b = w.chromium.launch(executable_path=ARG.chrome, args=["--no-sandbox", "--no-proxy-server"]); tab = b.new_page(viewport={"width": 1280, "height": 900}); bad = []; tab.route("**://static.cloudflareinsights.com/**", lambda r: r.abort()); tab.on("pageerror", lambda e: bad.append(str(e)))
     for p in pages:
         t = rd(p)
         if END not in t: continue

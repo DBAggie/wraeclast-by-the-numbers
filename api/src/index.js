@@ -1,4 +1,4 @@
-// Stores submitted characters and serves them. Every record is rebuilt here by check(), so nothing outside its lists is stored, whatever is sent.
+// Stores submitted characters and serves them, and notes the Steam player count of both games every 15 minutes. Every record is rebuilt here by check(), so nothing outside its lists is stored, whatever is sent.
 import { terms, check, print } from "../../assets/character.js";
 import poe1 from "../../data/characters/terms-poe1.json";
 import poe2 from "../../data/characters/terms-poe2.json";
@@ -8,7 +8,8 @@ const T = { poe1: terms(JSON.parse(poe1)), poe2: terms(JSON.parse(poe2)) }, LEAG
 const TABLES = [
   "CREATE TABLE IF NOT EXISTS characters (id TEXT PRIMARY KEY, week TEXT NOT NULL, game TEXT NOT NULL, league TEXT NOT NULL, class TEXT NOT NULL, ascendancy TEXT NOT NULL, print TEXT NOT NULL UNIQUE, code TEXT NOT NULL UNIQUE, data TEXT NOT NULL) WITHOUT ROWID",
   "CREATE INDEX IF NOT EXISTS by_league ON characters (game, league, id)", "CREATE INDEX IF NOT EXISTS by_class ON characters (game, class, id)", "CREATE INDEX IF NOT EXISTS by_ascendancy ON characters (game, ascendancy, id)",
-  "CREATE TABLE IF NOT EXISTS notes (name TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID"];
+  "CREATE TABLE IF NOT EXISTS notes (name TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID",
+  "CREATE TABLE IF NOT EXISTS steam_players (time TEXT, game TEXT, players INTEGER NOT NULL, PRIMARY KEY (time, game)) WITHOUT ROWID"];
 let ready; const db = env => (ready ??= env.DB.batch(TABLES.map(s => env.DB.prepare(s))).catch(e => { ready = null; throw e; })).then(() => env.DB);
 
 const ABC = "23456789abcdefghjkmnpqrstuvwxyz", random = n => { let s = ""; while (s.length < n) for (const b of crypto.getRandomValues(new Uint8Array(n * 2))) if (b < 248 && s.length < n) s += ABC[b % 31]; return s; };
@@ -23,10 +24,19 @@ async function body(req) {
   try { const j = JSON.parse(s); if (j && typeof j === "object") return j; } catch { } throw new Stop(400, "This isn't valid JSON.");
 }
 
+// Asks Cloudflare Turnstile if a person sent the form. The visitor's address is not passed on. If in doubt, the answer is no
+async function person(token, env) {
+  if (typeof token !== "string" || !token || token.length > 2048) throw new Stop(403, "We couldn't check that you're a person. Reload the page and try again.");
+  let r; try { const x = await fetch(env.TURNSTILE_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token }), signal: AbortSignal.timeout(10000) }); if (!x.ok) throw 0; r = await x.json(); }
+  catch { throw new Stop(503, "The check that you're a person isn't working right now. Please try again later."); }
+  if (r.success !== true || r.action !== "character" || r.hostname !== new URL(env.SITE).hostname) throw new Stop(403, "We couldn't confirm that you're a person. Please try again.");
+}
+
 async function add(req, env) {
   const b = await body(req); if (b.consent !== true) throw new Stop(400, "Please agree to the terms first.");
   const game = b.character?.game; if (!Object.hasOwn(T, game)) throw new Stop(400, "Unknown game.");
   const { record, errors } = check(b.character, T[game], LEAGUES); if (errors.length) throw new Stop(422, errors[0], { errors });
+  await person(b.person, env);
   const D = await db(env), now = new Date().toISOString(), day = "day " + now.slice(0, 10), hour = "hour " + now.slice(0, 13), old = b.replace ? await sha(cleanCode(b.replace)) : null;
   const [n, same, mine] = (await D.batch([
     D.prepare("SELECT name, value FROM notes WHERE name IN ('total', ?, ?)").bind(day, hour), D.prepare("SELECT code FROM characters WHERE print = ?").bind(await sha(print(record))), D.prepare("SELECT id FROM characters WHERE code = ?").bind(old || "-")])).map(r => r.results);
@@ -56,6 +66,20 @@ async function list(q, env) {
   return `{"next":${r.length === limit ? JSON.stringify(r.at(-1).id) : "null"},"characters":[${r.map(x => x.data).join(",")}]}`;          // the stored text as it is, to save work
 }
 
+async function players(q, env) {          // the newest reading first
+  const days = Math.min(31, Math.max(1, parseInt(q.get("days")) || 1)), from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 16) + "Z";
+  return [{ about: "People playing on Steam at that moment (UTC), from Steam's own count. Steam only.", players: (await (await db(env)).prepare("SELECT time, game, players FROM steam_players WHERE time >= ? ORDER BY time DESC, game").bind(from).all()).results }];
+}
+const STEAM = { poe1: 238960, poe2: 2694490 };
+async function record(env, when) {          // a reading that fails is left out, never guessed
+  const time = new Date(Math.round(when / 9e5) * 9e5).toISOString().slice(0, 16) + "Z", rows = [];
+  for (const [game, id] of Object.entries(STEAM)) for (let n = 0; n < 3; n++) try {
+    const j = await (await fetch(`https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=${id}`, { signal: AbortSignal.timeout(10000) })).json(), x = j?.response; if (x?.result !== 1 || !(x.player_count > 0)) throw 0;
+    rows.push([time, game, x.player_count]); break;
+  } catch { await new Promise(r => setTimeout(r, 3000)); }
+  const D = await db(env); if (rows.length) await D.batch(rows.map(r => D.prepare("INSERT OR IGNORE INTO steam_players VALUES (?, ?, ?)").bind(...r)));
+}
+
 async function stats(env) {          // counted once a minute while small, then once an hour, because every row read counts towards the free limit
   const D = await db(env), k = (await D.prepare("SELECT value FROM notes WHERE name = 'stats'").first())?.value, s = k && JSON.parse(k); if (s && Date.now() - s.at < (s.stats.total < 500 ? 6e4 : 36e5)) return [s.stats];
   const r = (await D.prepare("SELECT game, league, class, ascendancy, COUNT(*) AS n FROM characters GROUP BY game, league, class, ascendancy").all()).results, out = { total: r.reduce((a, x) => a + x.n, 0), counts: r };
@@ -63,23 +87,30 @@ async function stats(env) {          // counted once a minute while small, then 
 }
 
 const HOME = { name: "Wraeclast by the numbers: submitted characters", about: "https://dbaggie.github.io/wraeclast-by-the-numbers/characters.html", download: "https://github.com/DBAggie/wraeclast-by-the-numbers/tree/characters", limits: "60 requests a minute. For everything at once, use the download.",
-  read: ["/v1/stats", "/v1/characters?game=poe2&ascendancy=Deadeye&limit=20&after=ID", "/v1/characters/ID"] };
+  read: ["/v1/stats", "/v1/players?days=1", "/v1/characters?game=poe2&ascendancy=Deadeye&limit=20&after=ID", "/v1/characters/ID"] };
 
 async function route(req, env) {
   const u = new URL(req.url), p = u.pathname.replace(/\/+$/, "") || "/", post = req.method === "POST"; if (!post && req.method !== "GET" && req.method !== "HEAD") throw new Stop(405, "Use GET or POST.");
   if (post && req.headers.get("origin") !== env.SITE) throw new Stop(403, "Characters can only be added or deleted on the site.");
   const who = req.headers.get("cf-connecting-ip") || "local"; if (!(await env[post ? "WRITES" : "READS"].limit({ key: who })).success) throw new Stop(429, "Too many requests. Wait a minute and try again.");
   if (post) return p === "/v1/characters" ? add(req, env) : p === "/v1/delete" ? remove(req, env) : Promise.reject(new Stop(404, "Not found."));
-  if (p === "/") return [HOME]; if (p === "/v1/stats") return stats(env); if (p === "/v1/characters") return [await list(u.searchParams, env)];
+  if (p === "/") return [HOME]; if (p === "/v1/stats") return stats(env); if (p === "/v1/players") return players(u.searchParams, env); if (p === "/v1/characters") return [await list(u.searchParams, env)];
   const m = /^\/v1\/characters\/([a-z0-9]{10})$/.exec(p); if (m) { const r = await (await db(env)).prepare("SELECT data FROM characters WHERE id = ?").bind(m[1]).first(); if (r) return [r.data]; }
   throw new Stop(404, "Not found.");
 }
 
+// Answers are kept by Cloudflare for a minute. A new or deleted character clears them at once
+const clear = ctx => ctx.cache?.purge({ tags: ["characters"] }).catch(() => { });
+
 export default {
-  async fetch(req, env) {
+  scheduled: (e, env) => record(env, e.scheduledTime),
+  async fetch(req, env, ctx) {
     const h = { "access-control-allow-origin": "*", "content-type": "application/json; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": "no-store" };
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...h, "access-control-allow-methods": "GET, POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
-    try { const [x, status = 200] = await route(req, env); return new Response(req.method === "HEAD" ? null : typeof x === "string" ? x : JSON.stringify(x), { status, headers: h }); }
+    try {
+      const [x, status = 200] = await route(req, env); if (req.method === "POST") await clear(ctx); else { h["cache-control"] = "no-cache"; h["cloudflare-cdn-cache-control"] = "public, max-age=60"; h["cache-tag"] = "characters"; }
+      return new Response(req.method === "HEAD" ? null : typeof x === "string" ? x : JSON.stringify(x), { status, headers: h });
+    }
     catch (e) { const s = e instanceof Stop ? e.status : 500; return new Response(JSON.stringify({ error: s === 500 ? "Something went wrong on our side. Please try again later." : e.message, ...e.more }), { status: s, headers: { ...h, ...(s === 429 ? { "retry-after": "60" } : {}) } }); }
   }
 };

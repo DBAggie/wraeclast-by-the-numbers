@@ -13,6 +13,19 @@ async function call(path, body) {
   let r; try { r = await fetch(API + path, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch { throw new Error("The server can't be reached. Check your connection and try again."); }
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Something went wrong. Please try again later."); return j;
 }
+// Cloudflare Turnstile checks in the background that a person sends the form. It loads only once a code has been read
+let script, box, token = "", waiting = [];
+const give = t => { token = t; if (t) for (const f of waiting.splice(0)) f(t); };
+function watch() {
+  if (box !== undefined) return;
+  if (!script) {
+    script = document.createElement("script"); script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; script.onload = watch;
+    script.onerror = () => { script.remove(); script = null; say("send-msg", "The check that you're a person didn't load. An ad blocker may be stopping challenges.cloudflare.com.", true); }; document.head.append(script); return;
+  }
+  if (window.turnstile) box = window.turnstile.render("#check", { sitekey: "0x4AAAAAAHHDGn39iEL-jsBg", action: "character", theme: "dark", appearance: "interaction-only", callback: give, "expired-callback": () => give(""), "error-callback": () => { give(""); say("send-msg", "The check that you're a person had a problem. Reload the page, or try another browser.", true); return true; } });
+}
+const person = () => token ? Promise.resolve(token) : new Promise((ok, no) => { watch(); waiting.push(ok); setTimeout(() => no(new Error("The check that you're a person isn't done. If a box is shown above, tick it, then try again.")), 20000); });
+
 async function count() {
   try { const s = await call("/v1/stats"), n = g => s.counts.filter(x => x.game === g).reduce((a, x) => a + x.n, 0); $("total").textContent = s.total ? `${many(s.total, "character")} so far: ${n("poe1").toLocaleString("en-US")} from Path of Exile and ${n("poe2").toLocaleString("en-US")} from Path of Exile 2.` : "No characters yet. Yours could be the first."; } catch { }
 }
@@ -31,7 +44,7 @@ $("read").addEventListener("submit", async e => {
     $("what").textContent = [c.main_skill && `Main skill: ${c.main_skill}`, many(c.items.length, "item"), many(c.skills.length, "skill group"), many(c.nodes.length, "passive skill")].filter(Boolean).join(" · ");
     const out = [f.account && "the marker of your account", f.character && "the marker of your character's name", f.link && "the link this build came from", f.notes && "your notes", f.rareNames && many(f.rareNames, "name of a rare item", "names of rare items"), f.itemNumbers && many(f.itemNumbers, "item number"), f.otherSets && many(f.otherSets, "other tree, gear, skill or settings set", "other tree, gear, skill and settings sets"), c.lines_removed && many(c.lines_removed, "item line we don't know", "item lines we don't know")].filter(Boolean);
     $("out").replaceChildren(...(out.length ? out : ["Nothing personal was in this code"]).map(t => el("li", t)));
-    $("unsure").hidden = c.items_from_game * 2 >= c.items.length; $("step2").hidden = false; say("read-msg", "Done. Nothing has been sent yet."); refresh(); $("who").focus();
+    $("unsure").hidden = c.items_from_game * 2 >= c.items.length; $("step2").hidden = false; if (API) watch(); say("read-msg", "Done. Nothing has been sent yet."); refresh(); $("who").focus();
   } catch (x) { say("read-msg", x.message, true); }
 });
 
@@ -45,9 +58,9 @@ $("send").addEventListener("submit", async e => {
   e.preventDefault(); const r = refresh(); if (!clean) return say("send-msg", r.errors[0], true); if (!$("agree").checked) return say("send-msg", "Please tick the box first.", true); if (!API) return say("send-msg", "Adding characters isn't open yet. Nothing was sent.", true);
   const b = $("add"); b.disabled = true; say("send-msg", "Sending…");
   try {
-    const a = await call("/v1/characters", { consent: true, character: clean, ...($("old").value.trim() ? { replace: $("old").value } : {}) });
+    const a = await call("/v1/characters", { consent: true, person: await person(), character: clean, ...($("old").value.trim() ? { replace: $("old").value } : {}) });
     $("key").textContent = a.delete_code; $("mine").href = `${API}/v1/characters/${a.id}`; $("step2").hidden = true; $("done").hidden = false; $("code").value = $("old").value = ""; say("read-msg", ""); say("send-msg", ""); $("thanks").focus();
-  } catch (x) { say("send-msg", x.message, true); } finally { b.disabled = false; }
+  } catch (x) { say("send-msg", x.message, true); } finally { b.disabled = false; give(""); if (box !== undefined) window.turnstile.reset(box); }          // each check counts for one try
 });
 $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("key").textContent); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("key")); $("copy").textContent = "Selected. Now copy it"; } });
 $("remove").addEventListener("submit", async e => { e.preventDefault(); if (!API) return say("remove-msg", "Adding characters isn't open yet, so there is nothing to delete.", true); say("remove-msg", "Deleting…"); try { await call("/v1/delete", { code: $("gone").value }); $("gone").value = ""; say("remove-msg", "Deleted. It will be missing from the next daily download too."); } catch (x) { say("remove-msg", x.message, true); } });

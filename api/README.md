@@ -12,9 +12,10 @@ The address is `https://wraeclast-characters.dbaggie.workers.dev`. Every answer 
 | `GET /v1/characters?game=poe2&ascendancy=Deadeye&limit=20` | Characters, at most 40 at a time. `game` is `poe1` or `poe2`. With a game you can also give one of `league`, `class` or `ascendancy` |
 | `GET /v1/characters?...&after=ID` | The next page. Use the `next` value of the page before; it is `null` at the end |
 | `GET /v1/characters/ID` | One character |
+| `GET /v1/players?days=7` | Steam player counts of both games, every 15 minutes since December 29, 2026 (UTC), at most 31 days. A failed reading is left out |
 | `GET /v1/stats` | How many there are by game, league, class and ascendancy. Counted at most once a minute, or once an hour above 500 characters |
 
-The limit is 60 requests a minute for each address. The free plan also has a daily limit for everyone together, so please don't poll.
+The limit is 60 requests a minute for each address. The free plan also has a daily limit for everyone together, so please don't poll. Answers are kept for up to a minute.
 
 ## A record
 
@@ -38,7 +39,7 @@ Empty fields are left out.
 
 Account and character names or their hashes, notes, links, names of rare items, the game's item numbers, titles, custom modifiers, IP addresses and the time.
 `assets/character.js` builds each record from lists of game terms (`data/characters/terms-*.json`), first in the player's browser and again on the server. Text that isn't on a list can't get in.
-A delete code is stored only as a SHA-256 hash.
+A delete code is stored only as a SHA-256 hash. Cloudflare Turnstile checks that a person sends the form; we don't pass on or store anything from that check.
 
 ## Running the server
 
@@ -46,7 +47,8 @@ It is a Cloudflare Worker with a D1 database, and it fits the free plan: about 2
 
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), choose Workers & Pages, Create, Import a repository, and pick this repository.
 2. Set the root directory to `api`. Name the project `wraeclast-characters`, leave the build command empty and keep the deploy command `npx wrangler deploy`. The server creates its own tables. On another account, first take `database_id` out of `api/wrangler.jsonc`, and the first deploy creates the database.
-3. Put the server's address in `data/characters/api.json` and run `python scripts/publish.py`. That opens the form and adds the page to the menu.
+3. Make a Turnstile widget for the site's address, put its sitekey in `assets/characters-page.js`, and store its secret in the server's settings as `TURNSTILE_SECRET`.
+4. Put the server's address in `data/characters/api.json` and run `python scripts/publish.py`. That opens the form and adds the page to the menu.
 
 Every push to `main` updates the server. To test on your own computer: `cd api`, `npm install`, `npx wrangler dev`.
 
