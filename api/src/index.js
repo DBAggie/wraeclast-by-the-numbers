@@ -90,7 +90,7 @@ async function stats(env) {          // counted once a minute while small, then 
   await D.prepare("INSERT OR REPLACE INTO notes VALUES ('stats', ?)").bind(JSON.stringify({ at: Date.now(), stats: out })).run(); return [out];
 }
 
-const HOME = { name: "Wraeclast by the numbers: submitted characters", about: "https://dbaggie.github.io/wraeclast-by-the-numbers/characters.html", download: "https://github.com/DBAggie/wraeclast-by-the-numbers/tree/characters", limits: "60 requests a minute. For everything at once, use the download.",
+const HOME = { name: "Wraeclast by the numbers: submitted characters", about: "https://wraeclastbythenumbers.com/characters.html", download: "https://github.com/DBAggie/wraeclast-by-the-numbers/tree/characters", limits: "60 requests a minute. For everything at once, use the download.",
   read: ["/v1/stats", "/v1/players?days=1", "/v1/characters?game=poe2&ascendancy=Deadeye&limit=20&after=ID", "/v1/characters/ID"] };
 
 async function route(req, env) {

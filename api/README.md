@@ -1,6 +1,6 @@
 # Submitted characters: the API and its server
 
-Players add their own characters, level 90 or above, on [the site](https://dbaggie.github.io/wraeclast-by-the-numbers/characters.html). The data is free to use under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Players add their own characters, level 90 or above, on [the site](https://wraeclastbythenumbers.com/characters.html). The data is free to use under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 If you need all of it, use the daily files in the [characters branch](https://github.com/DBAggie/wraeclast-by-the-numbers/tree/characters).
 
 ## Reading

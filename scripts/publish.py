@@ -9,7 +9,7 @@ Usage:  python scripts/publish.py [--clear] [--chrome /path/to/chrome]
 """
 import argparse, functools, html, http.server, json, re, shutil, threading
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; SITE = "https://dbaggie.github.io/wraeclast-by-the-numbers/"; GH = "https://github.com/DBAggie/wraeclast-by-the-numbers"; NAME = "Wraeclast by the numbers"
+R = Path(__file__).resolve().parent.parent; SITE = "https://wraeclastbythenumbers.com/"; GH = "https://github.com/DBAggie/wraeclast-by-the-numbers"; NAME = "Wraeclast by the numbers"
 ap = argparse.ArgumentParser(); ap.add_argument("--clear", action="store_true"); ap.add_argument("--chrome", default=shutil.which("google-chrome") or shutil.which("chromium")); ARG = ap.parse_args()
 
 # page: title, description, label above the headline

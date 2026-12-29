@@ -48,6 +48,6 @@ pack("characters.jsonl.gz", "".join(json.dumps(r, ensure_ascii=False, separators
 Players chose to take part, so this is not a fair sample of everyone who plays. Characters can't be verified; `items_from_game` says how many items came straight from the game.
 Players can delete their character. This branch is replaced every day and keeps no history, so please use the newest files. Please don't try to find out who a character belongs to.
 
-[Add your own character](https://dbaggie.github.io/wraeclast-by-the-numbers/characters.html). This isn't affiliated with or endorsed by Grinding Gear Games in any way.
+[Add your own character](https://wraeclastbythenumbers.com/characters.html). This isn't affiliated with or endorsed by Grinding Gear Games in any way.
 """, encoding="utf-8", newline="\n")
 print(len(rows), "characters")

@@ -4,7 +4,7 @@ title: "A1: "
 body:
   - type: markdown
     attributes:
-      value: "Thank you. The open questions and their codes are on https://dbaggie.github.io/wraeclast-by-the-numbers/help.html"
+      value: "Thank you. The open questions and their codes are on https://wraeclastbythenumbers.com/help.html"
   - type: textarea
     id: answer
     attributes:
