@@ -37,6 +37,9 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/compare_games.py       # data/compare.json and data/returns.json, needs both games analyzed
     python scripts/weekday.py             # Mirror prices by weekday, needs analyze_long.py from the Path of Exile 1 steps
     python scripts/export_site.py         # data/site_data.json
+    python scripts/fetch_steam_extra.py   # Steam reviews and achievements of both games
+    python scripts/reviews.py             # data/reviews.json, reviews next to each league, after compare_games.py
+    python scripts/categories.py          # everything players trade, by kind. Same with --game poe1
 
 Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
 
@@ -47,6 +50,7 @@ Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
     python scripts/retention.py --game poe1
     python scripts/analyze_economy.py --game poe1
     python scripts/analyze_story.py --game poe1
+    python scripts/fetch_consoles.py      # data/poe1/consoles.csv, PlayStation and Xbox trades
     python scripts/analyze_long.py        # ten years of prices in Chaos Orbs
     python scripts/compare_games.py       # data/compare.json, needs both games
     python scripts/weekday.py             # data/weekday.json, Mirror prices by weekday in both games
@@ -84,6 +88,17 @@ The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 
 | economy_summary.csv | Prices on days 7, 14, 32 and 60, volatility, average share |
 | players_vs_economy.csv | Correlation of daily changes, with 95% ranges |
 | leagues.csv | First and last trade in each league |
+| categories.csv, top_items.csv | Everything traded on the exchange in days 0 to 35 of each league, by kind of item, and the 15 most traded goods |
+
+## Beyond player counts and prices
+
+| File in data/ | Contents |
+|---|---|
+| reviews_monthly.csv, reviews_daily.csv | Positive and negative Steam reviews. Steam only shows the last 30 days by day, so the daily file grows with each run |
+| reviews.json | Share of positive reviews around each launch |
+| achievements.csv | Percent of Steam players with each achievement, one snapshot per day |
+| all_platforms.csv | Player totals for all platforms that GGG has announced, next to Steam |
+| poe1/consoles.csv | Divine Orbs traded on PC, PlayStation and Xbox in the same hours, every fourth hour |
 
 ## Story files (made by analyze_story.py)
 
