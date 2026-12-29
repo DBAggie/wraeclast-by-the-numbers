@@ -96,7 +96,7 @@ Each formula and the reason for it is on the site's Methods pages.
 
 `data/compare_launches.csv`, `compare_overlap.csv` and `compare_economy.csv` hold the comparison of the two games.
 `data/returns.json` holds each launch next to the one before it, how full each league was at its end, and the weeks between launches.
-`data/causes.json` holds the possible causes we check for every league (rival releases, unpopular changes, launch trouble, exploits, expansions), with the
+`data/causes.json` holds the possible causes we check for every league (rival releases, showings of Path of Exile 2, unpopular changes, launch trouble, exploits, expansions), with the
 rules and sources. `scripts/causes.py` tests them and is run by `compare_games.py`.
 
 Every league of both games empties after its launch. GGG has said it plans for that. The site looks at how many return, and at how

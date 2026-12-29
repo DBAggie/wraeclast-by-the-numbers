@@ -7,8 +7,17 @@
   "expansion": "The league launched together with an expansion that has its own name.",
   "wait": "More than 17 weeks, or four months, since the launch before.",
   "december": "Launched in December.",
+  "reveal": "GGG showed new gameplay of Path of Exile 2 at a show or livestream, counted by the same window as a big release: from 28 days before the launch to 2 days after it. A date, a sign-up page or a name alone doesn't count. 3.20, 3.25 and 3.26 had only that. Path of Exile 2 launches weren't checked for this one.",
   "other": "Notes that aren't counted in any test. Some were found by looking harder at one league, which would tilt a count."
  },
+ "reveals": [
+  ["GGG announced Path of Exile 2 and showed it at ExileCon", "2019-11-15", "https://www.gamebanshee.com/a9r88"],
+  ["GGG showed Path of Exile 2's second act in the same livestream", "2021-04-08", "https://www.pathofexile.com/forum/view-thread/3078546"],
+  ["GGG showed Path of Exile 2 at ExileCon, next to this league", "2023-07-28", "https://massivelyop.com/2023/07/28/exilecon-2023-path-of-exile-2-is-now-a-true-sequel-with-a-closed-beta-june-7-2024/"],
+  ["GGG showed Path of Exile 2's Mercenary in the same livestream", "2023-11-30", "https://www.gamepressure.com/newsroom/poe2-gameplay/z364cf"],
+  ["GGG showed Path of Exile 2's Ranger in the same livestream", "2024-03-21", "https://wccftech.com/path-of-exile-2-beta-delayed-from-june-to-late-2024-ranger-class-unveiled/amp/"],
+  ["GGG presented Path of Exile 2's 1.0 at ExileCon, next to this league", "2026-11-06", "https://www.mmorpg.com/news/exilecon-2026-announces-path-of-exile-2-full-release-and-new-path-of-exile-league-2000139270"]
+ ],
  "releases": [
   ["Diablo III: Reaper of Souls", "2014-03-25", "https://www.co-optimus.com/franchise/3/diablo.html"],
   ["World of Warcraft: Warlords of Draenor", "2014-11-13", "https://siliconera.com/all-world-of-warcraft-expansions-listed"],

@@ -30,6 +30,9 @@ def add_causes(back, starts):
                 x = (date.fromisoformat(d) - s).days
                 if -28 <= x <= 2: add("rival", "o", f"{n} came out " + (f"{-x} day{'s' if x < -1 else ''} before" if x < 0 else "the same day" if x == 0 else f"{x} day{'s' if x > 1 else ''} after"), u)
                 elif 3 <= x <= 35: add("rival_during", "s", f"{n} came out on day {x}", u)
+            for t, d, u in C["reveals"] if g == "poe1" else []:
+                x = (s - date.fromisoformat(d)).days
+                if -2 <= x <= 28: add("reveal", "o", f"{t}, {x} days before", u)
             for o, d in starts[other].items():
                 x = (d - s).days
                 if -28 <= x <= 2: add("poe", "o", f"Path of Exile {other[-1]} {o} launched {-x} days before")
@@ -49,7 +52,7 @@ def add_causes(back, starts):
             tests[name] = q
         OPEN, STAY, prev = ("open_vs", "ratio"), ("w5_vs", "half_vs"), lambda r: r["before_kind"] is not None
         test("before_weak", 0, lambda r: r["before_kind"] == "weak", OPEN + STAY, prev); test("before_strong", 0, lambda r: r["before_kind"] == "strong", OPEN + STAY, prev)
-        for k in ("rival", "rival_during", "december", "wait", "expansion", "objected", "tech", "exploit"): test(k, k, lambda r, k=k: has(r, k), OPEN + STAY, (lambda r: r["weeks"] is not None) if k == "wait" else (lambda r: True))
+        for k in ("rival", "reveal", "rival_during", "december", "wait", "expansion", "objected", "tech", "exploit"): test(k, k, lambda r, k=k: has(r, k), OPEN + STAY, (lambda r: r["weeks"] is not None) if k == "wait" else (lambda r: True))
         test("objected_not_december", 0, lambda r: has(r, "objected"), STAY, lambda r: not has(r, "december"))
         tests["both"] = [dict(weak=a, rival=b, n=len(z), open_vs=round(med([r["open_vs"] for r in z])), leagues=[r["v"] for r in z]) for a in (0, 1) for b in (0, 1) if (z := [r for r in R if prev(r) and (r["before_kind"] == "weak") == a and has(r, "rival") == b])]
         back[g]["causes"] = tests
