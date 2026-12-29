@@ -1,5 +1,5 @@
 {
-  // The server for submitted characters. Cloudflare creates the database by itself on the first deploy.
+  // The server for submitted characters. For a copy on another account, take out database_id, and the first deploy makes a new database.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wraeclast-characters",
   "main": "src/index.js",
@@ -7,7 +7,7 @@
   "workers_dev": true,
   "rules": [{ "type": "Text", "globs": ["**/*.json"], "fallthrough": true }],
   "vars": { "SITE": "https://dbaggie.github.io", "MAX_CHARACTERS": 25000, "MAX_PER_DAY": 2000 },
-  "d1_databases": [{ "binding": "DB", "database_name": "wraeclast-characters" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "wraeclast-characters", "database_id": "68ecd2b5-166a-4228-a2ac-b9ce67a0eab9" }],
   "ratelimits": [
     { "name": "READS", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } },
     { "name": "WRITES", "namespace_id": "4102", "simple": { "limit": 6, "period": 60 } }
