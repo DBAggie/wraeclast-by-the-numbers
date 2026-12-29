@@ -65,7 +65,7 @@ Trade history is about 1.3 GB per game, so it is not in this repository. `fetch_
 
 This writes titles and descriptions for search engines, the page of each league, `sitemap.xml`, and a saved copy of every page's first view, so its
 text is there before any script runs. It needs Google Chrome or Chromium. The text file with a long code as its name proves to search engines that
-we own the site (IndexNow). Raise the `?v=` number in every page when code or data changes.
+we own the site (IndexNow), and `googledd7c34ff2d60bea6.html` does the same for Google Search Console. Keep both. Raise the `?v=` number in every page when code or data changes.
 
 Re-running the scripts above updates every chart. Headlines and sentences in the `.html` files are written by hand, so check them against the new numbers.
 
