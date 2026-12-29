@@ -39,7 +39,7 @@ for v, name, _, s, e, _ in POE1["leagues"]:
     if not full: q.append("No complete first week of player counts has survived for this league, so it has no launch or retention figures.")
     elif miss: q.append(f"{miss} of its first {m} days have no player count.")
     if guess: q.append(f"{guess} of its first {m} days are estimated from that day's peak or from the days beside it.")
-    q.append("Prices come from GGG's own record of every trade." if v in feed else "Prices come from poe.ninja: one listed price per day, in Chaos Orbs. Trade value and swings within a day can't be measured." if v in long["leagues"] else "No price data exists for a league this old.")
+    q.append(("Prices come from GGG's own record of every trade" + ("." if v == POE1["now"] else ", except Headhunter's, which are listing prices from poe.ninja.")) if v in feed else "Prices come from poe.ninja: one listed price per day, in Chaos Orbs. Trade value and swings within a day can't be measured." if v in long["leagues"] else "No price data exists for a league this old.")
     back = [avg.get(s0 - T(i)) for i in range(5, 12)]                   # the last week before the old league closed, a few days before launch
     leagues.append(dict(v=v, name=FULL.get(v, name), start=s, end=e or None, days=n, avg=a, ret=ret.get(v, {}), prev=round(sum(back) / 7) if all(back) else None, ev=evs(v, s0, n), note=q, src="GGG" if v in feed else "ninja" if v in long["leagues"] else None))
 side = []
@@ -58,7 +58,11 @@ for r in read("market_daily.csv"):
 FV = [v for v, *_ in feed_leagues(POE1)]; P = defaultdict(dict)
 for r in read("long_prices.csv"): P[r["league"], r["mode"][0], r["item"]][int(r["day"])] = g4(float(r["chaos"]))
 chaos = {v: {m: {i: fill(P[v, m, i]) for i in ("div", *K.values(), "hh") if P.get((v, m, i))} for m in "sh"} for v in long["leagues"]}
-out = dict(players_to=str(last), leagues=leagues, side=side, eco={v: {m: {k: fill(S[v, m, k]) for k in K.values() if S.get((v, m, k))} for m in "sh"} for v in FV}, vol={v: {m: fill(V[v, m]) for m in "sh"} for v in FV},
+for v in FV:                                                             # Headhunter isn't on GGG's exchange: poe.ninja's price in Chaos, divided by GGG's Chaos per Divine that day
+    for m in "sh":
+        x = {d: g4(p / c) for d, p in P.get((v, m, "hh"), {}).items() if (c := S.get((v, m, "ch"), {}).get(d))}
+        if x: S[v, m, "hh"] = x
+out = dict(players_to=str(last), leagues=leagues, side=side, eco={v: {m: {k: fill(S[v, m, k]) for k in (*K.values(), "hh") if S.get((v, m, k))} for m in "sh"} for v in FV}, vol={v: {m: fill(V[v, m]) for m in "sh"} for v in FV},
            share={v: {m: {k: round(sum(x) / len(x), 1) for k, x in SH[v, m].items()} for m in "sh"} for v in FV}, chaos=chaos, months=[[r["month"], round(float(r["average"])), int(r["peak"])] for r in read("players_monthly.csv")],
            corr=[[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv") if r["lag_days"] == "0"], story=story, long=long, back=json.load(open(ROOT / "data" / "returns.json", encoding="utf-8"))["poe1"])
 f = D / "site_data.json"; f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False, allow_nan=False), encoding="utf-8")

@@ -34,6 +34,14 @@ for v, name, _, s, e, _ in L[[v for v, *_ in L].index("2.4"):]:
         for (dt, n), p in x[x.Value > 0].groupby(["Date", "Name"]).Value.median().items():
             d = (dt.date() - date.fromisoformat(s)).days
             if d >= 0 and (not e or dt.date() < date.fromisoformat(e)): rows.append([v, m, dt.date(), d, NAMES[n], p, "poe.ninja"])
+for v, _, name, s, e, _ in POE1["events"]:                                              # short events: only Headhunter, since GGG's feed has their currency. They stay out of the ten-year figures
+    if not (RAW / f"{name}.zip").exists(): continue
+    z = zipfile.ZipFile(RAW / f"{name}.zip")
+    for m, pre in (("softcore", ""), ("hardcore", "Hardcore ")):
+        q = pd.read_csv(z.open(f"{pre}{name}.items.csv"), sep=";", usecols=["Date", "Name", "Value", "Confidence"], low_memory=False)
+        for dt, p in q[(q.Name == "Headhunter") & q.Confidence.isin(["High", "Medium"])].groupby("Date").Value.median().items():
+            d = (date.fromisoformat(dt) - date.fromisoformat(s)).days
+            if d >= 0 and dt <= e: rows.append([v, m, date.fromisoformat(dt), d, "hh", p, "poe.ninja"])
 eco = pd.read_csv(D / "economy_daily.csv", dtype={"league": str}); eco = eco[(eco.enough_trades == 1) & eco.league.isin([q[0] for q in L])]
 ch = eco[eco.currency == "chaos"].set_index(["league", "mode", "day"]).per_divine
 for r in eco.itertuples():

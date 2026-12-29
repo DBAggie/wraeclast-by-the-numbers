@@ -83,7 +83,7 @@ Each formula and the reason for it is on the site's Methods pages.
 
 | File in data/poe1/ | Contents |
 |---|---|
-| long_prices.csv | Daily price in Chaos Orbs, 2.4 to today. `source` is poe.ninja (listings) or GGG (trades) |
+| long_prices.csv | Daily price in Chaos Orbs, 2.4 to today, plus Headhunter in three short events. `source` is poe.ninja (listings) or GGG (trades) |
 | long_events.csv, long.json | Prices at the same league age, growth and event effects in Chaos Orbs |
 | players_hourly_2017_2020.csv | Readings from the open dataset by Wannigamage and others |
 | players_monthly.csv | SteamCharts monthly averages since October 2013 |
@@ -133,7 +133,7 @@ Events show timing only. They do not prove that something caused a price or play
 - SteamCharts, live and via the Wayback Machine, and The Game Census (CC BY 4.0) as a check.
 - Grinding Gear Games' currency exchange API.
 - Path of Exile 1 player counts, December 2017 to August 2020: Wannigamage and others, https://doi.org/10.17632/ycy3sy3vj2.1, CC BY 4.0.
-- Path of Exile 1 prices before 3.25, and Headhunter in every league: poe.ninja, https://poe.ninja/poe1/data, CC BY-SA 3.0. The files made from them (`long_prices.csv`, `long_events.csv`, `long.json`
+- Path of Exile 1 prices before 3.25, and Headhunter in every league and event: poe.ninja, https://poe.ninja/poe1/data, CC BY-SA 3.0. The files made from them (`long_prices.csv`, `long_events.csv`, `long.json`
   and the matching parts of `site_data.json` in `data/poe1/`) are shared under the same licence, https://creativecommons.org/licenses/by-sa/3.0/. They were filtered, matched to league days and rounded.
 - Claims about Path of Exile 1 leagues that the site compares with the data: Snap, "The Kalandrification of PoE", https://youtu.be/PqJoIAWYqak.
 

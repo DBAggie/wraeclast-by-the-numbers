@@ -12,6 +12,7 @@ from pathlib import Path
 LEAGUES = ("Essence Breach Legacy Harbinger Abyss Bestiary Incursion Delve Betrayal Synthesis Legion Blight Metamorph Delirium Harvest Heist "
            "Ritual Ultimatum Expedition Scourge Archnemesis Sentinel Kalandra Sanctum Crucible Ancestor Affliction Necropolis "
            "Settlers Mercenaries Keepers Mirage Allflame").split()            # the last five overlap GGG's feed and show how well the two agree
+LEAGUES += ["Phrecia", "Phrecia 2.0", "Ancestors"]                       # short events; GGG's feed has their currency, these files add items
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="C:/Dev/poe2-data", help="keep this outside OneDrive")
 ap.add_argument("--delay", type=float, default=3)
