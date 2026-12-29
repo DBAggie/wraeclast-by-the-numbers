@@ -64,3 +64,15 @@ def feed_leagues(g):
     x = [q for q in g["leagues"]]
     if g.get("feed_from"): x = x[[q[0] for q in x].index(g["feed_from"]):]
     return [(v, f, s, g["feed_end"].get(v, "")) for v, _, f, s, _, _ in x] + [(v, f, s, "") for v, _, f, s, _, _ in g.get("events", [])]
+
+def add_stay(proj):
+    """Test the laziest forecast, that nothing changes, on the same leagues as ours: its typical miss, and how often ours came closer."""
+    from math import exp, log; from statistics import median
+    for k, p in proj.items():
+        if not isinstance(p, dict): continue
+        for q in p.values():
+            if not isinstance(q, dict): continue
+            r = {v: log(x / (p.get("now") or proj["recent"])) for v, x in q["each"].items()}; miss = lambda x: 100 * (exp(abs(x)) - 1)
+            ours = {v: miss(median(y for u, y in r.items() if u != v) - x) for v, x in r.items()}; stay = {v: miss(x) for v, x in r.items()}
+            q["stay"] = round(median(stay.values())); q["closer"] = sum(ours[v] < stay[v] for v in r)
+    return proj

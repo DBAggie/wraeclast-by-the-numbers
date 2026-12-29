@@ -104,6 +104,16 @@ function impact(page, entries, view) {
   }) };
 }
 
+/* How far off our price forecasts were on past leagues, beside the guess that the price won't change */
+function missRows(J, items, when) {
+  return !J ? [] : items.flatMap(([k, n]) => when.map(([t, w]) => { const q = J[k][t], g = q.miss - q.stay; return { n, a: w, b: q.miss + '%', c: q.stay + '%', d: Math.abs(g) <= 5 ? 'About the same' : g < 0 ? 'Ours' : 'No change', e: q.closer + ' of ' + q.n }; }));
+}
+/* Average daily change by weekday, as bars from a zero line. sets: [{ days, c }] */
+function weekRows(sets) {
+  const all = sets.flatMap((s) => s.days), lo = Math.min(0, ...all), hi = Math.max(0, ...all), z = -100 * lo / (hi - lo), say = (x) => (x < 0 ? '\u2212' : '+') + Math.abs(x).toFixed(1) + '%';
+  return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((n, i) => ({ n, zero: 'left:' + z + '%', b: sets.map((s) => { const w = 100 * Math.abs(s.days[i]) / (hi - lo); return { st: 'margin-left:' + (s.days[i] < 0 ? z - w : z) + '%;width:' + w + '%;background:' + s.c, t: say(s.days[i]) }; }) }));
+}
+
 /* Helpers for the comparison and Path of Exile 1 pages. */
 class Tools extends Page {
   constructor(state) { super(); this.state = Object.assign({ d: null }, state); }

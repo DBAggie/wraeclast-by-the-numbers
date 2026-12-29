@@ -3,7 +3,7 @@ Run last: after retention.py, analyze_economy.py and analyze_story.py (all with 
 import csv, json, sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta as T
-from games import POE1, ROOT, feed_leagues
+from games import POE1, ROOT, add_stay, feed_leagues
 if "--game" not in sys.argv: sys.argv += ["--game", "poe1"]
 from retention import avg, est                                          # daily averages with the estimated days filled in
 
@@ -11,7 +11,7 @@ D = ROOT / "data" / "poe1"; read = lambda n: list(csv.DictReader(open(D / n, enc
 story, long = (json.load(open(D / n, encoding="utf-8")) for n in ("story.json", "long.json")); last = max(avg); K = POE1["code"]; num = lambda s: float(s) if s else None
 def clean(x):                                                           # no NaN: browsers can't read it
     return {k: clean(v) for k, v in x.items()} if isinstance(x, dict) else [clean(v) for v in x] if isinstance(x, list) else None if isinstance(x, float) and x != x else x
-story, long = clean(story), clean(long)
+story, long = clean(story), clean(long); add_stay(story["proj"])
 for q in json.load(open(ROOT / "data" / "compare.json", encoding="utf-8"))["overlap"]:   # Path of Exile 2 launches: the same figures as the comparison page
     for e in story["events"].values():
         if q["hit"] == "poe1" and q["date"] == e["date"]: e["players"] = [q["change"], q["usual"], q["lo"], q["hi"]] if q["change"] is not None else None
@@ -64,7 +64,7 @@ for v in FV:                                                             # Headh
         if x: S[v, m, "hh"] = x
 out = dict(players_to=str(last), leagues=leagues, side=side, eco={v: {m: {k: fill(S[v, m, k]) for k in (*K.values(), "hh") if S.get((v, m, k))} for m in "sh"} for v in FV}, vol={v: {m: fill(V[v, m]) for m in "sh"} for v in FV},
            share={v: {m: {k: round(sum(x) / len(x), 1) for k, x in SH[v, m].items()} for m in "sh"} for v in FV}, chaos=chaos, months=[[r["month"], round(float(r["average"])), int(r["peak"])] for r in read("players_monthly.csv")],
-           corr=[[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv") if r["lag_days"] == "0"], story=story, long=long, back=json.load(open(ROOT / "data" / "returns.json", encoding="utf-8"))["poe1"])
+           corr=[[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv") if r["lag_days"] == "0"], story=story, long=long, back=json.load(open(ROOT / "data" / "returns.json", encoding="utf-8"))["poe1"], weekday={k: v for k, v in json.load(open(ROOT / "data" / "weekday.json", encoding="utf-8")).items() if k != "poe2"})
 f = D / "site_data.json"; f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False, allow_nan=False), encoding="utf-8")
 if __name__ == "__main__":
     print(f"{f} written, {f.stat().st_size / 1000:.0f} KB")

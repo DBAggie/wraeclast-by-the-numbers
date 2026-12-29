@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 </head>
 <body data-src="../data/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -78,7 +78,13 @@
 
 </div></section>
 
-<section aria-label="Which orbs are money" style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
+<section id="weekday" aria-label="Mirrors by weekday" style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
+<h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">Mirrors gain most from Monday to Thursday</h2>
+<p style="margin: 14px 0 0; color: #cfccd0; max-width: 68ch">In all six earlier leagues, the Mirror rose faster from Monday to Thursday than from Friday to Sunday. The middle league gained 2.2% a day early in the week and 0.3% a day after that. <a href="../poe1/economy.html#weekday">Path of Exile 1 shows the same pattern</a>.</p>
+<p class="cap">Bars show how much the price usually changes from the day before, in Divines. Right of the line is a rise, and left is a fall.</p><div class="wk"><template data-for="wk" data-as="r"><div><span>{{ r.n }}</span><span class="bar"><b data-set-style="{{ r.zero }}"></b><template data-for="r.b" data-as="q"><i data-set-style="{{ q.st }}"></i></template></span><span class="val"><template data-for="r.b" data-as="q"><span>{{ q.t }}</span></template></span></div></template></div><p class="note">A small pattern on top of a jumpy price. A typical day moves a Mirror about 8% up or down, so any one weekend can easily go the other way. We don't know the reason, and this isn't advice.</p><details class="how"><summary><span aria-hidden="true" class="q">?</span>What this means and how it's calculated</summary><div><h4>In plain words</h4><p>A Mirror goes up most days, so we look at whether it goes up faster on some weekdays than on others.</p><h4>Why we chose it</h4><p>Each league counts once, so a long one can't decide the answer. We take the change from the day before, average it for each weekday, and show the middle league.</p><h4>The math</h4><div class="m"><span><b>change</b> = <b>ln</b>(p<sub>t</sub> ÷ p<sub>t−1</sub>) × <b>100%</b></span></div><p>It starts on day 14, when prices have calmed down. The most extreme 2% of days at each end are pulled in to the edge of the rest, so one strange day can't set the figure. Days are UTC.</p><p>It uses the six leagues before 1.0, softcore only. To see if luck could do this, we shuffled where each league's week starts 20,000 times. A pattern this strong came up in fewer than 1 in 100 tries.</p><p><a href="methods.html">Every method in one place</a></p></div></details>
+</div></section>
+
+<section aria-label="Which orbs are money" style="--bg: #252327; background: #252327; padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
 <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">Softcore has changed its money</h2>
 <p style="margin: 14px 0 0; color: #cfccd0; max-width: 68ch">In 0.1, almost all early trade value involved Exalted Orbs. In 1.0, 8% does. Chaos Orbs took over for small purchases, and Divines for large ones. The switch came with 0.5.5, not with 1.0. Hardcore is moving the same way, more slowly.</p>
 <div style="height: 26px"></div><div style="display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; justify-content: space-between"><h3 style="margin: 0; font-size: 18px">Share of trade value involving each orb, days 4 to 12</h3><div style="display: flex; gap: 8px"><template data-for="modes" data-as="p"><button data-on-click="{{ p.pick }}" data-set-aria-pressed="{{ p.on }}" data-set-style="min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid {{ p.line }}; background: {{ p.bg }}; color: #ffffff; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">{{ p.name }}</button></template></div></div>
@@ -89,7 +95,7 @@
 
 </div></section>
 
-<section aria-label="Market health" style="--bg: #252327; background: #252327; padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
+<section aria-label="Market health" style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
 <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">Is the market healthy?</h2>
 <p style="margin: 14px 0 0; color: #cfccd0; max-width: 68ch">We checked four things a working market should do. Softcore passes all four after the first two weeks. Hardcore works, but it is thin.</p>
 <div style="margin: 20px 0 4px"><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><template data-for="modes" data-as="b"><button data-on-click="{{ b.pick }}" data-set-aria-pressed="{{ b.on }}" data-set-style="min-height: 44px; min-width: 48px; padding: 0 14px; border-radius: 6px; border: 1px solid {{ b.line }}; background: {{ b.bg }}; color: #ffffff; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">{{ b.name }}</button></template></div>
@@ -100,7 +106,7 @@
 
 </div></section>
 
-<section aria-label="Unusual moves" style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
+<section aria-label="Unusual moves" style="--bg: #252327; background: #252327; padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto">
 <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12; max-width: 26ch; text-wrap: balance">The biggest shocks</h2>
 <p style="margin: 14px 0 0; color: #cfccd0; max-width: 68ch">These three-day moves stand out most from how each currency normally behaves after the first week. Related moves are grouped together. If you know what happened, <a href="https://github.com/DBAggie/wraeclast-by-the-numbers/issues">tell us on GitHub</a>.</p>
 <div style="margin-top: 20px"><template data-for="shocks" data-as="s"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 6px 36px; padding: 18px 0; border-top: 1px solid #3a383c"><div><strong style="font-size: 18px; font-weight: 600">{{ s.d }}</strong><div style="font-size: 14px; color: #b5b1b6">{{ s.v }}</div></div><div style="font-variant-numeric: tabular-nums">{{ s.m }}</div><p style="margin: 0; grid-column: var(--two); color: #cfccd0">{{ s.w }}</p></div></template></div>
@@ -108,7 +114,7 @@
 
 </div></section>
 
-<section style="--bg: #252327; background: #252327; padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 64px">
+<section style="padding: 52px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 64px">
 <div><h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.12">Trade follows the player count. Prices don't.</h2>
 <p style="margin: 14px 0 0; color: #cfccd0">When more people play on a given day, more is traded that day, even after removing the weekend effect. Neither the Exalted rate nor the Mirror price shows a clear link.</p>
 <p style="margin: 14px 0 0; color: #cfccd0">The link is modest, and it covers only day-to-day changes. Over weeks the two part ways: trade keeps growing after players start leaving, and both fall later. Shifting the days by up to three either way didn't show that one reliably moves first.</p></div>
@@ -122,7 +128,7 @@
 <footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js?v=3"></script>
+<script src="../assets/app.js?v=5"></script>
 <script>
 class Component extends Page {
   constructor() { super(); this.state = Object.assign({ d: null }, { c: 'ex', hi: '0.4', m: 's', day: null, vc: 'ex' }); }
@@ -170,6 +176,7 @@ class Component extends Page {
     const gm = (a, x, y) => { const q = (a || []).slice(x, y + 1).filter((z) => z); return q.length >= (y - x + 1) / 2 ? Math.exp(q.reduce((s, z) => s + Math.log(z), 0) / q.length) : null; };
     const hl = S ? V.map((v) => { const q = S.health[m][v], a = gm(d.eco[v][m].ex, 4, 7), b = gm(d.eco[v][m].ex, 46, 60); return { n: v + ' ' + NM[v], a: q.tradable + '%', b: q.swing == null ? '–' : Math.round(q.swing) + '%', c: Math.round(q.gap) + '%', d: this.n0(q.markets), e: a && b ? Math.round(100 * a / b) + '%' : v === '1.0' ? 'Too early' : 'No data' }; }) : [];
     return {
+      wk: d ? weekRows([{ days: d.weekday.days, c: '#338ced' }]) : [],
       pr, tm, vt, volText, hl, unit: C[c][1], hiName: hi + ' ' + NM[hi],
       tw: ['From days 1 to 3', 'From days 4 to 7', 'From week 2', 'From days 15 to 30'], ph: ['Day 1', 'Day 2', 'Day 3', 'Days 4 to 7', 'Week 2', 'Later'],
       prNote: 'On a log scale, the same step up is always the same percentage rise. ' + (d && pr.none.length ? C[c][0] + ' has no price in ' + pr.none.join(' or ') + ' ' + md + ': it either didn\'t exist or was traded too little.' : 'A break in a line means too few trades that day.'),

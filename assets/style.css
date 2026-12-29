@@ -83,6 +83,9 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 .cap{margin:18px 0 0;font-size:14px;color:#cfccd0;max-width:80ch}.cap+.rows{margin-top:12px}
 .rows{display:flex;flex-direction:column;gap:8px;margin-top:20px;max-width:940px}
 .row{display:grid;grid-template-columns:var(--row);gap:14px;align-items:center}.row i{height:18px;border-radius:0 4px 4px 0}.row strong{font-variant-numeric:tabular-nums}
+/* daily change by weekday */
+.wk{display:grid;gap:10px;margin-top:12px;max-width:900px}.wk>div{display:grid;grid-template-columns:110px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:15px}
+.wk .bar{position:relative;display:grid;gap:3px}.wk .bar i{display:block;height:13px;border-radius:3px}.wk .bar b{position:absolute;top:-5px;bottom:-5px;width:1px;background:#b5b1b6}.wk .val{display:grid;text-align:right;font-variant-numeric:tabular-nums;line-height:1.15}.wk .val span:first-child{font-weight:700}
 /* one box per launch: before, expected and after */
 .imp{margin-top:18px}.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px;margin-top:20px}
 .ic{padding:18px 0 20px;border-top:1px solid #46434a}.ic h4{margin:0;font-size:17px;font-weight:600}.ic p{margin:2px 0 0;font-size:15px;color:#cfccd0}.ic .s{font-size:14px;color:#b5b1b6;margin-bottom:12px}.ic .r{color:#b5b1b6}

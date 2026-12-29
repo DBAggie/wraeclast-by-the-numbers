@@ -31,6 +31,7 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/analyze_story.py       # launches, event impact, volatility by phase, timing, outliers, projections
     python scripts/holidays.py            # Christmas and New Year
     python scripts/compare_games.py       # data/compare.json and data/returns.json, needs both games analyzed
+    python scripts/weekday.py             # Mirror prices by weekday, needs analyze_long.py from the Path of Exile 1 steps
     python scripts/export_site.py         # data/site_data.json
 
 Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
@@ -44,6 +45,7 @@ Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
     python scripts/analyze_story.py --game poe1
     python scripts/analyze_long.py        # ten years of prices in Chaos Orbs
     python scripts/compare_games.py       # data/compare.json, needs both games
+    python scripts/weekday.py             # data/weekday.json, Mirror prices by weekday in both games
     python scripts/export_poe1.py         # data/poe1/site_data.json
 
 Leagues, dates and currencies of both games are in `scripts/games.py`.
@@ -75,6 +77,7 @@ The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 
 | event_impact.csv | Price and player changes around each event, next to what is usual at that league age |
 | outliers.csv | Days and three-day price moves that fit the pattern least |
 | projections.csv | Estimates for 1.0, with the size of the miss when tested on past leagues |
+| weekday.csv, weekday.json | Average daily change of the Mirror price by weekday, for both games |
 | holidays.csv | Players and prices around Christmas and New Year in 0.1, 0.4 and 1.0 (made by holidays.py) |
 
 Each formula and the reason for it is on the site's Methods pages.
