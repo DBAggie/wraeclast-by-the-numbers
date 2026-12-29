@@ -26,12 +26,14 @@ async function body(req) {
   try { const j = JSON.parse(s); if (j && typeof j === "object") return j; } catch { } throw new Stop(400, "This isn't valid JSON.");
 }
 
+const sites = env => env.SITE.split(" ");   // the addresses that may send characters, with a space between them
+
 // Asks Cloudflare Turnstile if a person sent the form. The visitor's address is not passed on. If in doubt, the answer is no
 async function person(token, env) {
   if (typeof token !== "string" || !token || token.length > 2048) throw new Stop(403, "We couldn't check that you're a person. Reload the page and try again.");
   let r; try { const x = await fetch(env.TURNSTILE_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token }), signal: AbortSignal.timeout(10000) }); if (!x.ok) throw 0; r = await x.json(); }
   catch { throw new Stop(503, "The check that you're a person isn't working right now. Please try again later."); }
-  if (r.success !== true || r.action !== "character" || r.hostname !== new URL(env.SITE).hostname) throw new Stop(403, "We couldn't confirm that you're a person. Please try again.");
+  if (r.success !== true || r.action !== "character" || !sites(env).some(s => new URL(s).hostname === r.hostname)) throw new Stop(403, "We couldn't confirm that you're a person. Please try again.");
 }
 
 async function add(req, env) {
@@ -93,7 +95,7 @@ const HOME = { name: "Wraeclast by the numbers: submitted characters", about: "h
 
 async function route(req, env) {
   const u = new URL(req.url), p = u.pathname.replace(/\/+$/, "") || "/", post = req.method === "POST"; if (!post && req.method !== "GET" && req.method !== "HEAD") throw new Stop(405, "Use GET or POST.");
-  if (post && req.headers.get("origin") !== env.SITE) throw new Stop(403, "Characters can only be added or deleted on the site.");
+  if (post && !sites(env).includes(req.headers.get("origin"))) throw new Stop(403, "Characters can only be added or deleted on the site.");
   const who = req.headers.get("cf-connecting-ip") || "local"; if (!(await env[post ? "WRITES" : "READS"].limit({ key: who })).success) throw new Stop(429, "Too many requests. Wait a minute and try again.");
   if (post) return p === "/v1/characters" ? add(req, env) : p === "/v1/delete" ? remove(req, env) : Promise.reject(new Stop(404, "Not found."));
   if (p === "/") return [HOME]; if (p === "/v1/stats") return stats(env); if (p === "/v1/players") return players(u.searchParams, env); if (p === "/v1/characters") return [await list(u.searchParams, env)];

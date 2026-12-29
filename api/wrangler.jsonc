@@ -7,7 +7,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "rules": [{ "type": "Text", "globs": ["**/*.json"], "fallthrough": true }],
-  "vars": { "SITE": "https://dbaggie.github.io", "MAX_CHARACTERS": 25000, "MAX_PER_DAY": 2000, "MAX_PER_HOUR": 400 },
+  "vars": { "SITE": "https://wraeclastbythenumbers.com https://www.wraeclastbythenumbers.com https://dbaggie.github.io", "MAX_CHARACTERS": 25000, "MAX_PER_DAY": 2000, "MAX_PER_HOUR": 400 },
   "d1_databases": [{ "binding": "DB", "database_name": "wraeclast-characters", "database_id": "68ecd2b5-166a-4228-a2ac-b9ce67a0eab9" }],
   // Cloudflare counts these loosely, so MAX_PER_HOUR and MAX_PER_DAY are the exact limits for new characters
   "ratelimits": [
