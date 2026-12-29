@@ -51,6 +51,7 @@ Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
     python scripts/compare_games.py       # data/compare.json, needs both games
     python scripts/weekday.py             # data/weekday.json, Mirror prices by weekday in both games
     python scripts/sensitivity.py         # data/poe1/sensitivity.json, the weak-league results under other rules
+    python scripts/trading.py             # data/trading.json, trading before and after offline selling, needs both games
     python scripts/export_poe1.py         # data/poe1/site_data.json
 
 Leagues, dates and currencies of both games are in `scripts/games.py`.

@@ -1,5 +1,6 @@
 time_utc,league,type,major,title,detail,source,source_type,likely_effect
 2024-12-06 19:00,0.1,launch,1,0.1 Early Access launch,Hour to be confirmed from the trade feed,,GGG,
+2024-12-06 19:00,0.1,trade_change,1,Currency exchange available from the start,Orders wait until the market reaches the rate a player asked for,https://www.massivelyop.com/2024/11/21/path-of-exile-2s-december-6-early-access-boasts-six-classes-three-acts-and-endgame/,press,
 2024-12-09 06:11,0.1,patch,0,0.1.0b,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/3606561,GGG,
 2024-12-10 05:36,0.1,patch,0,0.1.0c,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/3611708,GGG,
 2024-12-12 01:47,0.1,patch,0,0.1.0d,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/3621299,GGG,
@@ -29,6 +30,7 @@ time_utc,league,type,major,title,detail,source,source_type,likely_effect
 2025-08-26 23:30,0.2,patch,0,0.2.1e,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/3828523,GGG,
 2025-08-29 20:00,0.3,free_weekend,1,Free weekend to 2025-09-01,Game free to play for three days,https://www.pathofexile.com/forum/view-thread/3826469,GGG,
 2025-08-29 20:00,0.3,launch,1,0.3 The Third Edict launch,Hour to be confirmed from the trade feed,,GGG,
+2025-08-29 20:00,0.3,trade_change,1,Items can be sold while offline (Merchant's Tabs),Fixed prices and instant purchase; the buyer pays gold; currency stays on the exchange,https://www.pathofexile.com/forum/view-thread/3828185,GGG,
 2025-09-03 22:30,0.3,patch,0,0.3.0b,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/3840893,GGG,
 2025-09-11 21:30,0.3,patch,0,0.3.0c,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/3851277,GGG,
 2025-09-30 23:30,0.3,patch,0,0.3.1,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/3862213,GGG,
@@ -80,7 +82,7 @@ time_utc,league,type,major,title,detail,source,source_type,likely_effect
 2026-09-28 00:33,0.5.5,patch,0,0.5.5d,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/4008534,GGG,
 2026-10-05 23:32,0.5.5,patch,0,0.5.5e,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/4009785,GGG,
 2026-11-06 01:32,0.5.5,patch,0,0.5.5f,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/4012719,GGG,
-2026-11-06 20:30,0.5.5,announcement,1,"ExileCon: 1.0 and 3.30 presented","GGG presented both games' next launches at ExileCon on November 7 New Zealand time: 1.0 with the Shadow class and Acts 5 and 6, and Path of Exile 1's 3.30",https://poe2.evergamer.com/exilecon-2026,press,
+2026-11-06 20:30,0.5.5,announcement,1,ExileCon: 1.0 and 3.30 presented,"GGG presented both games' next launches at ExileCon on November 7 New Zealand time: 1.0 with the Shadow class and Acts 5 and 6, and Path of Exile 1's 3.30",https://poe2.evergamer.com/exilecon-2026,press,
 2026-11-13 20:00,0.5.5,poe1_launch,1,Path of Exile 1: 3.30 Covens of Umbra,Competes for the same players; hour approximate,https://www.pathofexile.com/forum/view-thread/4013680,GGG,
 2026-11-17 23:23,0.5.5,patch,0,0.5.5h,Time is when the notes were posted; deployment can be later,https://www.pathofexile.com/forum/view-thread/4016665,GGG,
 2026-12-08 00:00,0.5.5,league_end,1,Runes of Aldur and Forbidden Rites end,Reported end Dec 7 PST; confirm from the trade feed,https://guides-factory.com/guides/poe2-event,press,
@@ -92,4 +94,4 @@ time_utc,league,type,major,title,detail,source,source_type,likely_effect
 2026-12-18 03:00,1.0,exploit_fix,0,Enemy army power floor and Citadel boss respawns (1.0.0c Hotfix 5),"Army power could be pushed below 1,800; Citadel bosses respawned after dying to the map boss",https://pathofexile2.com/community/post/15409,GGG,progression
 2026-12-23 20:34,1.0,content_patch,1,"Patch 1.0.1: traps, items and balance","First major patch of 1.0: trap rework, cheaper crossbow skills, new items and supports, better ring and amulet modifiers",https://pathofexile2.com/community/post/24252,GGG,
 2026-12-24 21:05,1.0,announcement,0,Free mystery box for existing accounts,"Holiday gift, claimed in the shop until January 8, 2027",https://pathofexile2.com/community/post/23006,GGG,
-2026-12-25 00:29,1.0,patch,0,New temple bonus switched off (1.0.1 Hotfix 5),"A 1.0.1 passive let players place an extra Restricted Room in the temple. GGG disabled it about 28 hours later and plans to bring it back",https://pathofexile2.com/community/post/26966,GGG,
+2026-12-25 00:29,1.0,patch,0,New temple bonus switched off (1.0.1 Hotfix 5),A 1.0.1 passive let players place an extra Restricted Room in the temple. GGG disabled it about 28 hours later and plans to bring it back,https://pathofexile2.com/community/post/26966,GGG,
