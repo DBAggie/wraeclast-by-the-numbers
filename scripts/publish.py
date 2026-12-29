@@ -79,9 +79,9 @@ def league_page(g, v, name, p, l, base):          # step 2
     if q.get("open"): bits.append(f"{n0(q['open'])} average players on the opening weekend")
     if q.get("half_open"): bits.append(f"half had moved on by day {q['half_open']}")
     desc = f"{f} {v} {name}, launched {l['start']}: " + ("; ".join(bits) + ". Steam player count, currency prices and events by day." if bits else "Steam player count, prices and events, as far as records survive.")
-    t = base.replace('data-src="../', 'data-src="../../', 1).replace("<body ", f'<body data-at="{v}" ', 1)
+    t = base.replace("<body ", f'<body data-at="{v}" ', 1)
     t = re.sub(r'((?:href|src)=")(?!https?:|#|/|\{|mailto:)(\.\./|\./)?', lambda m: m[1] + ("../../" if m[2] == "../" else "../"), t)
-    t = t.replace(league_list(g, "../../"), league_list(g, "../../", v)); assert f'data-v="{v}" href="../../{p}"' in t, p
+    t = t.replace(league_list(g, "../../"), league_list(g, "../../", v)); assert f'data-v="{v}" href="../../{p}"' in t and f'data-src="../../data/' in t, p
     return dress(p, t, f"{f} {v} {name}: player count and economy", desc, "", [(NAME, "index.html"), (f, f"{g}/index.html"), ("Leagues", f"{g}/leagues.html"), (f"{v} {name}", p)])
 
 pages = [p for p in P if (R / p).exists()]
@@ -102,13 +102,13 @@ for g in LEAGUES:
 from playwright.sync_api import sync_playwright
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(R))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(R.parent))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as w:
     b = w.chromium.launch(executable_path=ARG.chrome, args=["--no-sandbox", "--no-proxy-server"]); tab = b.new_page(viewport={"width": 1280, "height": 900}); bad = []; tab.on("pageerror", lambda e: bad.append(str(e)))
     for p in pages:
         t = rd(p)
         if END not in t: continue
-        tab.goto(f"http://127.0.0.1:{srv.server_port}/{p}", wait_until="networkidle"); got = tab.evaluate("document.getElementById('app').innerHTML")
+        tab.goto(f"http://127.0.0.1:{srv.server_port}/{R.name}/{p}", wait_until="networkidle"); got = tab.evaluate("document.getElementById('app').innerHTML")
         got = re.sub(r"<!--.*?-->", "", got, flags=re.S); assert not bad and "{{" not in got and "undefined" not in got and "NaN" not in got and len(got) > 3000, (p, bad)
         wr(p, t.replace(APP + END, APP + got.replace("\\", "\\") + END, 1))
     b.close()
