@@ -12,10 +12,13 @@ The site is plain HTML, CSS and JavaScript with no libraries, tracking or server
 | `index.html`, the comparison of both games | `data/compare.json` |
 | `poe1/` | `data/poe1/site_data.json` |
 | `poe2/` | `data/site_data.json` |
+| `help.html`, open questions for the community | none |
+
+`poe1/league/` and `poe2/league/` hold one page per league. They are made from each `leagues.html`, so edit that one and never the copies.
 
 The other `.html` files in this folder only forward old links to `poe2/`.
 
-Found a mistake, or know what caused one of the unexplained moves? Please open an issue.
+The open questions are on [the Help page](https://dbaggie.github.io/wraeclast-by-the-numbers/help.html). If you know an answer or found a mistake, please open an issue.
 
 To look at the site on your own computer, run `python -m http.server` in this folder and open http://localhost:8000.
 
@@ -54,7 +57,17 @@ Leagues, dates and currencies of both games are in `scripts/games.py`.
 If `python` is not recognized, use `py`. Every step can be re-run safely; the first three only fetch or load what is new.
 Trade history is about 1.3 GB per game, so it is not in this repository. `fetch_exchange.py` downloads it from GGG's public feed, which takes many hours.
 
-Re-running updates every chart. Headlines and sentences in the `.html` files are written by hand, so check them against the new numbers.
+## Publish it
+
+    pip install playwright
+    python scripts/publish.py --clear     # before editing a page: takes the saved copies out
+    python scripts/publish.py             # after editing or updating data, as the last step
+
+This writes titles and descriptions for search engines, the page of each league, `sitemap.xml`, and a saved copy of every page's first view, so its
+text is there before any script runs. It needs Google Chrome or Chromium. The text file with a long code as its name proves to search engines that
+we own the site (IndexNow). Raise the `?v=` number in every page when code or data changes.
+
+Re-running the scripts above updates every chart. Headlines and sentences in the `.html` files are written by hand, so check them against the new numbers.
 
 The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 1 in `data/poe1/`.
 

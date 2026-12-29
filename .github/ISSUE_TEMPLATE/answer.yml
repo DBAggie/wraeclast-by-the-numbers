@@ -1,0 +1,24 @@
+name: Answer an open question
+description: You know what caused something on the "Help out" page, or have data we are missing.
+title: "A1: "
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. The open questions and their codes are on https://dbaggie.github.io/wraeclast-by-the-numbers/help.html"
+  - type: textarea
+    id: answer
+    attributes:
+      label: What do you know?
+      description: What happened, and roughly when. A memory is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Link or file
+      description: A patch note, post, news story, archived page, screenshot or your own log. Leave it empty if you have none.
+  - type: input
+    id: credit
+    attributes:
+      label: Name to credit
+      description: Leave it empty if you don't want to be named.

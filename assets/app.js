@@ -56,24 +56,27 @@ class Page {
   setState(change) { Object.assign(this.state, change); this.draw(); }
   draw() { if (this.update) this.update(this.renderVals()); if (this.link && this.state.d) history.replaceState(null, '', '#' + this.state[this.link]); }
 }
-/* link: the part of the state kept in the address, so a view can be shared (leagues.html#0.4). */
+/* link: the part of the state kept in the address, so a view can be shared (leagues.html#0.4). On a page made for one league, data-at on the
+   body names it. Pages come with a saved copy of their first view (scripts/publish.py), which stays up until the data is here. */
 /* The ?v= on this script's own address. Data is loaded with the same one, so a page never mixes new code with old data. Raise it whenever either changes. */
 const VERSION = new URL(document.currentScript.src).search;
 function start(Component, link, allowed) {
   const page = new Component(), want = decodeURIComponent(location.hash.slice(1)), { f, update } = piece(document.getElementById('page'));
-  if (link && allowed.includes(want)) page.state[link] = want;
-  page.update = update; page.draw(); document.getElementById('app').replaceChildren(f);
+  const app = document.getElementById('app'), at = document.body.dataset.at, asked = link && allowed.includes(want), saved = app.childElementCount && !asked;
+  if (link && at) page.state[link] = at; if (asked) page.state[link] = want;
+  page.update = update; page.draw(); if (!saved) app.replaceChildren(f);
   if (link) {
     const pick = page.setState.bind(page);
     page.setState = (change) => {
+      const own = at && link in change && document.querySelector('a[data-v="' + change[link] + '"]'); if (own) { location.href = own.href; return; }
       if (link in change) page.link = link; pick(change);
       const story = document.querySelector('#app article');           // on phones the details sit below the list of events
       if (link === 'e' && 'e' in change && story && matchMedia('(max-width: 720px)').matches) story.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     addEventListener('hashchange', () => { const v = decodeURIComponent(location.hash.slice(1)); if (allowed.includes(v) && v !== page.state[link]) pick({ [link]: v }); });
   }
-  fetch((document.body.dataset.src || 'data/site_data.json') + VERSION).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { page.setState({ d }); const at = want && !(link && allowed.includes(want)) && document.getElementById(want); if (at) at.scrollIntoView(); })
-    .catch(() => { const p = document.createElement('p'); p.className = 'load-error'; p.setAttribute('role', 'alert'); p.textContent = "The charts couldn't load. Refresh the page to try again."; document.getElementById('app').prepend(p); });
+  fetch((document.body.dataset.src || 'data/site_data.json') + VERSION).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { if (saved) app.replaceChildren(f); page.setState({ d }); const to = want && !asked && document.getElementById(want); if (to) to.scrollIntoView(); })
+    .catch(() => { const p = document.createElement('p'); p.className = 'load-error'; p.setAttribute('role', 'alert'); p.textContent = saved ? "The live charts couldn't load, so this is a saved copy of the page. Refresh to try again." : "The charts couldn't load. Refresh the page to try again."; app.prepend(p); });
 }
 
 /* What a launch or patch did to the player count, shown in one of three ways. Each entry is { t, s, c, q }: title, subtitle, color

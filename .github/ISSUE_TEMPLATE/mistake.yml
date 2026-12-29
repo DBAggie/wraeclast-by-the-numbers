@@ -1,0 +1,16 @@
+name: Report a mistake
+description: A wrong number, an unfair rule, a broken chart or an unclear sentence.
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: poe1/players.html
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what did you expect?
+    validations:
+      required: true
