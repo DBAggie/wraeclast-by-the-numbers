@@ -1,0 +1,271 @@
+league,mode,rank,item,kind,value_in_divines,share,game_path
+3.25,softcore,1,House Of Mirrors,cards,4778752,6.52,DivinationCards/DivinationCardHouseOfMirrors
+3.25,softcore,2,The Apothecary,cards,3754906,5.12,DivinationCards/DivinationCardTheApothecary
+3.25,softcore,3,Currency Duplicate,mirror,3418996,4.66,Currency/CurrencyDuplicate
+3.25,softcore,4,Currency Valdo Puzzle Box,other,3046436,4.16,Currency/CurrencyValdoPuzzleBox
+3.25,softcore,5,Currency Duplicate Shard,mirror,2963394,4.04,Currency/CurrencyDuplicateShard
+3.25,softcore,6,Kalguuran Rune10,runes,1752571,2.39,Currency/KalguuranRune10
+3.25,softcore,7,Harvest Seed Green,crafting,1628795,2.22,Currency/HarvestSeedGreen
+3.25,softcore,8,Currency Hinekoras Lock,mirror,1587710,2.17,Currency/CurrencyHinekorasLock
+3.25,softcore,9,Currency Reroll Rare Veiled,other,1474954,2.01,Currency/CurrencyRerollRareVeiled
+3.25,softcore,10,Scarab Strongbox New4,scarabs,1292615,1.76,Scarabs/ScarabStrongboxNew4
+3.25,softcore,11,Unrequited Love,cards,1238972,1.69,DivinationCards/DivinationCardUnrequitedLove
+3.25,softcore,12,Currency Fracture Rare,other,1003303,1.37,Currency/CurrencyFractureRare
+3.25,softcore,13,Currency Uber Boss Key Maven,maps,850828,1.16,MapFragments/CurrencyUberBossKeyMaven
+3.25,softcore,14,Currency Uber Boss Key Eater,maps,819586,1.12,MapFragments/CurrencyUberBossKeyEater
+3.25,softcore,15,Deck,cards,774254,1.06,DivinationCards/DivinationCardDeck
+3.25,hardcore,1,Harvest Seed Green,crafting,2135,4.68,Currency/HarvestSeedGreen
+3.25,hardcore,2,Currency Reroll Socket Links,other,1667,3.65,Currency/CurrencyRerollSocketLinks
+3.25,hardcore,3,Harvest Seed Red,crafting,1598,3.50,Currency/HarvestSeedRed
+3.25,hardcore,4,Harvest Seed Blue,crafting,1522,3.33,Currency/HarvestSeedBlue
+3.25,hardcore,5,Currency Reroll Rare Veiled,other,1126,2.47,Currency/CurrencyRerollRareVeiled
+3.25,hardcore,6,Currency Reroll Magic,other,922,2.02,Currency/CurrencyRerollMagic
+3.25,hardcore,7,Currency Eldritch Ember1,other,898,1.97,Currency/CurrencyEldritchEmber1
+3.25,hardcore,8,Currency Remove Mod,other,645,1.41,Currency/CurrencyRemoveMod
+3.25,hardcore,9,Currency Eldritch Ichor1,other,544,1.19,Currency/CurrencyEldritchIchor1
+3.25,hardcore,10,Currency Gem Quality,other,457,1.00,Currency/CurrencyGemQuality
+3.25,hardcore,11,Mushrune12,crafting,456,1.00,Currency/Mushrune12
+3.25,hardcore,12,Kalguuran Rune10,runes,447,0.98,Currency/KalguuranRune10
+3.25,hardcore,13,Currency Flask Quality,other,428,0.94,Currency/CurrencyFlaskQuality
+3.25,hardcore,14,Delve Stackable Socketable Currency Reroll1,crafting,416,0.91,Delve/DelveStackableSocketableCurrencyReroll1
+3.25,hardcore,15,Deck,cards,410,0.90,DivinationCards/DivinationCardDeck
+3.26,softcore,1,Currency Duplicate,mirror,39049252,16.52,Currency/CurrencyDuplicate
+3.26,softcore,2,House Of Mirrors,cards,35645694,15.08,DivinationCards/DivinationCardHouseOfMirrors
+3.26,softcore,3,The Apothecary,cards,12672365,5.36,DivinationCards/DivinationCardTheApothecary
+3.26,softcore,4,Currency Hinekoras Lock,mirror,9484932,4.01,Currency/CurrencyHinekorasLock
+3.26,softcore,5,Currency Valdo Puzzle Box,other,8729595,3.69,Currency/CurrencyValdoPuzzleBox
+3.26,softcore,6,Currency Duplicate Shard,mirror,7661401,3.24,Currency/CurrencyDuplicateShard
+3.26,softcore,7,Unrequited Love,cards,7122537,3.01,DivinationCards/DivinationCardUnrequitedLove
+3.26,softcore,8,Harvest Seed Green,crafting,4076277,1.72,Currency/HarvestSeedGreen
+3.26,softcore,9,Scarab Strongbox New4,scarabs,3917712,1.66,Scarabs/ScarabStrongboxNew4
+3.26,softcore,10,Currency Fracture Rare,other,3909119,1.65,Currency/CurrencyFractureRare
+3.26,softcore,11,Voidborn Vault Key,maps,3172057,1.34,MapFragments/VoidbornVaultKey
+3.26,softcore,12,The Immortal,cards,3055715,1.29,DivinationCards/DivinationCardTheImmortal
+3.26,softcore,13,Deck,cards,2386409,1.01,DivinationCards/DivinationCardDeck
+3.26,softcore,14,Scarab Uber4,scarabs,1804720,0.76,Scarabs/ScarabUber4
+3.26,softcore,15,Currency Uber Boss Key Maven,maps,1802186,0.76,MapFragments/CurrencyUberBossKeyMaven
+3.26,hardcore,1,Harvest Seed Green,crafting,5244,5.16,Currency/HarvestSeedGreen
+3.26,hardcore,2,Harvest Seed Blue,crafting,4540,4.46,Currency/HarvestSeedBlue
+3.26,hardcore,3,Harvest Seed Red,crafting,4301,4.23,Currency/HarvestSeedRed
+3.26,hardcore,4,Currency Reroll Socket Links,other,2722,2.68,Currency/CurrencyRerollSocketLinks
+3.26,hardcore,5,Currency Reroll Magic,other,2552,2.51,Currency/CurrencyRerollMagic
+3.26,hardcore,6,Currency Fracture Rare,other,2540,2.50,Currency/CurrencyFractureRare
+3.26,hardcore,7,Currency Remove Mod,other,1477,1.45,Currency/CurrencyRemoveMod
+3.26,hardcore,8,Currency Reroll Unique,other,1322,1.30,Currency/CurrencyRerollUnique
+3.26,hardcore,9,Currency Gem Quality,other,1190,1.17,Currency/CurrencyGemQuality
+3.26,hardcore,10,Currency Eldritch Reroll Rare,other,914,0.90,Currency/CurrencyEldritchRerollRare
+3.26,hardcore,11,Currency Eldritch Ember1,other,857,0.84,Currency/CurrencyEldritchEmber1
+3.26,hardcore,12,Currency Hinekoras Lock,mirror,838,0.82,Currency/CurrencyHinekorasLock
+3.26,hardcore,13,Currency Passive Refund,other,838,0.82,Currency/CurrencyPassiveRefund
+3.26,hardcore,14,Currency Reroll Socket Colours,other,828,0.81,Currency/CurrencyRerollSocketColours
+3.26,hardcore,15,Currency Reroll Rare Veiled,other,823,0.81,Currency/CurrencyRerollRareVeiled
+3.27,softcore,1,House Of Mirrors,cards,43983248,16.97,DivinationCards/DivinationCardHouseOfMirrors
+3.27,softcore,2,Currency Duplicate,mirror,36258296,13.99,Currency/CurrencyDuplicate
+3.27,softcore,3,The Apothecary,cards,13645606,5.27,DivinationCards/DivinationCardTheApothecary
+3.27,softcore,4,Currency Valdo Puzzle Box,other,9846312,3.80,Currency/CurrencyValdoPuzzleBox
+3.27,softcore,5,Unrequited Love,cards,8579229,3.31,DivinationCards/DivinationCardUnrequitedLove
+3.27,softcore,6,Currency Duplicate Shard,mirror,6733550,2.60,Currency/CurrencyDuplicateShard
+3.27,softcore,7,Currency Hinekoras Lock,mirror,6580473,2.54,Currency/CurrencyHinekorasLock
+3.27,softcore,8,Harvest Seed Green,crafting,5735364,2.21,Currency/HarvestSeedGreen
+3.27,softcore,9,Deck,cards,5441718,2.10,DivinationCards/DivinationCardDeck
+3.27,softcore,10,Scarab Strongbox New4,scarabs,3301576,1.27,Scarabs/ScarabStrongboxNew4
+3.27,softcore,11,Scarab Ultimatum4,scarabs,3274280,1.26,Scarabs/ScarabUltimatum4
+3.27,softcore,12,The Immortal,cards,2787385,1.08,DivinationCards/DivinationCardTheImmortal
+3.27,softcore,13,Scarab Divination Cards New1,scarabs,2071677,0.80,Scarabs/ScarabDivinationCardsNew1
+3.27,softcore,14,Voidborn Vault Key,maps,2049638,0.79,MapFragments/VoidbornVaultKey
+3.27,softcore,15,Currency Uber Boss Key Maven,maps,1980773,0.76,MapFragments/CurrencyUberBossKeyMaven
+3.27,hardcore,1,The Apothecary,cards,17284,4.09,DivinationCards/DivinationCardTheApothecary
+3.27,hardcore,2,Harvest Seed Green,crafting,10875,2.57,Currency/HarvestSeedGreen
+3.27,hardcore,3,Harvest Seed Red,crafting,9187,2.17,Currency/HarvestSeedRed
+3.27,hardcore,4,Deck,cards,9076,2.15,DivinationCards/DivinationCardDeck
+3.27,hardcore,5,Currency Duplicate,mirror,8373,1.98,Currency/CurrencyDuplicate
+3.27,hardcore,6,Harvest Seed Blue,crafting,8346,1.97,Currency/HarvestSeedBlue
+3.27,hardcore,7,Currency Fracture Rare,other,7959,1.88,Currency/CurrencyFractureRare
+3.27,hardcore,8,Currency Hinekoras Lock,mirror,7445,1.76,Currency/CurrencyHinekorasLock
+3.27,hardcore,9,Currency Reroll Magic,other,6779,1.60,Currency/CurrencyRerollMagic
+3.27,hardcore,10,Currency Reroll Socket Links,other,6221,1.47,Currency/CurrencyRerollSocketLinks
+3.27,hardcore,11,Currency Duplicate Shard,mirror,5963,1.41,Currency/CurrencyDuplicateShard
+3.27,hardcore,12,Scarab Strongbox New4,scarabs,3920,0.93,Scarabs/ScarabStrongboxNew4
+3.27,hardcore,13,Currency Conflict Orb,other,3803,0.90,Currency/CurrencyConflictOrb
+3.27,hardcore,14,Currency Valdo Puzzle Box,other,3611,0.85,Currency/CurrencyValdoPuzzleBox
+3.27,hardcore,15,Currency Gem Quality,other,3510,0.83,Currency/CurrencyGemQuality
+3.28,softcore,1,Currency Duplicate,mirror,95427253,18.50,Currency/CurrencyDuplicate
+3.28,softcore,2,House Of Mirrors,cards,79627528,15.44,DivinationCards/DivinationCardHouseOfMirrors
+3.28,softcore,3,Damnation,cards,47114398,9.13,DivinationCards/DivinationCardDamnation
+3.28,softcore,4,Unrequited Love,cards,19700345,3.82,DivinationCards/DivinationCardUnrequitedLove
+3.28,softcore,5,Currency Hinekoras Lock,mirror,17363976,3.37,Currency/CurrencyHinekorasLock
+3.28,softcore,6,The Apothecary,cards,16534584,3.21,DivinationCards/DivinationCardTheApothecary
+3.28,softcore,7,Currency Valdo Puzzle Box,other,12327163,2.39,Currency/CurrencyValdoPuzzleBox
+3.28,softcore,8,Currency Faridun Boss Key,maps,11767315,2.28,MapFragments/CurrencyFaridunBossKey
+3.28,softcore,9,Currency Duplicate Shard,mirror,10481436,2.03,Currency/CurrencyDuplicateShard
+3.28,softcore,10,Deck,cards,9333527,1.81,DivinationCards/DivinationCardDeck
+3.28,softcore,11,Harvest Seed Green,crafting,8374755,1.62,Currency/HarvestSeedGreen
+3.28,softcore,12,Scarab Uber1,scarabs,7115663,1.38,Scarabs/ScarabUber1
+3.28,softcore,13,Reflective Mist,other,4979116,0.97,Currency/ReflectiveMist
+3.28,softcore,14,The Immortal,cards,3877311,0.75,DivinationCards/DivinationCardTheImmortal
+3.28,softcore,15,Scarab Strongbox New4,scarabs,3751165,0.73,Scarabs/ScarabStrongboxNew4
+3.28,hardcore,1,The Apothecary,cards,41460,6.89,DivinationCards/DivinationCardTheApothecary
+3.28,hardcore,2,Currency Hinekoras Lock,mirror,31718,5.27,Currency/CurrencyHinekorasLock
+3.28,hardcore,3,Currency Duplicate,mirror,20319,3.38,Currency/CurrencyDuplicate
+3.28,hardcore,4,Currency Fracture Rare,other,18684,3.11,Currency/CurrencyFractureRare
+3.28,hardcore,5,Harvest Seed Green,crafting,17184,2.86,Currency/HarvestSeedGreen
+3.28,hardcore,6,Deck,cards,13405,2.23,DivinationCards/DivinationCardDeck
+3.28,hardcore,7,Harvest Seed Red,crafting,12165,2.02,Currency/HarvestSeedRed
+3.28,hardcore,8,Reflective Mist,other,11532,1.92,Currency/ReflectiveMist
+3.28,hardcore,9,Currency Hellscape Mod Values,other,9941,1.65,Currency/CurrencyHellscapeModValues
+3.28,hardcore,10,Harvest Seed Blue,crafting,8962,1.49,Currency/HarvestSeedBlue
+3.28,hardcore,11,The Eye Of Terror,cards,8623,1.43,DivinationCards/DivinationCardTheEyeOfTerror
+3.28,hardcore,12,Currency Conflict Orb,other,7699,1.28,Currency/CurrencyConflictOrb
+3.28,hardcore,13,Currency Faridun Boss Key,maps,7492,1.25,MapFragments/CurrencyFaridunBossKey
+3.28,hardcore,14,Scarab Uber1,scarabs,7398,1.23,Scarabs/ScarabUber1
+3.28,hardcore,15,Currency Reroll Socket Links,other,6023,1.00,Currency/CurrencyRerollSocketLinks
+3.29,softcore,1,Currency Duplicate,mirror,79740803,15.96,Currency/CurrencyDuplicate
+3.29,softcore,2,Damnation,cards,77356651,15.48,DivinationCards/DivinationCardDamnation
+3.29,softcore,3,House Of Mirrors,cards,53243244,10.66,DivinationCards/DivinationCardHouseOfMirrors
+3.29,softcore,4,Unrequited Love,cards,15727895,3.15,DivinationCards/DivinationCardUnrequitedLove
+3.29,softcore,5,Currency Hinekoras Lock,mirror,14882393,2.98,Currency/CurrencyHinekorasLock
+3.29,softcore,6,The Apothecary,cards,14344043,2.87,DivinationCards/DivinationCardTheApothecary
+3.29,softcore,7,Deck,cards,12148760,2.43,DivinationCards/DivinationCardDeck
+3.29,softcore,8,Currency Valdo Puzzle Box,other,9968406,2.00,Currency/CurrencyValdoPuzzleBox
+3.29,softcore,9,Harvest Seed Green,crafting,8537460,1.71,Currency/HarvestSeedGreen
+3.29,softcore,10,Currency Duplicate Shard,mirror,6669734,1.34,Currency/CurrencyDuplicateShard
+3.29,softcore,11,Currency Deepwater,other,5128070,1.03,Currency/CurrencyDeepwater
+3.29,softcore,12,Scarab Uber7,scarabs,4417285,0.88,Scarabs/ScarabUber7
+3.29,softcore,13,Scarab Divination Cards New1,scarabs,4342897,0.87,Scarabs/ScarabDivinationCardsNew1
+3.29,softcore,14,Deepwater Bottled Item,other,4296790,0.86,Deepwater/DeepwaterBottledItem
+3.29,softcore,15,The Eye Of Terror,cards,3631938,0.73,DivinationCards/DivinationCardTheEyeOfTerror
+3.29,hardcore,1,The Apothecary,cards,61990,6.12,DivinationCards/DivinationCardTheApothecary
+3.29,hardcore,2,Currency Deepwater,other,47203,4.66,Currency/CurrencyDeepwater
+3.29,hardcore,3,Currency Hinekoras Lock,mirror,41510,4.10,Currency/CurrencyHinekorasLock
+3.29,hardcore,4,The Eye Of Terror,cards,36917,3.64,DivinationCards/DivinationCardTheEyeOfTerror
+3.29,hardcore,5,Currency Fracture Rare,other,33755,3.33,Currency/CurrencyFractureRare
+3.29,hardcore,6,Currency Duplicate,mirror,30895,3.05,Currency/CurrencyDuplicate
+3.29,hardcore,7,Deck,cards,23740,2.34,DivinationCards/DivinationCardDeck
+3.29,hardcore,8,Harvest Seed Green,crafting,22907,2.26,Currency/HarvestSeedGreen
+3.29,hardcore,9,Currency Hellscape Mod Values,other,19533,1.93,Currency/CurrencyHellscapeModValues
+3.29,hardcore,10,Deepwater Bottled Item,other,16054,1.58,Deepwater/DeepwaterBottledItem
+3.29,hardcore,11,Harvest Seed Red,crafting,14147,1.40,Currency/HarvestSeedRed
+3.29,hardcore,12,Harvest Seed Blue,crafting,12823,1.27,Currency/HarvestSeedBlue
+3.29,hardcore,13,Currency Valdo Puzzle Box,other,12111,1.19,Currency/CurrencyValdoPuzzleBox
+3.29,hardcore,14,Currency Conflict Orb,other,11110,1.10,Currency/CurrencyConflictOrb
+3.29,hardcore,15,Currency Reroll Magic,other,11056,1.09,Currency/CurrencyRerollMagic
+3.30,softcore,1,Currency Duplicate,mirror,52511387,15.91,Currency/CurrencyDuplicate
+3.30,softcore,2,House Of Mirrors,cards,44609371,13.52,DivinationCards/DivinationCardHouseOfMirrors
+3.30,softcore,3,Damnation,cards,35379373,10.72,DivinationCards/DivinationCardDamnation
+3.30,softcore,4,Currency Hinekoras Lock,mirror,13678548,4.14,Currency/CurrencyHinekorasLock
+3.30,softcore,5,Deck,cards,11239293,3.41,DivinationCards/DivinationCardDeck
+3.30,softcore,6,Unrequited Love,cards,10341401,3.13,DivinationCards/DivinationCardUnrequitedLove
+3.30,softcore,7,The Apothecary,cards,10315658,3.13,DivinationCards/DivinationCardTheApothecary
+3.30,softcore,8,Currency Valdo Puzzle Box,other,7708134,2.34,Currency/CurrencyValdoPuzzleBox
+3.30,softcore,9,Currency Duplicate Shard,mirror,5921239,1.79,Currency/CurrencyDuplicateShard
+3.30,softcore,10,The Doctor,cards,5825320,1.77,DivinationCards/DivinationCardTheDoctor
+3.30,softcore,11,Currency Faridun Boss Key,maps,4367241,1.32,MapFragments/CurrencyFaridunBossKey
+3.30,softcore,12,Voidborn Vault Key,maps,3941352,1.19,MapFragments/VoidbornVaultKey
+3.30,softcore,13,Harvest Seed Green,crafting,3527329,1.07,Currency/HarvestSeedGreen
+3.30,softcore,14,Currency Uber Boss Key Eater,maps,3306054,1.00,MapFragments/CurrencyUberBossKeyEater
+3.30,softcore,15,Currency Fracture Rare,other,3257626,0.99,Currency/CurrencyFractureRare
+3.30,hardcore,1,The Apothecary,cards,25931,6.87,DivinationCards/DivinationCardTheApothecary
+3.30,hardcore,2,Currency Fracture Rare,other,18546,4.92,Currency/CurrencyFractureRare
+3.30,hardcore,3,Harvest Seed Green,crafting,9883,2.62,Currency/HarvestSeedGreen
+3.30,hardcore,4,Currency Hinekoras Lock,mirror,9360,2.48,Currency/CurrencyHinekorasLock
+3.30,hardcore,5,Deck,cards,9234,2.45,DivinationCards/DivinationCardDeck
+3.30,hardcore,6,Harvest Seed Red,crafting,8760,2.32,Currency/HarvestSeedRed
+3.30,hardcore,7,Currency Duplicate,mirror,8123,2.15,Currency/CurrencyDuplicate
+3.30,hardcore,8,Voidborn Vault Key,maps,8059,2.14,MapFragments/VoidbornVaultKey
+3.30,hardcore,9,Harvest Seed Blue,crafting,7265,1.93,Currency/HarvestSeedBlue
+3.30,hardcore,10,Currency Hellscape Mod Values,other,7264,1.93,Currency/CurrencyHellscapeModValues
+3.30,hardcore,11,The Eye Of Terror,cards,7226,1.92,DivinationCards/DivinationCardTheEyeOfTerror
+3.30,hardcore,12,Currency Conflict Orb,other,5239,1.39,Currency/CurrencyConflictOrb
+3.30,hardcore,13,Currency Reroll Socket Links,other,4283,1.14,Currency/CurrencyRerollSocketLinks
+3.30,hardcore,14,Currency Remove Mod,other,4171,1.11,Currency/CurrencyRemoveMod
+3.30,hardcore,15,Currency Mutated Add Mod To Rare,other,4018,1.07,Currency/CurrencyMutatedAddModToRare
+Phrecia,softcore,1,Currency Duplicate,mirror,6476424,16.49,Currency/CurrencyDuplicate
+Phrecia,softcore,2,House Of Mirrors,cards,4478722,11.40,DivinationCards/DivinationCardHouseOfMirrors
+Phrecia,softcore,3,Currency Hinekoras Lock,mirror,2131700,5.43,Currency/CurrencyHinekorasLock
+Phrecia,softcore,4,The Apothecary,cards,1242980,3.16,DivinationCards/DivinationCardTheApothecary
+Phrecia,softcore,5,Currency Duplicate Shard,mirror,1021375,2.60,Currency/CurrencyDuplicateShard
+Phrecia,softcore,6,Unrequited Love,cards,932903,2.38,DivinationCards/DivinationCardUnrequitedLove
+Phrecia,softcore,7,Currency Valdo Puzzle Box,other,908476,2.31,Currency/CurrencyValdoPuzzleBox
+Phrecia,softcore,8,Scarab Strongbox New4,scarabs,766104,1.95,Scarabs/ScarabStrongboxNew4
+Phrecia,softcore,9,Currency Reroll Rare Veiled,other,715446,1.82,Currency/CurrencyRerollRareVeiled
+Phrecia,softcore,10,Scarab Ultimatum4,scarabs,650825,1.66,Scarabs/ScarabUltimatum4
+Phrecia,softcore,11,Currency Fracture Rare,other,618527,1.57,Currency/CurrencyFractureRare
+Phrecia,softcore,12,Kalguuran Rune10,runes,502347,1.28,Currency/KalguuranRune10
+Phrecia,softcore,13,Harvest Seed Green,crafting,461900,1.18,Currency/HarvestSeedGreen
+Phrecia,softcore,14,Scarab Misc8,scarabs,406311,1.03,Scarabs/ScarabMisc8
+Phrecia,softcore,15,Scarab Uber6,scarabs,406105,1.03,Scarabs/ScarabUber6
+Phrecia,hardcore,1,Harvest Seed Green,crafting,1271,6.83,Currency/HarvestSeedGreen
+Phrecia,hardcore,2,Currency Reroll Magic,other,840,4.51,Currency/CurrencyRerollMagic
+Phrecia,hardcore,3,Harvest Seed Red,crafting,781,4.20,Currency/HarvestSeedRed
+Phrecia,hardcore,4,Harvest Seed Blue,crafting,723,3.88,Currency/HarvestSeedBlue
+Phrecia,hardcore,5,Currency Reroll Socket Links,other,630,3.38,Currency/CurrencyRerollSocketLinks
+Phrecia,hardcore,6,Currency Reroll Rare Veiled,other,449,2.41,Currency/CurrencyRerollRareVeiled
+Phrecia,hardcore,7,Currency Hinekoras Lock,mirror,366,1.97,Currency/CurrencyHinekorasLock
+Phrecia,hardcore,8,Currency Remove Mod,other,354,1.90,Currency/CurrencyRemoveMod
+Phrecia,hardcore,9,Kalguuran Rune10,runes,270,1.45,Currency/KalguuranRune10
+Phrecia,hardcore,10,Currency Eldritch Ember1,other,238,1.28,Currency/CurrencyEldritchEmber1
+Phrecia,hardcore,11,Currency Fracture Rare,other,238,1.28,Currency/CurrencyFractureRare
+Phrecia,hardcore,12,Currency Gem Quality,other,235,1.26,Currency/CurrencyGemQuality
+Phrecia,hardcore,13,Currency Eldritch Ichor1,other,228,1.22,Currency/CurrencyEldritchIchor1
+Phrecia,hardcore,14,Currency Duplicate,mirror,200,1.07,Currency/CurrencyDuplicate
+Phrecia,hardcore,15,Currency Reroll Socket Colours,other,166,0.89,Currency/CurrencyRerollSocketColours
+Phrecia 2,softcore,1,Currency Duplicate,mirror,2217408,12.83,Currency/CurrencyDuplicate
+Phrecia 2,softcore,2,House Of Mirrors,cards,1452188,8.40,DivinationCards/DivinationCardHouseOfMirrors
+Phrecia 2,softcore,3,Currency Hinekoras Lock,mirror,748245,4.33,Currency/CurrencyHinekorasLock
+Phrecia 2,softcore,4,The Apothecary,cards,706405,4.09,DivinationCards/DivinationCardTheApothecary
+Phrecia 2,softcore,5,Currency Valdo Puzzle Box,other,483570,2.80,Currency/CurrencyValdoPuzzleBox
+Phrecia 2,softcore,6,Unrequited Love,cards,416926,2.41,DivinationCards/DivinationCardUnrequitedLove
+Phrecia 2,softcore,7,Currency Duplicate Shard,mirror,369869,2.14,Currency/CurrencyDuplicateShard
+Phrecia 2,softcore,8,Scarab Uber7,scarabs,356233,2.06,Scarabs/ScarabUber7
+Phrecia 2,softcore,9,Scarab Strongbox New5,scarabs,315453,1.83,Scarabs/ScarabStrongboxNew5
+Phrecia 2,softcore,10,Scarab Strongbox New4,scarabs,287715,1.67,Scarabs/ScarabStrongboxNew4
+Phrecia 2,softcore,11,Harvest Seed Green,crafting,254564,1.47,Currency/HarvestSeedGreen
+Phrecia 2,softcore,12,The Immortal,cards,232335,1.34,DivinationCards/DivinationCardTheImmortal
+Phrecia 2,softcore,13,Scarab Ultimatum4,scarabs,210794,1.22,Scarabs/ScarabUltimatum4
+Phrecia 2,softcore,14,Deck,cards,208214,1.21,DivinationCards/DivinationCardDeck
+Phrecia 2,softcore,15,Scarab Domination4,scarabs,147012,0.85,Scarabs/ScarabDomination4
+Phrecia 2,hardcore,1,Harvest Seed Green,crafting,460,4.34,Currency/HarvestSeedGreen
+Phrecia 2,hardcore,2,Currency Reroll Socket Links,other,424,3.99,Currency/CurrencyRerollSocketLinks
+Phrecia 2,hardcore,3,Harvest Seed Blue,crafting,297,2.80,Currency/HarvestSeedBlue
+Phrecia 2,hardcore,4,Harvest Seed Red,crafting,279,2.63,Currency/HarvestSeedRed
+Phrecia 2,hardcore,5,Currency Gem Quality,other,239,2.25,Currency/CurrencyGemQuality
+Phrecia 2,hardcore,6,Currency Eldritch Ichor1,other,216,2.04,Currency/CurrencyEldritchIchor1
+Phrecia 2,hardcore,7,Currency Reroll Magic,other,190,1.79,Currency/CurrencyRerollMagic
+Phrecia 2,hardcore,8,Currency Passive Refund,other,184,1.73,Currency/CurrencyPassiveRefund
+Phrecia 2,hardcore,9,Currency Eldritch Ember1,other,182,1.71,Currency/CurrencyEldritchEmber1
+Phrecia 2,hardcore,10,Currency Reroll Socket Colours,other,144,1.35,Currency/CurrencyRerollSocketColours
+Phrecia 2,hardcore,11,Currency Remove Mod,other,136,1.28,Currency/CurrencyRemoveMod
+Phrecia 2,hardcore,12,Currency Heist Armour Enchant,other,115,1.08,Currency/CurrencyHeistArmourEnchant
+Phrecia 2,hardcore,13,Currency Fracture Rare,other,107,1.01,Currency/CurrencyFractureRare
+Phrecia 2,hardcore,14,Scarab Ultimatum2,scarabs,103,0.97,Scarabs/ScarabUltimatum2
+Phrecia 2,hardcore,15,Ancestral Tattoo Ngamahu1,crafting,99,0.93,Currency/AncestralTattooNgamahu1
+Ancestors,softcore,1,Ancestral Tattoo Special Unique6,crafting,228465,6.83,Currency/AncestralTattooSpecialUnique6
+Ancestors,softcore,2,Currency Duplicate,mirror,129359,3.87,Currency/CurrencyDuplicate
+Ancestors,softcore,3,The Apothecary,cards,124586,3.72,DivinationCards/DivinationCardTheApothecary
+Ancestors,softcore,4,Currency Hinekoras Lock,mirror,105569,3.15,Currency/CurrencyHinekorasLock
+Ancestors,softcore,5,Ancestral Tattoo Tawhoa7,crafting,84963,2.54,Currency/AncestralTattooTawhoa7
+Ancestors,softcore,6,House Of Mirrors,cards,63495,1.90,DivinationCards/DivinationCardHouseOfMirrors
+Ancestors,softcore,7,Currency Valdo Puzzle Box,other,59256,1.77,Currency/CurrencyValdoPuzzleBox
+Ancestors,softcore,8,Ancestral Tattoo Special Unique7 Marauder,crafting,59035,1.76,Currency/AncestralTattooSpecialUnique7Marauder
+Ancestors,softcore,9,Deck,cards,57019,1.70,DivinationCards/DivinationCardDeck
+Ancestors,softcore,10,Ancestral Tattoo Ramako7,crafting,50199,1.50,Currency/AncestralTattooRamako7
+Ancestors,softcore,11,Scarab Uber1,scarabs,47640,1.42,Scarabs/ScarabUber1
+Ancestors,softcore,12,Scarab Ultimatum4,scarabs,41879,1.25,Scarabs/ScarabUltimatum4
+Ancestors,softcore,13,Currency Fracture Rare,other,38575,1.15,Currency/CurrencyFractureRare
+Ancestors,softcore,14,Currency Faridun Boss Key,maps,38477,1.15,MapFragments/CurrencyFaridunBossKey
+Ancestors,softcore,15,Harvest Seed Green,crafting,35583,1.06,Currency/HarvestSeedGreen
+Ancestors,hardcore,1,Currency Ancestral Silver Coin,other,225,6.58,Currency/CurrencyAncestralSilverCoin
+Ancestors,hardcore,2,Ancestral Tattoo Special Unique7 Marauder,crafting,165,4.83,Currency/AncestralTattooSpecialUnique7Marauder
+Ancestors,hardcore,3,Currency Hinekoras Lock,mirror,104,3.04,Currency/CurrencyHinekorasLock
+Ancestors,hardcore,4,Currency Reroll Socket Links,other,98,2.87,Currency/CurrencyRerollSocketLinks
+Ancestors,hardcore,5,Ancestral Tattoo Special Unique7 Duelist,crafting,97,2.85,Currency/AncestralTattooSpecialUnique7Duelist
+Ancestors,hardcore,6,Currency Fracture Rare,other,95,2.77,Currency/CurrencyFractureRare
+Ancestors,hardcore,7,Currency Reroll Magic,other,83,2.44,Currency/CurrencyRerollMagic
+Ancestors,hardcore,8,Ancestral Tattoo Special Unique6,crafting,81,2.38,Currency/AncestralTattooSpecialUnique6
+Ancestors,hardcore,9,Ancestral Tattoo Special Unique7 Witch,crafting,74,2.16,Currency/AncestralTattooSpecialUnique7Witch
+Ancestors,hardcore,10,Harvest Seed Green,crafting,68,1.99,Currency/HarvestSeedGreen
+Ancestors,hardcore,11,Currency Gem Quality,other,61,1.78,Currency/CurrencyGemQuality
+Ancestors,hardcore,12,Currency Passive Refund,other,53,1.54,Currency/CurrencyPassiveRefund
+Ancestors,hardcore,13,Harvest Seed Blue,crafting,48,1.41,Currency/HarvestSeedBlue
+Ancestors,hardcore,14,Currency Eldritch Ember1,other,41,1.21,Currency/CurrencyEldritchEmber1
+Ancestors,hardcore,15,Currency Remove Mod,other,41,1.19,Currency/CurrencyRemoveMod

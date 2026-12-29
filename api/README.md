@@ -13,6 +13,7 @@ The address is `https://wraeclast-characters.dbaggie.workers.dev`. Every answer 
 | `GET /v1/characters?...&after=ID` | The next page. Use the `next` value of the page before; it is `null` at the end |
 | `GET /v1/characters/ID` | One character |
 | `GET /v1/players?days=7` | Steam player counts of both games, every 15 minutes since December 29, 2026 (UTC), at most 31 days. A failed reading is left out |
+| `GET /v1/steam?days=7` | Once a day since December 29, 2026: the share of Steam's players with each achievement, and the number of positive and negative reviews. At most 92 days |
 | `GET /v1/stats` | How many there are by game, league, class and ascendancy. Counted at most once a minute, or once an hour above 500 characters |
 
 The limit is 60 requests a minute for each address. The free plan also has a daily limit for everyone together, so please don't poll. Answers are kept for up to a minute.

@@ -9,7 +9,8 @@ const TABLES = [
   "CREATE TABLE IF NOT EXISTS characters (id TEXT PRIMARY KEY, week TEXT NOT NULL, game TEXT NOT NULL, league TEXT NOT NULL, class TEXT NOT NULL, ascendancy TEXT NOT NULL, print TEXT NOT NULL UNIQUE, code TEXT NOT NULL UNIQUE, data TEXT NOT NULL) WITHOUT ROWID",
   "CREATE INDEX IF NOT EXISTS by_league ON characters (game, league, id)", "CREATE INDEX IF NOT EXISTS by_class ON characters (game, class, id)", "CREATE INDEX IF NOT EXISTS by_ascendancy ON characters (game, ascendancy, id)",
   "CREATE TABLE IF NOT EXISTS notes (name TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID",
-  "CREATE TABLE IF NOT EXISTS steam_players (time TEXT, game TEXT, players INTEGER NOT NULL, PRIMARY KEY (time, game)) WITHOUT ROWID"];
+  "CREATE TABLE IF NOT EXISTS steam_players (time TEXT, game TEXT, players INTEGER NOT NULL, PRIMARY KEY (time, game)) WITHOUT ROWID",
+  "CREATE TABLE IF NOT EXISTS steam_daily (date TEXT, game TEXT, kind TEXT, value TEXT NOT NULL, PRIMARY KEY (date, game, kind)) WITHOUT ROWID"];
 let ready; const db = env => (ready ??= env.DB.batch(TABLES.map(s => env.DB.prepare(s))).catch(e => { ready = null; throw e; })).then(() => env.DB);
 
 // While the database is small, the counts are made fresh after every change
@@ -84,6 +85,22 @@ async function record(env, when) {          // a reading that fails is left out,
   const D = await db(env); if (rows.length) await D.batch(rows.map(r => D.prepare("INSERT OR IGNORE INTO steam_players VALUES (?, ?, ?)").bind(...r)));
 }
 
+// Once a day: how many of Steam's players have each achievement, and the reviews of the last 30 days. Steam shows no older days, so they are lost if nobody saves them
+async function daily(env, when) {
+  const D = await db(env), date = new Date(when).toISOString().slice(0, 10), have = (await D.prepare("SELECT game FROM steam_daily WHERE date = ? AND kind = 'achievements'").bind(date).all()).results.map(x => x.game), put = [];
+  const get = async u => { const x = await fetch(u, { signal: AbortSignal.timeout(10000) }); if (!x.ok) throw 0; return x.json(); };
+  for (const [game, id] of Object.entries(STEAM)) if (!have.includes(game)) {
+    try { const a = (await get(`https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=${id}`)).achievementpercentages.achievements; if (a.length) put.push([date, game, "achievements", JSON.stringify(Object.fromEntries(a.map(x => [x.name, +x.percent])))]); } catch { }
+    try { for (const x of (await get(`https://store.steampowered.com/appreviewhistogram/${id}?l=english`)).results.recent) { const d = new Date(x.date * 1000).toISOString().slice(0, 10); if (d < date) put.push([d, game, "reviews", JSON.stringify({ up: x.recommendations_up, down: x.recommendations_down })]); } } catch { }
+  }
+  if (put.length) await D.batch(put.map(r => D.prepare("INSERT OR REPLACE INTO steam_daily VALUES (?, ?, ?, ?)").bind(...r)));
+}
+async function steam(q, env) {
+  const days = Math.min(92, Math.max(1, parseInt(q.get("days")) || 7)), from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+  const r = (await (await db(env)).prepare("SELECT * FROM steam_daily WHERE date >= ? ORDER BY date DESC, game, kind").bind(from).all()).results;
+  return [{ about: "From Steam, saved once a day (UTC). achievements: percent of Steam's players who have each one. reviews: recommended and not recommended, written that day.", days: r.map(x => ({ date: x.date, game: x.game, [x.kind]: JSON.parse(x.value) })) }];
+}
+
 async function stats(env) {          // counted once a minute while small, then once an hour, because every row read counts towards the free limit
   const D = await db(env), k = (await D.prepare("SELECT value FROM notes WHERE name = 'stats'").first())?.value, s = k && JSON.parse(k); if (s && Date.now() - s.at < (s.stats.total < 500 ? 6e4 : 36e5)) return [s.stats];
   const r = (await D.prepare("SELECT game, league, class, ascendancy, COUNT(*) AS n FROM characters GROUP BY game, league, class, ascendancy").all()).results, out = { total: r.reduce((a, x) => a + x.n, 0), counts: r };
@@ -91,14 +108,14 @@ async function stats(env) {          // counted once a minute while small, then 
 }
 
 const HOME = { name: "Wraeclast by the numbers: submitted characters", about: "https://wraeclastbythenumbers.com/characters.html", download: "https://github.com/DBAggie/wraeclast-by-the-numbers/tree/characters", limits: "60 requests a minute. For everything at once, use the download.",
-  read: ["/v1/stats", "/v1/players?days=1", "/v1/characters?game=poe2&ascendancy=Deadeye&limit=20&after=ID", "/v1/characters/ID"] };
+  read: ["/v1/stats", "/v1/players?days=1", "/v1/steam?days=7", "/v1/characters?game=poe2&ascendancy=Deadeye&limit=20&after=ID", "/v1/characters/ID"] };
 
 async function route(req, env) {
   const u = new URL(req.url), p = u.pathname.replace(/\/+$/, "") || "/", post = req.method === "POST"; if (!post && req.method !== "GET" && req.method !== "HEAD") throw new Stop(405, "Use GET or POST.");
   if (post && !sites(env).includes(req.headers.get("origin"))) throw new Stop(403, "Characters can only be added or deleted on the site.");
   const who = req.headers.get("cf-connecting-ip") || "local"; if (!(await env[post ? "WRITES" : "READS"].limit({ key: who })).success) throw new Stop(429, "Too many requests. Wait a minute and try again.");
   if (post) return p === "/v1/characters" ? add(req, env) : p === "/v1/delete" ? remove(req, env) : Promise.reject(new Stop(404, "Not found."));
-  if (p === "/") return [HOME]; if (p === "/v1/stats") return stats(env); if (p === "/v1/players") return players(u.searchParams, env); if (p === "/v1/characters") return [await list(u.searchParams, env)];
+  if (p === "/") return [HOME]; if (p === "/v1/stats") return stats(env); if (p === "/v1/players") return players(u.searchParams, env); if (p === "/v1/steam") return steam(u.searchParams, env); if (p === "/v1/characters") return [await list(u.searchParams, env)];
   const m = /^\/v1\/characters\/([a-z0-9]{10})$/.exec(p); if (m) { const r = await (await db(env)).prepare("SELECT data FROM characters WHERE id = ?").bind(m[1]).first(); if (r) return [r.data]; }
   throw new Stop(404, "Not found.");
 }
@@ -107,7 +124,7 @@ async function route(req, env) {
 const clear = ctx => ctx.cache?.purge({ tags: ["characters"] }).catch(() => { });
 
 export default {
-  scheduled: (e, env) => record(env, e.scheduledTime),
+  scheduled: async (e, env) => { await record(env, e.scheduledTime); await daily(env, e.scheduledTime); },
   async fetch(req, env, ctx) {
     const h = { "access-control-allow-origin": "*", "content-type": "application/json; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": "no-store" };
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...h, "access-control-allow-methods": "GET, POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
