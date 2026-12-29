@@ -12,9 +12,9 @@ from games import parse, feed_leagues
 a = parse(__doc__, db=True); G, OUT = a.g, a.out; c = duckdb.connect(a.db, read_only=True); LAST = 35
 M = "Metadata/Items/"; one = lambda s: c.execute("select id from items where path=?", [s]).fetchone()[0]
 D, E, H = one(M + "Currency/CurrencyModValues"), one(G["items"]["exalted"]), one(G["items"]["chaos"]); LOCK = one(G["items"]["hinekora"])
-KINDS = [("cards", r"DivinationCards/"), ("scarabs", r"Scarabs/"), ("maps", r"(MapFragments|Pinnacle|Expedition|Ultimatum|Heist)/|Currency/(ScoutingReports|Expedition)/|Currency/CurrencyMap"),
+KINDS = [("cards", r"DivinationCards/"), ("scarabs", r"(Scarabs|Threads)/"), ("maps", r"(MapFragments|Pinnacle|Expedition|Ultimatum|Heist)/|Currency/(ScoutingReports|Expedition)/|Currency/CurrencyMap"),
          ("gems", r"Gems?/"), ("runes", r"SoulCores/|Currency/KalguuranRune"), ("omens", r"Currency/(AncestralOmen|Omen)"), ("mirror", r"Currency/CurrencyDuplicate"),
-         ("crafting", r"Delve/|Threads/|Currency/(Currency(Lesser|Greater|Perfect|Corrupted)?Essence|CurrencyConquerorsBloodboundEssence|CurrencyDelve|CurrencyJewel|Mushrune|HarvestSeed|AncestralTattoo|Runegraft|DistilledEmotion|EndgameDistilled|CurrencyVerisium|CurrencyAffliction)")]
+         ("crafting", r"Delve/|Currency/(Currency(Lesser|Greater|Perfect|Corrupted)?Essence|CurrencyConquerorsBloodboundEssence|CurrencyDelve|CurrencyJewel|Mushrune|HarvestSeed|AncestralTattoo|Runegraft|DistilledEmotion|EndgameDistilled|CurrencyVerisium|CurrencyAffliction)")]
 P = {i: p.replace(M, "") for i, p in c.execute("select id,path from items").fetchall()}
 def kind(i):
     if i in (D, E, H): return "base"

@@ -40,7 +40,7 @@ def add_causes(back, starts):
             if s.month == 12: add("december", "s", "Launched in December")
             if r["weeks"] and r["weeks"] > 17: add("wait", "o", f"{round(r['weeks'])} weeks after the launch before")
             if v in K["expansion"]: add("expansion", "o", "Came with the expansion " + K["expansion"][v])
-            for k in ("objected", "tech", "exploit", "other"):
+            for k in ("objected", "tech", "exploit", "crafting", "other"):
                 if v in K[k]: add(k, "os", *K[k][v])
             r["tags"] = T
         if g == "poe2": continue
@@ -52,7 +52,8 @@ def add_causes(back, starts):
             tests[name] = q
         OPEN, STAY, prev = ("open_vs", "ratio"), ("w5_vs", "half_vs"), lambda r: r["before_kind"] is not None
         test("before_weak", 0, lambda r: r["before_kind"] == "weak", OPEN + STAY, prev); test("before_strong", 0, lambda r: r["before_kind"] == "strong", OPEN + STAY, prev)
-        for k in ("rival", "reveal", "rival_during", "december", "wait", "expansion", "objected", "tech", "exploit"): test(k, k, lambda r, k=k: has(r, k), OPEN + STAY, (lambda r: r["weeks"] is not None) if k == "wait" else (lambda r: True))
+        for k in ("rival", "reveal", "rival_during", "december", "wait", "expansion", "objected", "tech", "exploit", "crafting"): test(k, k, lambda r, k=k: has(r, k), OPEN + STAY, (lambda r: r["weeks"] is not None) if k == "wait" else (lambda r: True))
+        test("crafting_not_december", 0, lambda r: has(r, "crafting"), STAY, lambda r: not has(r, "december"))
         test("objected_not_december", 0, lambda r: has(r, "objected"), STAY, lambda r: not has(r, "december"))
         tests["both"] = [dict(weak=a, rival=b, n=len(z), open_vs=round(med([r["open_vs"] for r in z])), leagues=[r["v"] for r in z]) for a in (0, 1) for b in (0, 1) if (z := [r for r in R if prev(r) and (r["before_kind"] == "weak") == a and has(r, "rival") == b])]
         back[g]["causes"] = tests

@@ -39,6 +39,7 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/export_site.py         # data/site_data.json
     python scripts/fetch_steam_extra.py   # Steam reviews and achievements of both games
     python scripts/reviews.py             # data/reviews.json, reviews next to each league, after compare_games.py
+    python scripts/patch_changes.py       # data/patch_changes.json, prices before and after balance changes, needs both games
     python scripts/categories.py          # everything players trade, by kind. Same with --game poe1
 
 Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
@@ -98,6 +99,7 @@ The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 
 | reviews.json | Share of positive reviews around each launch |
 | achievements.csv | Percent of Steam players with each achievement, one snapshot per day |
 | all_platforms.csv | Player totals for all platforms that GGG has announced, next to Steam |
+| patch_changes.json | What balance changes did to prices, and how many different items were traded on the first days of each league |
 | poe1/consoles.csv | Divine Orbs traded on PC, PlayStation and Xbox in the same hours, every fourth hour |
 
 ## Story files (made by analyze_story.py)

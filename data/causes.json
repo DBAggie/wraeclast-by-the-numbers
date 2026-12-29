@@ -7,6 +7,7 @@
   "expansion": "The league launched together with an expansion that has its own name.",
   "wait": "More than 17 weeks, or four months, since the launch before.",
   "december": "Launched in December.",
+  "crafting": "The league's own mechanic brought a new way to add, remove, reroll or choose modifiers on equipment: affixes, implicits or enchantments. Leagues where that is a matter of opinion are left out: 3.3, 3.9, 3.12, 3.13, 3.27 and 3.28. Counting any of them does not change the result.",
   "reveal": "GGG showed new gameplay of Path of Exile 2 at a show or livestream, counted by the same window as a big release: from 28 days before the launch to 2 days after it. A date, a sign-up page or a name alone doesn't count. 3.20, 3.25 and 3.26 had only that. Path of Exile 2 launches weren't checked for this one.",
   "other": "Notes that aren't counted in any test. Some were found by looking harder at one league, which would tilt a count."
  },
@@ -59,6 +60,21 @@
   ["ROB RUN", "2026-11-04", "https://steamdb.com/en/steam/rob-run-third-on-steam"]
  ],
  "poe1": {
+  "crafting": {"2.4": ["New way to craft: Essences", "https://www.poewiki.net/wiki/Crafting"],
+   "3.2": ["New way to craft: Beastcrafting", "https://www.poewiki.net/wiki/Crafting"],
+   "3.4": ["New way to craft: Fossils", "https://www.poewiki.net/wiki/Crafting"],
+   "3.5": ["New way to craft: Veiled modifiers", "https://www.poewiki.net/wiki/Crafting"],
+   "3.6": ["New way to craft: Synthesised items", "https://www.poewiki.net/wiki/Crafting"],
+   "3.8": ["New way to craft: Oils and anointments", "https://www.poewiki.net/wiki/Crafting"],
+   "3.11": ["New way to craft: Harvest crafting", "https://www.poewiki.net/wiki/Crafting"],
+   "3.15": ["New way to craft: Rog's crafting", "https://www.poewiki.net/wiki/Crafting"],
+   "3.16": ["New way to craft: Scourged items", "https://www.poewiki.net/wiki/Crafting"],
+   "3.18": ["New way to craft: Recombinators", "https://www.poewiki.net/wiki/Crafting"],
+   "3.19": ["New way to craft: Reflecting Mist", "https://www.poewiki.net/wiki/Crafting"],
+   "3.21": ["New way to craft: Crucible passive trees on weapons", "https://www.poewiki.net/wiki/Crafting"],
+   "3.24": ["New way to craft: graveyard crafting", "https://www.poewiki.net/wiki/Crafting"],
+   "3.25": ["New way to craft: runesmithing in Kingsmarch", "https://www.poewiki.net/wiki/Crafting"],
+   "3.29": ["New way to craft: Allflame crafting", "https://www.poewiki.net/wiki/Allflame_crafting"]},
   "expansion": {"1.2": "Forsaken Masters", "2.2": "Ascendancy", "2.4": "Atlas of Worlds", "3.0": "The Fall of Oriath", "3.1": "War for the Atlas", "3.9": "Conquerors of the Atlas", "3.13": "Echoes of the Atlas", "3.17": "Siege of the Atlas", "3.26": "Secrets of the Atlas"},
   "objected": {
    "3.2": ["Players objected to parts of Bestiary, and GGG changed how it makes leagues", "https://www.pathofexile.com/forum/view-thread/2116063"],
@@ -89,6 +105,8 @@
   "other": {"1.2": ["Diablo III's first ever Season began on day 9", "https://cinemablend.com/games/Diablo-3-Patch-2-1-Launches-Double-Treasure-Week-Begins-66955.html"], "2.3": ["Players disliked the backtracking in Prophecy, and GGG cut it back in the third week", "https://www.pathofexile.com/forum/view-thread/1710256"], "3.3": ["GGG called it very popular a month in, so its short stay is a puzzle", "https://www.pathofexile.com/forum/view-thread/2176946"], "3.24": ["GGG made the league more rewarding on day 4, after player feedback", "https://outof.games/news/7221-path-of-exiles-necropolis-league-to-receive-major-quality-of-life-changes/"], "3.10": ["Started as pandemic lockdowns began", "https://gamesbeat.com/path-of-exile-interview-an-expedition-into-some-big-changes/"]}
  },
  "poe2": {
+  "crafting": {"0.3": ["New way to craft: desecrated modifiers", "https://www.pathofexile.com/forum/view-thread/3826682"],
+   "0.5": ["New way to craft: Remnants and runeforging", "https://www.pathofexile.com/forum/view-thread/3932540"]},
   "expansion": {},
   "objected": {"0.2": ["Broad nerfs set off a backlash, and GGG reversed some of them", "https://kotaku.com/path-exile-2-poe-nerfs-patch-notes-dawn-hunt-1851775526"], "1.0": ["Players found the endgame too hard, and GGG announced fixes", "https://www.pcgamer.com/games/rpg/path-of-exile-2-dev-details-post-launch-fixes-as-players-complain-that-its-endgame-is-too-hard-there-were-quite-a-few-things-in-the-endgame-that-didnt-get-enough-balance-attention-before-launch/"]},
   "tech": {"0.1": ["Servers struggled with the crowd on launch day", "https://insider-gaming.com/?p=73119"]},
