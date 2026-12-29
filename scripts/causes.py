@@ -37,8 +37,8 @@ def add_causes(back, starts):
                 x = (d - s).days
                 if -28 <= x <= 2: add("poe", "o", f"Path of Exile {other[-1]} {o} launched {-x} days before")
                 elif 3 <= x <= 35: add("poe_during", "s", f"Path of Exile {other[-1]} {o} launched on day {x}")
-            if s.month == 12: add("december", "s", "Launched in December")
-            if r["weeks"] and r["weeks"] > 17: add("wait", "o", f"{round(r['weeks'])} weeks after the launch before")
+            if s.month == 12: add("december", "s", "Started in December")
+            if r["weeks"] and r["weeks"] > 17: add("wait", "o", f"{round(r['weeks'])} weeks after the last league start")
             if v in K["expansion"]: add("expansion", "o", "Came with the expansion " + K["expansion"][v])
             for k in ("objected", "tech", "exploit", "crafting", "other"):
                 if v in K[k]: add(k, "os", *K[k][v])

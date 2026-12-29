@@ -39,6 +39,7 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/export_site.py         # data/site_data.json
     python scripts/fetch_steam_extra.py   # Steam reviews and achievements of both games
     python scripts/reviews.py             # data/reviews.json, reviews next to each league, after compare_games.py
+    python scripts/supply_per_player.py   # data/poe1/supply_per_player.json, amounts traded per player, for Keepers and Mirage
     python scripts/patch_changes.py       # data/patch_changes.json, prices before and after balance changes, needs both games
     python scripts/categories.py          # everything players trade, by kind. Same with --game poe1
 

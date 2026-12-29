@@ -1,14 +1,14 @@
 {
  "rules": {
-  "rival": "Any Diablo or World of Warcraft release (games, expansions and first launches of a Classic version), any other PC game that passed 500,000 players at once on Steam, and any PC game outside Steam that reported 10 million players within a month. Counted for an opening if it came out up to 28 days before the launch or within 2 days after it, and for staying if it came out on days 3 to 35.",
-  "objected": "GGG acknowledged complaints about a league's changes, or the gaming press reported them, before the launch or in the first weeks.",
-  "tech": "GGG acknowledged crashes, queues or server trouble around the launch, or the gaming press reported it.",
+  "rival": "Any Diablo or World of Warcraft release (games, expansions and first league starts of a Classic version), any other PC game that passed 500,000 players at once on Steam, and any PC game outside Steam that reported 10 million players within a month. Counted for an opening if it came out up to 28 days before the league start or within 2 days after it, and for staying if it came out on days 3 to 35.",
+  "objected": "GGG acknowledged complaints about a league's changes, or the gaming press reported them, before the league start or in the first weeks.",
+  "tech": "GGG acknowledged crashes, queues or server trouble around the league start, or the gaming press reported it.",
   "exploit": "An exploit GGG closed in the first two weeks.",
   "expansion": "The league launched together with an expansion that has its own name.",
-  "wait": "More than 17 weeks, or four months, since the launch before.",
-  "december": "Launched in December.",
-  "crafting": "The league's own mechanic brought a new way to add, remove, reroll or choose modifiers on equipment: affixes, implicits or enchantments. Leagues where that is a matter of opinion are left out: 3.3, 3.9, 3.12, 3.13, 3.27 and 3.28. Counting any of them does not change the result.",
-  "reveal": "GGG showed new gameplay of Path of Exile 2 at a show or livestream, counted by the same window as a big release: from 28 days before the launch to 2 days after it. A date, a sign-up page or a name alone doesn't count. 3.20, 3.25 and 3.26 had only that. Path of Exile 2 launches weren't checked for this one.",
+  "wait": "More than 17 weeks, or four months, since the league before.",
+  "december": "Started in December.",
+  "crafting": "The league's own mechanic brought a new way to add, remove, reroll or choose modifiers on equipment: affixes, implicits or enchantments. 3.3, 3.9, 3.12, 3.13, 3.27 and 3.28 aren't counted, because their own mechanic wasn't about crafting. The Genesis Tree of 3.27 comes closest: it steers what drops, and doesn't change an item a player already has. Counting any of them would not change the result.",
+  "reveal": "GGG showed new gameplay of Path of Exile 2 at a show or livestream, counted by the same window as a big release: from 28 days before the league start to 2 days after it. A date, a sign-up page or a name alone doesn't count. 3.20, 3.25 and 3.26 had only that. Path of Exile 2 league starts weren't checked for this one.",
   "other": "Notes that aren't counted in any test. Some were found by looking harder at one league, which would tilt a count."
  },
  "reveals": [
@@ -79,8 +79,8 @@
   "objected": {
    "3.2": ["Players objected to parts of Bestiary, and GGG changed how it makes leagues", "https://www.pathofexile.com/forum/view-thread/2116063"],
    "3.6": ["Synthesis was criticized as confusing, and GGG acknowledged its problems", "https://gamingbolt.com/path-of-exile-co-founder-addresses-synthesis-issues-refuses-to-crunch"],
-   "3.14": ["Players objected to cuts to Harvest crafting before the launch", "https://massivelyop.com/2021/03/12/path-of-exiles-upcoming-nerfs-to-harvest-crafting-sets-the-community-on-fire/"],
-   "3.15": ["Players objected to broad nerfs before the launch", "https://massivelyop.com/?p=346104"],
+   "3.14": ["Players objected to cuts to Harvest crafting before the league start", "https://massivelyop.com/2021/03/12/path-of-exiles-upcoming-nerfs-to-harvest-crafting-sets-the-community-on-fire/"],
+   "3.15": ["Players objected to broad nerfs before the league start", "https://massivelyop.com/?p=346104"],
    "3.16": ["Players complained about harsh Scourge item corruption", "https://www.player.one/path-exile-players-are-disappointed-gggs-lack-response-bad-scourge-rolls-143632"],
    "3.18": ["Rare monsters were too hard, and GGG eased them within days", "https://pathofexile.com/forum/view-thread/3267053"],
    "3.19": ["Loot was cut without notice, and GGG confirmed it", "https://www.pathofexile.com/forum/view-thread/3296718"],
@@ -94,22 +94,22 @@
    "3.10": ["Performance got worse, and GGG apologized", "https://gamebanshee.com/3uyau"],
    "3.12": ["Crashes and performance problems in the first week", "https://web.poecdn.com/forum/view-thread/2943946"],
    "3.14": ["Long queues, which paid streamers could skip", "https://www.gamespot.com/articles/path-of-exile-studio-let-paid-streamers-skip-server-queue-apologizes/1100-6490275/"],
-   "3.26": ["Service was disrupted on the launch weekend", "https://www.pcgamesn.com/path-of-exile/secrets-of-the-atlas-server-status"],
-   "3.28": ["Server problems at launch", "https://www.gry-online.pl/newsroom/nowa-liga-poe-doceniona-mimo-problemow-z-serwerami-tworcy-ujawnil/zd305bc"]
+   "3.26": ["Service was disrupted on the opening weekend", "https://www.pcgamesn.com/path-of-exile/secrets-of-the-atlas-server-status"],
+   "3.28": ["Server problems at league start", "https://www.gry-online.pl/newsroom/nowa-liga-poe-doceniona-mimo-problemow-z-serwerami-tworcy-ujawnil/zd305bc"]
   },
   "exploit": {
    "3.14": ["A reward bug was closed on day 4 and 20 accounts were banned", "https://www.pathofexile.com/forum/view-thread/3087148"],
    "3.25": ["The Scrying exploit was closed on day 3", "https://www.pathofexile.com/forum/view-thread/3537376"],
    "3.28": ["The Memory Altar loop was closed on day 5", "https://www.pathofexile.com/forum/view-thread/3918360"]
   },
-  "other": {"1.2": ["Diablo III's first ever Season began on day 9", "https://cinemablend.com/games/Diablo-3-Patch-2-1-Launches-Double-Treasure-Week-Begins-66955.html"], "2.3": ["Players disliked the backtracking in Prophecy, and GGG cut it back in the third week", "https://www.pathofexile.com/forum/view-thread/1710256"], "3.3": ["GGG called it very popular a month in, so its short stay is a puzzle", "https://www.pathofexile.com/forum/view-thread/2176946"], "3.24": ["GGG made the league more rewarding on day 4, after player feedback", "https://outof.games/news/7221-path-of-exiles-necropolis-league-to-receive-major-quality-of-life-changes/"], "3.10": ["Started as pandemic lockdowns began", "https://gamesbeat.com/path-of-exile-interview-an-expedition-into-some-big-changes/"]}
+  "other": {"1.2": ["Diablo III's first ever Season began on day 9", "https://cinemablend.com/games/Diablo-3-Patch-2-1-Launches-Double-Treasure-Week-Begins-66955.html"], "2.3": ["Players disliked the backtracking in Prophecy, and GGG cut it back in the third week", "https://www.pathofexile.com/forum/view-thread/1710256"], "3.3": ["GGG called it very popular a month in, so its short stay is a puzzle", "https://www.pathofexile.com/forum/view-thread/2176946"], "3.27": ["The Genesis Tree let players steer what they got from Breach", "https://www.poe-vault.com/guides/keepers-of-the-flame-mechanic-guide"], "3.28": ["Mirages let players run part of a map twice", "https://games.gg/news/path-of-exile-mirage-league-launch/"], "3.24": ["GGG made the league more rewarding on day 4, after player feedback", "https://outof.games/news/7221-path-of-exiles-necropolis-league-to-receive-major-quality-of-life-changes/"], "3.10": ["Started as pandemic lockdowns began", "https://gamesbeat.com/path-of-exile-interview-an-expedition-into-some-big-changes/"]}
  },
  "poe2": {
   "crafting": {"0.3": ["New way to craft: desecrated modifiers", "https://www.pathofexile.com/forum/view-thread/3826682"],
    "0.5": ["New way to craft: Remnants and runeforging", "https://www.pathofexile.com/forum/view-thread/3932540"]},
   "expansion": {},
   "objected": {"0.2": ["Broad nerfs set off a backlash, and GGG reversed some of them", "https://kotaku.com/path-exile-2-poe-nerfs-patch-notes-dawn-hunt-1851775526"], "1.0": ["Players found the endgame too hard, and GGG announced fixes", "https://www.pcgamer.com/games/rpg/path-of-exile-2-dev-details-post-launch-fixes-as-players-complain-that-its-endgame-is-too-hard-there-were-quite-a-few-things-in-the-endgame-that-didnt-get-enough-balance-attention-before-launch/"]},
-  "tech": {"0.1": ["Servers struggled with the crowd on launch day", "https://insider-gaming.com/?p=73119"]},
+  "tech": {"0.1": ["Servers struggled with the crowd on league start day", "https://insider-gaming.com/?p=73119"]},
   "exploit": {"0.2": ["The Ritual tablet exploit was closed on day 4", "https://www.pathofexile.com/forum/view-thread/3748709"], "0.5": ["Two exploits were closed in the first eight days", "https://www.pathofexile.com/forum/view-thread/3951518"]},
   "other": {"0.1": ["First launch of the game", ""], "0.3": ["Free weekend", "https://www.pathofexile.com/forum/view-thread/3826469"], "0.4": ["Free weekend", "https://www.pathofexile.com/forum/view-thread/3885148"], "0.5": ["Free weekend", "https://www.pathofexile.com/forum/view-thread/3933994"], "1.0": ["First free launch", ""]}
  }

@@ -16,13 +16,13 @@ ap = argparse.ArgumentParser(); ap.add_argument("--clear", action="store_true");
 P = {
     "index.html": ("Path of Exile vs Path of Exile 2: player counts and economy compared", "PoE 1 and PoE 2 side by side: Steam player counts, how many people come back for each league, how long they stay, and whose currency prices are steadier.", ""),
     "help.html": ("Help solve the open questions in Path of Exile's player and price data", "Player jumps, price swings and missing days in PoE 1 and PoE 2 that we can't explain. If you were there, you may know the answer.", ""),
-    "poe1/index.html": ("Path of Exile player count history and league statistics since 2013", "Thirteen years of PoE leagues in numbers: Steam player counts, launches, currency prices, patches and exploits, from Domination to Covens of Umbra.", "Path of Exile 1"),
+    "poe1/index.html": ("Path of Exile player count history and league statistics since 2013", "Thirteen years of PoE leagues in numbers: Steam player counts, league starts, currency prices, patches and exploits, from Domination to Covens of Umbra.", "Path of Exile 1"),
     "poe1/players.html": ("Path of Exile player count by league, 2013 to now", "How many people played each PoE league on Steam, how fast they left, how many came back for the next one, and why some leagues did better.", "Path of Exile 1 player counts"),
     "poe1/economy.html": ("Path of Exile currency prices by league: Divine, Chaos, Mirror", "PoE currency prices since 2016: what a Divine, Mirror, Hinekora's Lock or Headhunter cost in each league, when prices calm down, and what held its value.", "Path of Exile 1 economy"),
-    "poe1/events.html": ("Path of Exile patches and exploits: what they did to players and prices", "What happened to PoE's player count and currency prices around each big patch, bug, exploit and Path of Exile 2 launch, compared with a normal week.", "Path of Exile 1 events"),
+    "poe1/events.html": ("Path of Exile patches and exploits: what they did to players and prices", "What happened to PoE's player count and currency prices around each big patch, bug, exploit and Path of Exile 2 league start, compared with a normal week.", "Path of Exile 1 events"),
     "poe1/outlook.html": ("Path of Exile 3.30 outlook: player count and price forecasts", "Where PoE 3.30 Covens of Umbra could go next, based on earlier leagues, with a public scorecard of how our forecasts turn out.", "Path of Exile 1 forecasts"),
     "poe1/leagues.html": ("Every Path of Exile league: players, prices and events", "All 42 PoE leagues since 2013. Pick one to see its Steam player count, currency prices, patches and what could have shaped it.", ""),
-    "poe1/compare.html": ("Compare Path of Exile leagues by player count and prices", "Put any two PoE leagues side by side by days since launch, or see all 42 in one table.", "Path of Exile 1 leagues"),
+    "poe1/compare.html": ("Compare Path of Exile leagues by player count and prices", "Put any two PoE leagues side by side by days since league start, or see all 42 in one table.", "Path of Exile 1 leagues"),
     "poe1/methods.html": ("How these Path of Exile statistics are calculated", "Every PoE figure on this site in plain words: what it means, why we chose it, its formula, and what it can't tell you.", "Path of Exile 1 methods"),
     "poe2/index.html": ("Path of Exile 2 player count and economy since Early Access", "PoE 2 in numbers: Steam player counts for every league, currency prices, what patches and exploits changed, and what may come next.", "Path of Exile 2"),
     "poe2/players.html": ("Path of Exile 2 player count by league, Early Access to 1.0", "How many people played each PoE 2 league on Steam, how long they stayed, what free weekends did, and how 1.0 compares.", "Path of Exile 2 player counts"),
@@ -30,7 +30,7 @@ P = {
     "poe2/events.html": ("Path of Exile 2 patches and exploits: effect on players and prices", "What the temple exploit, nerfs, content patches and other events did to PoE 2's player count and currency prices.", "Path of Exile 2 events"),
     "poe2/outlook.html": ("Path of Exile 2 1.0 outlook: player count and price forecasts", "How many people may play PoE 2 1.0 in the coming weeks, based on earlier leagues, with a public scorecard of how our forecasts turn out.", "Path of Exile 2 forecasts"),
     "poe2/leagues.html": ("Every Path of Exile 2 league: players, prices and events", "All PoE 2 leagues since Early Access. Pick one to see its Steam player count, currency prices and what happened when.", ""),
-    "poe2/compare.html": ("Compare Path of Exile 2 leagues by player count and prices", "Put any two PoE 2 leagues side by side by days since launch, on players and currency prices.", "Path of Exile 2 leagues"),
+    "poe2/compare.html": ("Compare Path of Exile 2 leagues by player count and prices", "Put any two PoE 2 leagues side by side by days since league start, on players and currency prices.", "Path of Exile 2 leagues"),
     "poe2/methods.html": ("How these Path of Exile 2 statistics are calculated", "Every PoE 2 figure on this site in plain words: what it means, why we chose it, its formula, and what it can't tell you.", "Path of Exile 2 methods"),
 }
 OPEN = bool(json.loads((R / "data/characters/api.json").read_text())["url"])          # is the server for characters running? Until then its page stays out of the menu and out of search
@@ -86,7 +86,7 @@ def league_page(g, v, name, p, l, base):          # step 2
     q = D[g]["story"]["players"].get(v) or {}; f = FULL[g]; bits = []
     if q.get("open"): bits.append(f"{n0(q['open'])} average players on the opening weekend")
     if q.get("half_open"): bits.append(f"half had moved on by day {q['half_open']}")
-    desc = f"{f} {v} {name}, launched {l['start']}: " + ("; ".join(bits) + ". Steam player count, currency prices and events by day." if bits else "Steam player count, prices and events, as far as records survive.")
+    desc = f"{f} {v} {name}, started {l['start']}: " + ("; ".join(bits) + ". Steam player count, currency prices and events by day." if bits else "Steam player count, prices and events, as far as records survive.")
     t = base.replace("<body ", f'<body data-at="{v}" ', 1)
     t = re.sub(r'((?:href|src)=")(?!https?:|#|/|\{|mailto:)(\.\./|\./)?', lambda m: m[1] + ("../../" if m[2] == "../" else "../"), t)
     t = t.replace(league_list(g, "../../"), league_list(g, "../../", v)); assert f'data-v="{v}" href="../../{p}"' in t and f'data-src="../../data/' in t, p

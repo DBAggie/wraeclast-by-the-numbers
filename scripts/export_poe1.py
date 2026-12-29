@@ -37,7 +37,7 @@ for v, name, _, s, e, _ in POE1["leagues"]:
     s0 = date.fromisoformat(s); stop = date.fromisoformat(e) if e else last + T(1); n = min((stop - s0).days, (last - s0).days + 1)
     a = [round(avg[d]) if (d := s0 + T(i)) in avg else None for i in range(n)]; miss = sum(x is None for x in a[1:64]); m = min(63, n - 1)
     guess = sum(s0 + T(i) in est for i in range(1, m + 1)); full = v in story["players"]; q = []
-    if not full: q.append("No complete first week of player counts has survived for this league, so it has no launch or retention figures.")
+    if not full: q.append("No complete first week of player counts has survived for this league, so it has no league start or retention figures.")
     elif miss: q.append(f"{miss} of its first {m} days have no player count.")
     if guess: q.append(f"{guess} of its first {m} days are estimated from that day's peak or from the days beside it.")
     q.append(("Prices come from GGG's own record of every trade" + ("." if v == POE1["now"] else ", except Headhunter's, which are listing prices from poe.ninja.")) if v in feed else "Prices come from poe.ninja: one listed price per day, in Chaos Orbs. Trade value and swings within a day can't be measured." if v in long["leagues"] else "No price data exists for a league this old.")

@@ -156,5 +156,5 @@ class Tools extends Page {
       ticks: (o.ticks || []).map(([k, label]) => ({ label, st: 'left:' + X(k) / 10 + '%;transform:' + (k <= 0 ? 'none' : k >= (n - 1) * 0.97 ? 'translateX(-100%)' : 'translateX(-50%)') })) };
   }
   hover(key, n) { return { move: (e) => { const r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))); if (i !== this.state[key]) this.setState({ [key]: i }); }, leave: () => this.setState({ [key]: null }) }; }
-  days(n) { const st = n > 100 ? 30 : n > 45 ? 20 : 7, t = []; for (let k = 0; k < n; k += st) t.push([k, k ? 'Day ' + k : 'Launch']); return t; }
+  days(n) { const st = n > 100 ? 30 : n > 45 ? 20 : 7, t = []; for (let k = 0; k < n; k += st) t.push([k, k ? 'Day ' + k : 'Start']); return t; }
 }
