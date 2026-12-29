@@ -12,6 +12,8 @@ const TABLES = [
   "CREATE TABLE IF NOT EXISTS steam_players (time TEXT, game TEXT, players INTEGER NOT NULL, PRIMARY KEY (time, game)) WITHOUT ROWID"];
 let ready; const db = env => (ready ??= env.DB.batch(TABLES.map(s => env.DB.prepare(s))).catch(e => { ready = null; throw e; })).then(() => env.DB);
 
+// While the database is small, the counts are made fresh after every change
+const recount = D => D.prepare("DELETE FROM notes WHERE name = 'stats' AND (SELECT CAST(value AS INTEGER) FROM notes WHERE name = 'total') < 500");
 const ABC = "23456789abcdefghjkmnpqrstuvwxyz", random = n => { let s = ""; while (s.length < n) for (const b of crypto.getRandomValues(new Uint8Array(n * 2))) if (b < 248 && s.length < n) s += ABC[b % 31]; return s; };
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 const monday = () => { const d = new Date(); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };            // only the week is kept
@@ -48,14 +50,14 @@ async function add(req, env) {
   if (!old && note("total") >= +env.MAX_CHARACTERS) throw new Stop(503, "The database is full for now.");
   const id = random(10), code = random(20), week = monday(), up = "INSERT INTO notes (name, value) VALUES (?, '1') ON CONFLICT (name) DO UPDATE SET value = value + 1";
   await D.batch([...(old ? [D.prepare("DELETE FROM characters WHERE code = ?").bind(old)] : [D.prepare(up).bind("total")]), D.prepare(up).bind(day), D.prepare(up).bind(hour), D.prepare("DELETE FROM notes WHERE (name LIKE 'day %' OR name LIKE 'hour %') AND name NOT IN (?, ?)").bind(day, hour),
-    D.prepare("INSERT INTO characters VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, week, game, record.league, record.class, record.ascendancy || "", await sha(print(record)), await sha(code), JSON.stringify({ id, week, ...record }))]);
+    D.prepare("INSERT INTO characters VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, week, game, record.league, record.class, record.ascendancy || "", await sha(print(record)), await sha(code), JSON.stringify({ id, week, ...record })), recount(D)]);
   return [{ id, delete_code: code.match(/.{5}/g).join("-") }, 201];
 }
 
 async function remove(req, env) {
   const c = cleanCode((await body(req)).code); if (c.length !== 20) throw new Stop(400, "A delete code has 20 letters and digits.");
   const D = await db(env), r = await D.prepare("DELETE FROM characters WHERE code = ? RETURNING id").bind(await sha(c)).all(); if (!r.results.length) throw new Stop(404, "No character has that code. It may already be deleted.");
-  await D.prepare("UPDATE notes SET value = value - 1 WHERE name = 'total'").run(); return [{ deleted: r.results[0].id }];
+  await D.batch([D.prepare("UPDATE notes SET value = value - 1 WHERE name = 'total'"), recount(D)]); return [{ deleted: r.results[0].id }];
 }
 
 async function list(q, env) {

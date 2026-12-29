@@ -56,13 +56,15 @@ for game, root in (("poe1", Path(A.poe1)), ("poe2", Path(A.poe2))):
     spectres = {i: unesc(n) for i, n in re.findall(r'^minions\["([^"]+)"\] = \{\n\s*name = "((?:[^"\\]|\\.)*)"', read(D / "Spectres.lua"), re.M)}
     names = {n for n, _ in node.values()}; mods |= {shape(f"Allocates {n}") for n in names} | {shape(f"1 Added Passive Skill is {n}") for n in names}
     if game == "poe1": mods |= {shape("1 Added Passive Skill is " + unesc(x)) for x in re.findall(r'"([A-Z][A-Za-z\' -]+)"', read(D / "ClusterJewels.lua"))}
+    # A few modifiers are one word, such as Historic. Most one-word texts in the files are something else, such as affix names, so these come from the lists of real modifier lines only
+    single = {unesc(x) for x in re.findall(r'^c\["([A-Z][a-z]+(?:-[A-Z][a-z]+)?)"\]', read(D / "ModCache.lua"), re.M)} | set(re.findall(r'\btext="([A-Z][a-z]+(?:-[A-Z][a-z]+)?)"', read(D / "StatDescriptions" / "stat_descriptions.lua")))
     M = root / "src" / "Modules"; conf = read(M / "ConfigOptions.lua"); stats = read(M / "BuildDisplayStats.lua")
     settings = set(re.findall(r'var = "(\w+)"', conf)) - {"customMods"}; choices = {x for x in re.findall(r'val\s*=\s*"((?:[^"\\]|\\.)*)"', conf)}
     stat = set(re.findall(r'stat = "([\w:]+)"', stats)); stat |= {a + b for a, b in re.findall(r'stat = "(\w+)", childStat = "(\w+)"', stats)}
     i = stats.find("extraSaveStats = {"); stat |= set(re.findall(r'"([\w:]+)"', stats[i:stats.index("}", i)])) if i > 0 else set()
     ok = lambda s: 1 < len(s) <= 260 and re.search(r"[a-z]", s) and (" " in s or not re.search(r"[a-z\d#][A-Z]|_|#", s)) and not re.search(r"[<>{}\[\]\\|=_^]|https?:|Metadata/|\.dds|\.png", s)
     out = dict(source=f"Path of Building Community, tree {tree.parent.name}", classes=classes, second=second, bases=sorted(bases), uniques=sorted(u for u in uniques if not re.search(r"[a-z][A-Z]|[<>{}\[\]]", u)), gems=sorted(g for g in gems if ok(g)), extra=sorted(x for x in extra if x),
-               settings=sorted(settings), choices=sorted(choices), stats=sorted(stat), spectres=dict(sorted(spectres.items())), nodes={i: [n, k[0]] for i, (n, k) in sorted(node.items(), key=lambda x: int(x[0]))}, mods=sorted(m for m in mods if ok(m) and " " in m and not re.search(r"FIX ME|%[sd]|^of (the )?[A-Z]|^[-/(]|^(str|dex|int)_", m)))
+               settings=sorted(settings), choices=sorted(choices), stats=sorted(stat), spectres=dict(sorted(spectres.items())), nodes={i: [n, k[0]] for i, (n, k) in sorted(node.items(), key=lambda x: int(x[0]))}, mods=sorted(m for m in mods if ok(m) and (" " in m or m in single) and not re.search(r"FIX ME|%[sd]|^of (the )?[A-Z]|^[-/(]|^(str|dex|int)_", m)))
     p = OUT / f"terms-{game}.json"; p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     SITE_DATA = OUT.parent / ("poe1/site_data.json" if game == "poe1" else "site_data.json")
     LEAGUES[game] = [l["name"] for l in reversed(json.loads(read(SITE_DATA))["leagues"])][:8] + ["Standard"]

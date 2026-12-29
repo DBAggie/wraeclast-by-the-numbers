@@ -7,6 +7,12 @@ export const VERSION = 1, MIN_LEVEL = 90, MAX_BYTES = 80000;
 
 // A modifier with its numbers taken out, as in scripts/character_terms.py
 export const shape = s => s.replace(/\{[^{}]*\}/g, "").replace(/[+-]?\(-?[\d.]+-+[\d.]+\)/g, "#").replace(/[+-]?(?:\d[\d,]*(?:\.\d+)?|#)/g, "#").replace(/\s+/g, " ").trim();
+// Is this line on the list? The same line may say reduced where the list says increased, or carry the Bonded label of a rune
+const SWAP = { increased: "reduced", reduced: "increased", more: "less", less: "more" };
+function known(s, T) {
+  s = shape(s).toLowerCase().replace(/^bonded: /, ""); if (T.mods.has(s) || T.mods.has("bonded: " + s)) return true;
+  const w = s.replace(/\b(increased|reduced|more|less)\b/, x => SWAP[x]); return w !== s && (T.mods.has(w) || T.mods.has("bonded: " + w));
+}
 export function terms(j) {
   const T = { ...j }; for (const k of ["bases", "uniques", "gems", "extra", "settings", "choices", "stats", "mods"]) T[k] = new Set(k === "mods" ? j[k].map(s => s.toLowerCase()) : j[k]);
   T.spectreNames = new Set(Object.values(j.spectres)); return T;
@@ -71,6 +77,7 @@ function readItem(raw, T) {
     const implicit = left > 0; if (left > 0) left--;
     if (has.variant && pick && !has.variant.split(",").some(v => pick.has(v))) continue;
     if (/\(-?[\d.]+-+[\d.]+\)/.test(s)) s = roll(s, has.range ? +has.range : .5);
+    if (implicit && has.crafted) { delete has.crafted; has.enchant = true; }                          // Path of Building marks enchantments of Path of Exile 1 this way
     it.mods.push({ text: s, kind: KIND.filter(k => has[k] && !(k === "enchant" && has.rune) || k === "implicit" && implicit && !has.enchant && !has.rune && !has.scourge) });
   }
   return it;
@@ -115,9 +122,9 @@ export function read(xml, T, Parser = globalThis.DOMParser) {
   return { record: R, privateLeague: hint.private, found };
 }
 
-// Returns { record, removed, errors }. The record is new: only fields named here, holding only numbers, yes or no, and words on our lists.
+// Returns { record, removed, unknown, errors }. unknown holds the item lines left out, for the page to show. They are never sent. The record is new: only fields named here, holding only numbers, yes or no, and words on our lists.
 export function check(R, T, LEAGUES) {
-  const errors = [], removed = {}, drop = k => { removed[k] = (removed[k] || 0) + 1; }, arr = (x, n) => Array.isArray(x) ? x.slice(0, n) : [], obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {};
+  const errors = [], removed = {}, unknown = [], drop = k => { removed[k] = (removed[k] || 0) + 1; }, arr = (x, n) => Array.isArray(x) ? x.slice(0, n) : [], obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {};
   const num = (x, a, b, dec = 4) => typeof x === "number" && isFinite(x) && x >= a && x <= b ? +x.toFixed(dec) : undefined, ids = (x, n) => [...new Set(arr(x, n).filter(v => Number.isInteger(v) && v > 0 && v < 1e6))].sort((a, b) => a - b);
   const word = (x, set, k) => { if (x === undefined || x === null || x === "") return undefined; if (typeof x === "string" && set.has(x)) return x; drop(k); return undefined; };
   R = obj(R); const O = { v: VERSION, game: R.game === "poe2" ? "poe2" : "poe1" }, need = (ok, msg) => { if (!ok) errors.push(msg); return ok; };
@@ -147,7 +154,7 @@ export function check(R, T, LEAGUES) {
     y.imported = x.imported === true;
     y.mods = arr(x.mods, 50).map(m => {
       m = obj(m); const s = typeof m.text === "string" ? m.text.replace(/\s+/g, " ").trim() : "";
-      if (!s || s.length > 300 || !T.mods.has(shape(s).toLowerCase()) || /\d{6}|\{|\}/.test(s)) { drop("item lines"); return; }
+      if (!s || s.length > 300 || !known(s, T) || /\d{6}|\{|\}/.test(s)) { drop("item lines"); if (s) unknown.push(s); return; }
       return { text: s, kind: KIND.filter(k => arr(m.kind, 9).includes(k)) };
     }).filter(Boolean);
     return y;
@@ -166,7 +173,7 @@ export function check(R, T, LEAGUES) {
   O.settings = {}; for (const [k, v] of Object.entries(obj(R.settings)).slice(0, 700)) if (T.settings.has(k) && (typeof v === "boolean" || num(v, -1e9, 1e9) !== undefined || typeof v === "string" && T.choices.has(v))) O.settings[k] = v; else if (!/^quest/.test(k)) drop("settings");
 
   const tidy = x => { if (Array.isArray(x)) return x.map(tidy); if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, tidy(v)]).filter(([, v]) => v !== undefined && !(Array.isArray(v) && !v.length) && !(v && typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length))); return x; };
-  const record = tidy(O); need(JSON.stringify(record).length <= MAX_BYTES, "This character is larger than we can store."); return { record, removed, errors };
+  const record = tidy(O); need(JSON.stringify(record).length <= MAX_BYTES, "This character is larger than we can store."); return { record, removed, unknown, errors };
 }
 // The same text for the same character, to spot one that is already in the database
 export const print = r => JSON.stringify([r.game, r.class, r.ascendancy, r.level, r.nodes, r.items.map(x => [x.slot, x.node, x.name, x.base, (x.mods || []).map(m => m.text).sort()]).sort((a, b) => JSON.stringify(a) < JSON.stringify(b) ? -1 : 1)]);

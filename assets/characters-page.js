@@ -44,7 +44,7 @@ $("read").addEventListener("submit", async e => {
     $("what").textContent = [c.main_skill && `Main skill: ${c.main_skill}`, many(c.items.length, "item"), many(c.skills.length, "skill group"), many(c.nodes.length, "passive skill")].filter(Boolean).join(" · ");
     const out = [f.account && "the marker of your account", f.character && "the marker of your character's name", f.link && "the link this build came from", f.notes && "your notes", f.rareNames && many(f.rareNames, "name of a rare item", "names of rare items"), f.itemNumbers && many(f.itemNumbers, "item number"), f.otherSets && many(f.otherSets, "other tree, gear, skill or settings set", "other tree, gear, skill and settings sets"), c.lines_removed && many(c.lines_removed, "item line we don't know", "item lines we don't know")].filter(Boolean);
     $("out").replaceChildren(...(out.length ? out : ["Nothing personal was in this code"]).map(t => el("li", t)));
-    $("unsure").hidden = c.items_from_game * 2 >= c.items.length; $("step2").hidden = false; if (API) watch(); say("read-msg", "Done. Nothing has been sent yet."); refresh(); $("who").focus();
+    $("lost").hidden = !x.unknown.length; $("lines").replaceChildren(...x.unknown.map(t => el("li", t))); $("unsure").hidden = c.items_from_game * 2 >= c.items.length; $("step2").hidden = false; if (API) watch(); say("read-msg", "Done. Nothing has been sent yet."); refresh(); $("who").focus();
   } catch (x) { say("read-msg", x.message, true); }
 });
 
