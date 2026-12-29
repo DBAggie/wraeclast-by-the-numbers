@@ -1,0 +1,251 @@
+{
+ "sets": [
+  {
+   "game": "poe1",
+   "league": "3.30",
+   "saved": "2026-12-28",
+   "data_to": "2026-12-27",
+   "forecasts": [
+    {
+     "what": "players",
+     "from": "2027-01-02",
+     "to": "2027-01-08",
+     "guess": 3701,
+     "low": 3052,
+     "high": 4004,
+     "same": 5175,
+     "leagues": 7,
+     "result": null
+    },
+    {
+     "what": "players",
+     "from": "2027-01-09",
+     "to": "2027-01-15",
+     "guess": 2881,
+     "low": 2524,
+     "high": 3490,
+     "same": 5175,
+     "leagues": 7,
+     "result": null
+    },
+    {
+     "what": "players",
+     "from": "2027-01-16",
+     "to": "2027-01-22",
+     "guess": 2401,
+     "low": 1760,
+     "high": 3107,
+     "same": 5175,
+     "leagues": 8,
+     "result": null
+    },
+    {
+     "what": "players",
+     "from": "2027-01-30",
+     "to": "2027-02-05",
+     "guess": 1612,
+     "low": 1011,
+     "high": 2426,
+     "same": 5175,
+     "leagues": 8,
+     "result": null
+    },
+    {
+     "what": "players",
+     "from": "2027-02-13",
+     "to": "2027-02-19",
+     "guess": 1179,
+     "low": 892,
+     "high": 2165,
+     "same": 5175,
+     "leagues": 8,
+     "result": null
+    },
+    {
+     "what": "ex",
+     "from": "2027-01-08",
+     "to": "2027-01-12",
+     "guess": 152.7,
+     "low": 107.4,
+     "high": 177.0,
+     "same": 168.2,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "ch",
+     "from": "2027-01-08",
+     "to": "2027-01-12",
+     "guess": 169.2,
+     "low": 140.1,
+     "high": 261.9,
+     "same": 208.6,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "mir",
+     "from": "2027-01-08",
+     "to": "2027-01-12",
+     "guess": 1256,
+     "low": 1087,
+     "high": 1537,
+     "same": 1292,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "ex",
+     "from": "2027-02-09",
+     "to": "2027-02-13",
+     "guess": 141.1,
+     "low": 79.2,
+     "high": 262.1,
+     "same": 168.2,
+     "leagues": 5,
+     "result": null
+    },
+    {
+     "what": "ch",
+     "from": "2027-02-09",
+     "to": "2027-02-13",
+     "guess": 198.6,
+     "low": 150.1,
+     "high": 378.3,
+     "same": 208.6,
+     "leagues": 5,
+     "result": null
+    },
+    {
+     "what": "mir",
+     "from": "2027-02-09",
+     "to": "2027-02-13",
+     "guess": 1449,
+     "low": 1138,
+     "high": 1874,
+     "same": 1292,
+     "leagues": 5,
+     "result": null
+    }
+   ]
+  },
+  {
+   "game": "poe2",
+   "league": "1.0",
+   "saved": "2026-12-28",
+   "data_to": "2026-12-26",
+   "forecasts": [
+    {
+     "what": "players",
+     "from": "2027-01-02",
+     "to": "2027-01-08",
+     "guess": 240044,
+     "low": 179904,
+     "high": 325622,
+     "same": 380731,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "players",
+     "from": "2027-01-16",
+     "to": "2027-01-22",
+     "guess": 141317,
+     "low": 120312,
+     "high": 242676,
+     "same": 380731,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "players",
+     "from": "2027-01-30",
+     "to": "2027-02-05",
+     "guess": 90172,
+     "low": 73228,
+     "high": 182287,
+     "same": 380731,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "players",
+     "from": "2027-02-13",
+     "to": "2027-02-19",
+     "guess": 64991,
+     "low": 40988,
+     "high": 123011,
+     "same": 380731,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "ex",
+     "from": "2027-01-08",
+     "to": "2027-01-12",
+     "guess": 528.0,
+     "low": 338.1,
+     "high": 1060.0,
+     "same": 328.6,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "ch",
+     "from": "2027-01-08",
+     "to": "2027-01-12",
+     "guess": 26.5,
+     "low": 21.0,
+     "high": 31.4,
+     "same": 24.6,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "mir",
+     "from": "2027-01-08",
+     "to": "2027-01-12",
+     "guess": 3733,
+     "low": 2714,
+     "high": 8490,
+     "same": 2003,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "ex",
+     "from": "2027-02-05",
+     "to": "2027-02-09",
+     "guess": 1174.3,
+     "low": 294.6,
+     "high": 3363.2,
+     "same": 328.6,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "ch",
+     "from": "2027-02-05",
+     "to": "2027-02-09",
+     "guess": 19.5,
+     "low": 18.1,
+     "high": 35.4,
+     "same": 24.6,
+     "leagues": 6,
+     "result": null
+    },
+    {
+     "what": "mir",
+     "from": "2027-02-05",
+     "to": "2027-02-09",
+     "guess": 6239,
+     "low": 3181,
+     "high": 20158,
+     "same": 2003,
+     "leagues": 6,
+     "result": null
+    }
+   ]
+  }
+ ]
+}

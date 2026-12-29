@@ -59,7 +59,9 @@ def around(day):                                           # average players in 
 for e in story["events"].values():
     if e["players"]: e["players"] = e["players"][:4] + around(e["date"])
 out = D / "site_data.json"
-out.write_text(json.dumps(dict(players_to=str(last), leagues=leagues, eco=eco, vol=vol, share=share, volat=volat, corr=corr, story=story, hol=json.load(open(D / "holidays.json", encoding="utf-8")), back=json.load(open(D / "returns.json", encoding="utf-8"))["poe2"], weekday=json.load(open(D / "weekday.json", encoding="utf-8"))["poe2"]), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+full = dict(players_to=str(last), leagues=leagues, eco=eco, vol=vol, share=share, volat=volat, corr=corr, story=story, hol=json.load(open(D / "holidays.json", encoding="utf-8")), back=json.load(open(D / "returns.json", encoding="utf-8"))["poe2"], weekday=json.load(open(D / "weekday.json", encoding="utf-8"))["poe2"])
+from forecasts import update; full["scorecard"] = update("poe2", full)
+out.write_text(json.dumps(full, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print(f"{out} written, {out.stat().st_size / 1000:.0f} KB")
 if __name__ == "__main__":
     for l in leagues: print(l["v"], l["days"], "prev", l["prev"], "gain", round(l["ret"]["settled"]["w1"] / l["prev"], 1) if l["prev"] else None)

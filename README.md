@@ -77,6 +77,7 @@ The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 
 | event_impact.csv | Price and player changes around each event, next to what is usual at that league age |
 | outliers.csv | Days and three-day price moves that fit the pattern least |
 | projections.csv | Estimates for 1.0, with the size of the miss when tested on past leagues |
+| forecasts.json | The public scorecard: every forecast, saved before its dates begin, and what happened. Rules are in scripts/forecasts.py, which the export scripts run |
 | weekday.csv, weekday.json | Average daily change of the Mirror price by weekday, for both games |
 | holidays.csv | Players and prices around Christmas and New Year in 0.1, 0.4 and 1.0 (made by holidays.py) |
 

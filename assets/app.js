@@ -110,6 +110,17 @@ function impact(page, entries, view) {
 function missRows(J, items, when) {
   return !J ? [] : items.flatMap(([k, n]) => when.map(([t, w]) => { const q = J[k][t], g = q.miss - q.stay; return { n, a: w, b: q.miss + '%', c: q.stay + '%', d: Math.abs(g) <= 5 ? 'About the same' : g < 0 ? 'Ours' : 'No change', e: q.closer + ' of ' + q.n }; }));
 }
+/* The scorecard: saved forecasts and what happened. Uses page.state.fs, the set to show (the newest by default) */
+function scorecard(page, d) {
+  if (!d) return { sets: [], rows: [], sum: '' };
+  const S = d.scorecard, at = page.state.fs == null ? S.length - 1 : page.state.fs, date = (s, k) => page.date(new Date(Date.parse(s) + (k || 0) * 864e5).toISOString().slice(0, 10), { year: undefined }), n0 = (x) => Math.round(x).toLocaleString('en-US');
+  const N = { players: 'Average players', ex: 'Exalted per Divine', ch: 'Chaos per Divine', mir: 'Mirror, in Divines' }, all = S.flatMap((s) => s.forecasts), done = all.filter((q) => q.result && q.result.value), m = done.map((q) => q.result.miss).sort((a, b) => a - b), mid = m.length ? (m[m.length - 1 >> 1] + m[m.length >> 1]) / 2 : 0;
+  const first = all.filter((q) => !q.result).map((q) => q.to).sort()[0], inR = done.filter((q) => q.result.in_range).length, cl = done.filter((q) => q.result.closer).length;
+  return { sets: S.map((s, i) => ({ name: page.date(s.saved), on: i === at ? 'true' : 'false', pick: () => page.setState({ fs: i }) })), set: 'Saved for ' + S[at].league + ', using data up to ' + page.date(S[at].data_to) + '.',
+    sum: done.length ? done.length + ' of ' + all.length + ' forecasts have results. ' + inR + ' landed inside the range of past leagues, and ' + cl + ' came closer than assuming nothing changes. The typical miss was ' + Math.round(mid) + '%.' : 'No results yet. The first can be filled in after ' + date(first) + ', the next time we update the data.',
+    rows: S[at].forecasts.map((q) => { const r = q.result, over = q.to <= d.players_to; return { n: N[q.what], a: q.what === 'players' ? 'Week of ' + date(q.from) : 'Around ' + date(q.from, 2), b: n0(q.guess), c: n0(q.low) + ' to ' + n0(q.high), d: n0(q.same), e: r && r.value ? n0(r.value) : '\u2013',
+      f: !r ? over ? 'Too little data' : 'Waiting' : r.canceled ? 'Canceled, league ended' : (r.in_range ? 'In range, ' : 'Out of range, ') + Math.round(r.miss) + '% off' }; }) };
+}
 /* Average daily change by weekday, as bars from a zero line. sets: [{ days, c }] */
 function weekRows(sets) {
   const all = sets.flatMap((s) => s.days), lo = Math.min(0, ...all), hi = Math.max(0, ...all), z = -100 * lo / (hi - lo), say = (x) => (x < 0 ? '\u2212' : '+') + Math.abs(x).toFixed(1) + '%';

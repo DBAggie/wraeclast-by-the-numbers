@@ -4,6 +4,7 @@ import csv, json, sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta as T
 from games import POE1, ROOT, add_stay, feed_leagues
+from forecasts import update
 if "--game" not in sys.argv: sys.argv += ["--game", "poe1"]
 from retention import avg, est                                          # daily averages with the estimated days filled in
 
@@ -65,6 +66,7 @@ for v in FV:                                                             # Headh
 out = dict(players_to=str(last), leagues=leagues, side=side, eco={v: {m: {k: fill(S[v, m, k]) for k in (*K.values(), "hh") if S.get((v, m, k))} for m in "sh"} for v in FV}, vol={v: {m: fill(V[v, m]) for m in "sh"} for v in FV},
            share={v: {m: {k: round(sum(x) / len(x), 1) for k, x in SH[v, m].items()} for m in "sh"} for v in FV}, chaos=chaos, months=[[r["month"], round(float(r["average"])), int(r["peak"])] for r in read("players_monthly.csv")],
            corr=[[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv") if r["lag_days"] == "0"], story=story, long=long, back=json.load(open(ROOT / "data" / "returns.json", encoding="utf-8"))["poe1"], weekday={k: v for k, v in json.load(open(ROOT / "data" / "weekday.json", encoding="utf-8")).items() if k != "poe2"})
+out["scorecard"] = update("poe1", out)
 f = D / "site_data.json"; f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False, allow_nan=False), encoding="utf-8")
 if __name__ == "__main__":
     print(f"{f} written, {f.stat().st_size / 1000:.0f} KB")
