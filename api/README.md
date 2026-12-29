@@ -5,7 +5,7 @@ If you need all of it, use the daily files in the [characters branch](https://gi
 
 ## Reading
 
-The address is in `data/characters/api.json`. Every answer is JSON, and any site may call it.
+The address is `https://wraeclast-characters.dbaggie.workers.dev`. Every answer is JSON, and any site may call it.
 
 | Request | Answer |
 |---|---|

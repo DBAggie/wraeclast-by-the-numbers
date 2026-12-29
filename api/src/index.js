@@ -27,16 +27,17 @@ async function add(req, env) {
   const b = await body(req); if (b.consent !== true) throw new Stop(400, "Please agree to the terms first.");
   const game = b.character?.game; if (!Object.hasOwn(T, game)) throw new Stop(400, "Unknown game.");
   const { record, errors } = check(b.character, T[game], LEAGUES); if (errors.length) throw new Stop(422, errors[0], { errors });
-  const D = await db(env), today = new Date().toISOString().slice(0, 10), old = b.replace ? await sha(cleanCode(b.replace)) : null;
+  const D = await db(env), now = new Date().toISOString(), day = "day " + now.slice(0, 10), hour = "hour " + now.slice(0, 13), old = b.replace ? await sha(cleanCode(b.replace)) : null;
   const [n, same, mine] = (await D.batch([
-    D.prepare("SELECT name, value FROM notes WHERE name IN ('total', ?)").bind("day " + today), D.prepare("SELECT code FROM characters WHERE print = ?").bind(await sha(print(record))), D.prepare("SELECT id FROM characters WHERE code = ?").bind(old || "-")])).map(r => r.results);
+    D.prepare("SELECT name, value FROM notes WHERE name IN ('total', ?, ?)").bind(day, hour), D.prepare("SELECT code FROM characters WHERE print = ?").bind(await sha(print(record))), D.prepare("SELECT id FROM characters WHERE code = ?").bind(old || "-")])).map(r => r.results);
   const note = k => +(n.find(x => x.name === k)?.value || 0);
   if (old && !mine.length) throw new Stop(404, "We don't know that code. Check it, or leave it empty to add a new entry.");
   if (same.length && same[0].code !== old) throw new Stop(409, "This exact character is already in the database.");
-  if (note("day " + today) >= +env.MAX_PER_DAY) throw new Stop(503, "We have reached today's limit. Please try again tomorrow.");
+  if (note(day) >= +env.MAX_PER_DAY) throw new Stop(503, "We have reached today's limit. Please try again tomorrow.");
+  if (note(hour) >= +env.MAX_PER_HOUR) throw new Stop(503, "Many players are adding characters right now. Please try again in an hour.");
   if (!old && note("total") >= +env.MAX_CHARACTERS) throw new Stop(503, "The database is full for now.");
   const id = random(10), code = random(20), week = monday(), up = "INSERT INTO notes (name, value) VALUES (?, '1') ON CONFLICT (name) DO UPDATE SET value = value + 1";
-  await D.batch([...(old ? [D.prepare("DELETE FROM characters WHERE code = ?").bind(old)] : [D.prepare(up).bind("total")]), D.prepare(up).bind("day " + today), D.prepare("DELETE FROM notes WHERE name LIKE 'day %' AND name <> ?").bind("day " + today),
+  await D.batch([...(old ? [D.prepare("DELETE FROM characters WHERE code = ?").bind(old)] : [D.prepare(up).bind("total")]), D.prepare(up).bind(day), D.prepare(up).bind(hour), D.prepare("DELETE FROM notes WHERE (name LIKE 'day %' OR name LIKE 'hour %') AND name NOT IN (?, ?)").bind(day, hour),
     D.prepare("INSERT INTO characters VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, week, game, record.league, record.class, record.ascendancy || "", await sha(print(record)), await sha(code), JSON.stringify({ id, week, ...record }))]);
   return [{ id, delete_code: code.match(/.{5}/g).join("-") }, 201];
 }
