@@ -57,6 +57,8 @@ class Page {
   draw() { if (this.update) this.update(this.renderVals()); if (this.link && this.state.d) history.replaceState(null, '', '#' + this.state[this.link]); }
 }
 /* link: the part of the state kept in the address, so a view can be shared (leagues.html#0.4). */
+/* The ?v= on this script's own address. Data is loaded with the same one, so a page never mixes new code with old data. Raise it whenever either changes. */
+const VERSION = new URL(document.currentScript.src).search;
 function start(Component, link, allowed) {
   const page = new Component(), want = decodeURIComponent(location.hash.slice(1)), { f, update } = piece(document.getElementById('page'));
   if (link && allowed.includes(want)) page.state[link] = want;
@@ -70,7 +72,7 @@ function start(Component, link, allowed) {
     };
     addEventListener('hashchange', () => { const v = decodeURIComponent(location.hash.slice(1)); if (allowed.includes(v) && v !== page.state[link]) pick({ [link]: v }); });
   }
-  fetch(document.body.dataset.src || 'data/site_data.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { page.setState({ d }); const at = want && !(link && allowed.includes(want)) && document.getElementById(want); if (at) at.scrollIntoView(); })
+  fetch((document.body.dataset.src || 'data/site_data.json') + VERSION).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { page.setState({ d }); const at = want && !(link && allowed.includes(want)) && document.getElementById(want); if (at) at.scrollIntoView(); })
     .catch(() => { const p = document.createElement('p'); p.className = 'load-error'; p.setAttribute('role', 'alert'); p.textContent = "The charts couldn't load. Refresh the page to try again."; document.getElementById('app').prepend(p); });
 }
 
