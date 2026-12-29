@@ -8,17 +8,18 @@ import numpy as np
 from games import GAMES, ROOT
 
 D = ROOT / "data"; read = lambda p: list(csv.DictReader(open(D / p, encoding="utf-8")))
-if len(sys.argv) > 1 and sys.argv[1] == "--averages":            # helper: retention.py fills in Path of Exile 1's estimated days, one game per process
-    from retention import avg
-    print(json.dumps({str(k): v for k, v in avg.items()})); sys.exit()
+if len(sys.argv) > 1 and sys.argv[1] == "--averages":            # helper: retention.py estimates days that only have a peak, one game per process
+    from retention import avg, est
+    print(json.dumps([{str(k): v for k, v in avg.items()}, sorted(map(str, est))])); sys.exit()
 def averages(game):
     r = subprocess.run([sys.executable, __file__, "--averages", "--game", game], capture_output=True, text=True, check=True).stdout
-    return {date.fromisoformat(k): v for k, v in json.loads(r.strip().splitlines()[-1]).items()}
-A = {g: averages(g) for g in GAMES}; ST = {g: json.load(open(D / GAMES[g]["dir"] / "story.json", encoding="utf-8")) for g in GAMES}
+    a, e = json.loads(r.strip().splitlines()[-1]); return {date.fromisoformat(k): v for k, v in a.items()}, {date.fromisoformat(k) for k in e}
+AE = {g: averages(g) for g in GAMES}; A = {g: x[0] for g, x in AE.items()}; EST = {g: x[1] for g, x in AE.items()}; ST = {g: json.load(open(D / GAMES[g]["dir"] / "story.json", encoding="utf-8")) for g in GAMES}
 START = {g: {v: date.fromisoformat(s) for v, _, _, s, _, _ in GAMES[g]["leagues"]} for g in GAMES}
 END = {g: {v: date.fromisoformat(e) for v, _, _, _, e, _ in GAMES[g]["leagues"] if e} for g in GAMES}
 NAME = {g: {v: n for v, n, *_ in GAMES[g]["leagues"]} for g in GAMES}
 mean = lambda g, d0, n=7: float(np.mean(x)) if len(x := [A[g][d0 + T(i)] for i in range(n) if d0 + T(i) in A[g]]) == n else None
+guessed = lambda g, d0, n=7: sum(d0 + T(i) in EST[g] for i in range(n))                    # how many of those days are estimated
 pct = lambda r: round(100 * (r - 1), 1); med = lambda x: float(np.median(x)); out = {}
 
 # 1. Size: monthly averages since 2013, and every day since July 2024
@@ -33,7 +34,8 @@ months = sorted(set(mon["poe1"]) | set(mon["poe2"])); out["months"] = dict(m=mon
 d0 = date(2024, 7, 26); last = min(max(A[g]) for g in GAMES); n = (last - d0).days + 1
 out["days"] = dict(start=str(d0), last=str(last), **{g: [round(A[g][d]) if (d := d0 + T(i)) in A[g] else None for i in range(n)] for g in GAMES})
 both = [(A["poe1"][d], A["poe2"][d]) for i in range(n) if (d := d0 + T(i)) in A["poe1"] and d in A["poe2"] and d > date(2024, 12, 6)]
-out["ahead"] = dict(days=len(both), poe2=sum(b > a for a, b in both), last7={g: round(mean(g, last - T(6))) for g in GAMES})
+guess = sum(d0 + T(i) in EST['poe1'] or d0 + T(i) in EST['poe2'] for i in range(n) if (d := d0 + T(i)) in A["poe1"] and d in A["poe2"] and d > date(2024, 12, 6))
+out["ahead"] = dict(days=len(both), estimated=guess, poe2=sum(b > a for a, b in both), last7={g: round(mean(g, last - T(6))) for g in GAMES})
 
 # 2. Launches and staying power
 out["launches"], out["keep"] = [], {}
@@ -61,7 +63,7 @@ for g in GAMES:
         k = vs.index(v) if v in vs else None; u = vs[k - 1] if k else None; s, e = START[g][v], END[g].get(v)
         e = e or min([x for x in START[g].values() if x > s], default=None); end = mean(g, e - T(8)) if e and v != "0.5" else None     # 0.5 overlapped Forbidden Rites
         rows.append(dict(v=v, name=NAME[g][v], start=str(s), open=P[v]["open"], week=P[v]["week"], weeks=round((s - START[g][u]).days / 7, 1) if u else None, before=u, ratio=round(100 * P[v]["open"] / P[u]["open"]) if u in P else None,
-                         half=P[v]["half_open"], days=(e - s).days if e else None, end=round(100 * end / P[v]["week"], 1) if end else None, end_n=round(end) if end else None, side=v in SIDE[g]))
+                         half=P[v]["half_open"], days=(e - s).days if e else None, end=round(100 * end / P[v]["week"], 1) if end else None, end_n=round(end) if end else None, end_est=guessed(g, e - T(8)) if end else 0, side=v in SIDE[g]))
     R = {q["v"]: q for q in rows}; x = [q for q in rows if q["ratio"]]
     out["back"][g] = dict(rows=rows, n=len(x), same=sum(q["ratio"] >= 90 for q in x), more=sum(q["ratio"] > 100 for q in x), link=link([(R[q["before"]]["half"], q["ratio"]) for q in x if R[q["before"]]["half"]]))
 # How long players stayed, next to the leagues around it: the median of the four before and the four after. December leagues hold players much
@@ -98,7 +100,7 @@ for g, h in (("poe1", "poe2"), ("poe2", "poe1")):
         if v is None or d < date(2024, 12, 1): continue
         k = (d - START[g][v]).days; r = change(g, d); ref = usual(g, v, k); b, c = mean(g, d - T(7)), mean(g, d + T(1)); gone = END[g].get(v) and d + T(7) >= END[g][v]
         out["overlap"].append(dict(hit=g, league=v, by=h, launch=w, name=NAME[h][w], date=str(d), day=k, change=pct(r) if r else None, usual=pct(med(ref)) if len(ref) >= 5 else None, lo=pct(min(ref)) if len(ref) >= 5 else None, hi=pct(max(ref)) if len(ref) >= 5 else None,
-            before=round(b) if b else None, after=round(c) if c else None, gained=round(mean(h, d + T(1)) - (mean(h, d - T(7)) or 0)) if mean(h, d + T(1)) else None, ending=bool(gone)))
+            before=round(b) if b else None, after=round(c) if c else None, est=guessed(g, d - T(7)) + guessed(g, d + T(1)), gained=round(mean(h, d + T(1)) - (mean(h, d - T(7)) or 0)) if mean(h, d + T(1)) else None, ending=bool(gone)))
 
 # 4. Economy, softcore: the same measures for the currencies both games share, plus market health
 C = {g: GAMES[g]["code"] for g in GAMES}; same = [c for c in C["poe1"].values() if c in C["poe2"].values()]; PH = ["Day 1", "Day 2", "Day 3", "Days 4 to 7", "Week 2", "Later"]
@@ -115,10 +117,6 @@ out["daily"] = {c: {g: [round(med(vol[c][g]), 1), len(vol[c][g])] for g in GAMES
 def save(n, head, rows):
     with open(D / n, "w", newline="", encoding="utf-8") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(head); w.writerows(rows)
 save("compare_launches.csv", ["game", "league", "name", "launch", "opening_weekend_average", "first_week_average", "days_to_half_of_weekend"] + [f"week{k + 1}_pct" for k in range(13)], [[q["g"], q["v"], q["name"], q["start"], q["open"], q["week"], q["half"] or ""] + [x if x is not None else "" for x in q["weeks"]] + [""] * (13 - len(q["weeks"])) for q in out["launches"]])
-S2 = ST["poe2"]["events"]   # keep the same figures as the Path of Exile 2 pages
-for q in out["overlap"]:
-    e = S2.get("poe" + q["launch"].replace(".", "")) if q["hit"] == "poe2" else None
-    if e and e["players"]: q["change"], q["usual"], q["lo"], q["hi"] = e["players"]
 (D / "compare.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
 save("compare_overlap.csv", list(out["overlap"][0]), [["" if x is None else x for x in q.values()] for q in out["overlap"]])
 save("compare_economy.csv", ["currency", "measure", "poe1", "poe2"], [[c, f"daily swing, {PH[i]}, pct", *("" if out["swing"][c][g][i] is None else out["swing"][c][g][i] for g in GAMES)] for c in same for i in range(6)] + [[c, "spread of daily changes, days 7 to 60, pct", *(out["daily"][c].get(g, ["", 0])[0] for g in GAMES)] for c in same] + [["all", k, *(out["health"][g][k] for g in GAMES)] for k in ("tradable", "swing", "gap", "markets")])

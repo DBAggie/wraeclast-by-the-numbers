@@ -18,7 +18,7 @@ for q in json.load(open(ROOT / "data" / "compare.json", encoding="utf-8"))["over
         if q["hit"] == "poe1" and q["date"] == e["date"]: e["players"] = [q["change"], q["usual"], q["lo"], q["hi"]] if q["change"] is not None else None
 def around(day):                                                          # average players in the 7 days before and the 7 days after an event
     m = lambda s: [avg.get(date.fromisoformat(day) + T(s * i)) for i in range(1, 8)]
-    b, c = m(-1), m(1); return [round(sum(b) / 7), round(sum(c) / 7)] if all(b) and all(c) else [None, None]
+    b, c = m(-1), m(1); n = sum(date.fromisoformat(day) + T(s * i) in est for s in (-1, 1) for i in range(1, 8)); return [round(sum(b) / 7), round(sum(c) / 7), n] if all(b) and all(c) else [None, None, 0]
 for e in story["events"].values():
     if e["players"]: e["players"] = e["players"][:4] + around(e["date"])
 FULL = {"3.25": "Settlers of Kalguur", "3.26": "Mercenaries of Trarthus", "3.27": "Keepers of the Flame", "3.29": "Curse of the Allflame", "3.30": "Covens of Umbra"}
@@ -42,7 +42,8 @@ for v, name, _, s, e, _ in POE1["leagues"]:
     if guess: q.append(f"{guess} of its first {m} days are estimated from that day's peak or from the days beside it.")
     q.append(("Prices come from GGG's own record of every trade" + ("." if v == POE1["now"] else ", except Headhunter's, which are listing prices from poe.ninja.")) if v in feed else "Prices come from poe.ninja: one listed price per day, in Chaos Orbs. Trade value and swings within a day can't be measured." if v in long["leagues"] else "No price data exists for a league this old.")
     back = [avg.get(s0 - T(i)) for i in range(5, 12)]                   # the last week before the old league closed, a few days before launch
-    leagues.append(dict(v=v, name=FULL.get(v, name), start=s, end=e or None, days=n, avg=a, ret=ret.get(v, {}), prev=round(sum(back) / 7) if all(back) else None, ev=evs(v, s0, n), note=q, src="GGG" if v in feed else "ninja" if v in long["leagues"] else None))
+    if full: story["players"][v]["weeks_est"] = [sum(s0 + T(1 + 7 * k + i) in est for i in range(7)) for k in range(16)]
+    leagues.append(dict(prev_est=sum(s0 - T(i) in est for i in range(5, 12)), v=v, name=FULL.get(v, name), start=s, end=e or None, days=n, avg=a, ret=ret.get(v, {}), prev=round(sum(back) / 7) if all(back) else None, ev=evs(v, s0, n), note=q, src="GGG" if v in feed else "ninja" if v in long["leagues"] else None))
 side = []
 for v, name, _, s, e, host in POE1["events"]:
     s0 = date.fromisoformat(s); n = (date.fromisoformat(e) - s0).days + 1
@@ -65,7 +66,7 @@ for v in FV:                                                             # Headh
         if x: S[v, m, "hh"] = x
 out = dict(players_to=str(last), leagues=leagues, side=side, eco={v: {m: {k: fill(S[v, m, k]) for k in (*K.values(), "hh") if S.get((v, m, k))} for m in "sh"} for v in FV}, vol={v: {m: fill(V[v, m]) for m in "sh"} for v in FV},
            share={v: {m: {k: round(sum(x) / len(x), 1) for k, x in SH[v, m].items()} for m in "sh"} for v in FV}, chaos=chaos, months=[[r["month"], round(float(r["average"])), int(r["peak"])] for r in read("players_monthly.csv")],
-           corr=[[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv") if r["lag_days"] == "0"], story=story, long=long, back=json.load(open(ROOT / "data" / "returns.json", encoding="utf-8"))["poe1"], weekday={k: v for k, v in json.load(open(ROOT / "data" / "weekday.json", encoding="utf-8")).items() if k != "poe2"})
+           corr=[[r["league"], r["measure"], int(r["lag_days"]), float(r["correlation"]), float(r["low95"]), float(r["high95"]), int(r["days_used"])] for r in read("players_vs_economy.csv") if r["lag_days"] == "0"], story=story, long=long, back=json.load(open(ROOT / "data" / "returns.json", encoding="utf-8"))["poe1"], sens=json.load(open(D / "sensitivity.json", encoding="utf-8")), weekday={k: v for k, v in json.load(open(ROOT / "data" / "weekday.json", encoding="utf-8")).items() if k != "poe2"})
 out["scorecard"] = update("poe1", out)
 f = D / "site_data.json"; f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False, allow_nan=False), encoding="utf-8")
 if __name__ == "__main__":

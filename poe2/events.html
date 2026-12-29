@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=7">
+<link rel="stylesheet" href="../assets/style.css?v=8">
 </head>
 <body data-src="../data/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -62,10 +62,10 @@
 
 </div></section>
 
-<footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
+<footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. The code is open source under the <a href="https://github.com/DBAggie/wraeclast-by-the-numbers/blob/main/LICENSE">MIT license</a>, and the data keeps the licenses of its sources. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js?v=7"></script>
+<script src="../assets/app.js?v=8"></script>
 <script>
 class Component extends Page {
   constructor() { super(); this.state = Object.assign({ d: null }, { e: 'holten', m: 's' }); }
@@ -94,9 +94,9 @@ class Component extends Page {
       ['p020g', 'Patch 0.2.0g: better loot', 'Content patch', 'On May 1, 2025 GGG raised rewards from chests, strongboxes and rare monsters in the endgame.', 'Better rewards can bring back people who quit out of frustration.', 'Average players jumped 26% the next day. Over the following week the loss was 17%, against a usual 25%.'],
       ['p021', 'Patch 0.2.1: new endgame items', 'Content patch', 'On June 5, 2025 GGG added new runes, talismans and soul cores to find in the endgame, and made maps appear more evenly.', 'New items to chase give late-league players something to do.', 'Players jumped 16% the next day and lost 6% over the week, against a usual 19%.'],
       ['p052', 'Patch 0.5.2: endgame rewards adjusted', 'Content patch', 'On June 11, 2026 GGG improved rewards from high-tier Remnant encounters and added more Omens to some Rituals.', 'Changing what drops changes what is scarce.', 'Fracturing Orbs went to more than four times their price within days, the only currency to move unusually. The patch notes don\'t mention them, so the link is only timing.'],
-      ['poe327', 'Path of Exile 1 launches 3.27', 'Rival league', 'GGG also runs the first Path of Exile, which gets its own leagues. A new one, Keepers of the Flame, opened on October 31, 2025.', 'The two games share many players, and most only have time for one league at once.', 'Players here fell 31% in a week, when 18% was usual. That is outside the range of every other league at that age.'],
-      ['poe329', 'Path of Exile 1 launches 3.29', 'Rival league', 'Curse of the Allflame, a new league in the first game, opened on July 24, 2026.', 'The two games share many players, and most only have time for one league at once.', 'Players here fell 34% in a week, when 22% was usual. Trade value dropped unusually hard too.'],
-      ['reveal', '1.0 revealed at ExileCon', 'Announcement', 'On November 6, 2026 GGG showed the full 1.0 release at its fan convention, including new classes and the last acts of the story.', 'A big reveal reminds people the game exists, even before there is anything new to play.', 'Average players jumped 52% the next day, the most unusual day in two years. The week after was 4% higher, when a 19% loss was usual.']];
+      ['poe327', 'Path of Exile 1 launches 3.27', 'Rival league', 'GGG also runs the first Path of Exile, which gets its own leagues. A new one, Keepers of the Flame, opened on October 31, 2025.', 'Many people play both games, so a launch in one can pull players from the other.', 'Players here fell 31% in a week, when 18% was usual. That is outside the range of every other league at that age.'],
+      ['poe329', 'Path of Exile 1 launches 3.29', 'Rival league', 'Curse of the Allflame, a new league in the first game, opened on July 24, 2026.', 'Many people play both games, so a launch in one can pull players from the other.', 'Players here fell 34% in a week, when 22% was usual. Trade value dropped unusually hard too.'],
+      ['reveal', '1.0 and 3.30 presented at ExileCon', 'Announcement', 'At its fan convention GGG presented the next launch of both games: 1.0, with new classes and the last acts of the story, and Path of Exile 1\u2019s 3.30. It was November 7 in New Zealand, and still November 6 in the Americas and in UTC, which we use.', 'A big reveal reminds people the game exists, even before there is anything new to play.', 'Average players jumped 52% the next day, the most unusual day in two years. The week after was 4% higher, when a 19% loss was usual. Path of Exile 1 rose 48% that same day, when 16% to 18% was usual on the Saturdays before.']];
     const { e, m } = this.state, q = S ? S.events[e] : null, row = EV.find((r) => r[0] === e);
     const X = (p) => Math.max(0, Math.min(100, 50 + 50 * Math.log(1 + p / 100) / Math.log(5)));
     const set = q ? q[m] : {}, early = q ? q.d < 7 : false, has = !!q && !early && Object.keys(set).some((k) => k !== 'vol');

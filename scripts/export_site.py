@@ -18,7 +18,7 @@ SHORT = [("Free weekend to", "Free weekend"), ("Temporalis dup", "Temporalis dup
          ("Medallion limit", "Temple medallion limit undone"), ("Ritual reroll", "Ritual reroll discount capped at 90%"), ("Hinekora's Lock crafting", "Hinekora's Lock crafting outcome disabled"),
          ("Hinekora's Lock bug", "Hinekora's Lock bug fixed"), ("Juatalotli", "Juatalotli's Medallion made rarer"), ("Trial of Chaos", "Trial of Chaos carry bug fixed"),
          ("Atlas features", "Atlas reveal bug fixed at launch"), ("Login queues", "Login queues at launch"), ("Enemy army", "Army power and Citadel boss loopholes fixed")]
-avg = {date.fromisoformat(r["date_utc"]): float(r["average"]) for r in read("players_daily.csv") if r["average"]}
+from retention import avg, est                                          # daily averages, with days that only have a peak estimated
 last = max(avg); ret = defaultdict(dict); num = lambda s: float(s) if s else None
 for r in read("retention.csv"):
     ret[r["league"]][r["basis"]] = dict(w1=int(r["week1_average"]), r=[num(r[f"after_{k}w"]) for k in (1, 2, 4, 6, 8)], half=int(r["days_to_half"]) if r["days_to_half"] else None)
@@ -32,7 +32,7 @@ for v, name, s, n, prev in L:
         ev.append([round(d, 1), r["time_utc"][:10], r["type"], t, r["source"]])
     p = None
     if prev: q = [avg[date.fromisoformat(prev) + timedelta(i)] for i in range(7)]; p = round(sum(q) / 7)
-    leagues.append(dict(v=v, name=name, start=s, days=n, avg=[round(avg[s0 + timedelta(i)]) if s0 + timedelta(i) in avg else None for i in range(n)], ret=ret[v], prev=p, ev=ev))
+    leagues.append(dict(v=v, name=name, start=s, days=n, avg=[round(avg[s0 + timedelta(i)]) if s0 + timedelta(i) in avg else None for i in range(n)], ret=ret[v], prev=p, prev_est=sum(date.fromisoformat(prev) + timedelta(i) in est for i in range(7)) if prev else 0, guess=sum(s0 + timedelta(i) in est for i in range(1, n)), ev=ev))
 K = {"exalted": "ex", "chaos": "ch", "annulment": "ann", "whittling": "whi", "fracturing": "fra", "perfect_exalted": "pex", "perfect_chaos": "pch", "light": "lig", "hinekora": "hin", "mirror": "mir"}
 def fill(d):
     return [d.get(i) for i in range(max(d) + 1)] if d else []
@@ -55,7 +55,10 @@ story = json.load(open(D / "story.json", encoding="utf-8"))
 from games import add_stay; add_stay(story["proj"])
 def around(day):                                           # average players in the 7 days before and the 7 days after an event
     m = lambda s: [avg.get(date.fromisoformat(day) + timedelta(s * i)) for i in range(1, 8)]
-    b, c = m(-1), m(1); return [round(sum(b) / 7), round(sum(c) / 7)] if all(b) and all(c) else [None, None]
+    b, c = m(-1), m(1); n = sum(date.fromisoformat(day) + timedelta(s * i) in est for s in (-1, 1) for i in range(1, 8)); return [round(sum(b) / 7), round(sum(c) / 7), n] if all(b) and all(c) else [None, None, 0]
+for q in json.load(open(D / "compare.json", encoding="utf-8"))["overlap"]:                 # Path of Exile 1 launches: the same figures as the comparison page
+    for e in story["events"].values():
+        if q["hit"] == "poe2" and q["date"] == e["date"]: e["players"] = [q["change"], q["usual"], q["lo"], q["hi"]] if q["change"] is not None else None
 for e in story["events"].values():
     if e["players"]: e["players"] = e["players"][:4] + around(e["date"])
 out = D / "site_data.json"

@@ -46,6 +46,7 @@ Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
     python scripts/analyze_long.py        # ten years of prices in Chaos Orbs
     python scripts/compare_games.py       # data/compare.json, needs both games
     python scripts/weekday.py             # data/weekday.json, Mirror prices by weekday in both games
+    python scripts/sensitivity.py         # data/poe1/sensitivity.json, the weak-league results under other rules
     python scripts/export_poe1.py         # data/poe1/site_data.json
 
 Leagues, dates and currencies of both games are in `scripts/games.py`.
@@ -91,13 +92,14 @@ Each formula and the reason for it is on the site's Methods pages.
 | long_events.csv, long.json | Prices at the same league age, growth and event effects in Chaos Orbs |
 | players_hourly_2017_2020.csv | Readings from the open dataset by Wannigamage and others |
 | players_monthly.csv | SteamCharts monthly averages since October 2013 |
+| sensitivity.json | How the weak-league results change under other rules, and how many tests we ran |
 
 `data/compare_launches.csv`, `compare_overlap.csv` and `compare_economy.csv` hold the comparison of the two games.
 `data/returns.json` holds each launch next to the one before it, how full each league was at its end, and the weeks between launches.
 `data/causes.json` holds the possible causes we check for every league (rival releases, unpopular changes, launch trouble, exploits, expansions), with the
 rules and sources. `scripts/causes.py` tests them and is run by `compare_games.py`.
 
-GGG designs its leagues for people to play a few weeks, leave and come back for the next launch. The site looks at how many return, and at how
+Every league of both games empties after its launch. GGG has said it plans for that. The site looks at how many return, and at how
 long they stayed next to the leagues around it. Staying power is read as a sign of satisfaction and never as proof of it. Sources: Chris Wilson's GDC 2019 talk (https://youtu.be/pM_5S55jUzk) and
 Jonathan Rogers in PC Gamer (March 2025).
 
@@ -117,6 +119,10 @@ Made by `python scripts/retention.py`. Retention is measured two ways: `launch` 
 servers open at 19:00-20:00 UTC on Friday), and `settled` starts the Tuesday after, once any free weekend is over.
 `launch_weekend.csv` compares the drop after launch weekend with the drop to expect from an ordinary week.
 Dec 7, 2024 is estimated from 12 hourly readings.
+
+On some days only the daily peak survives (313 for Path of Exile 1, 110 for Path of Exile 2). Their average is estimated as the peak times the
+usual average-to-peak ratio, apart for weekdays and weekends, and gaps of up to three days are bridged. Both games follow the same rule.
+The site says where a figure rests on estimated days.
 
 ## data/events.csv (UTC times)
 
@@ -143,4 +149,11 @@ Events show timing only. They do not prove that something caused a price or play
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 
-Fonts: Marcellus and Instrument Sans, SIL Open Font License 1.1 (licenses in `assets/`).
+## License
+
+The code and the text of this site are open source under the [MIT license](LICENSE). Some files keep the license of their source:
+
+- Files made from poe.ninja's data, listed above: CC BY-SA 3.0.
+- Files made from the Wannigamage dataset or The Game Census: CC BY 4.0, with credit to them.
+- Path of Exile names and game data belong to Grinding Gear Games. The MIT license doesn't cover them.
+- Fonts: Marcellus and Instrument Sans, SIL Open Font License 1.1 (licenses in `assets/`).

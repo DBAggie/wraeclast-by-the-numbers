@@ -87,7 +87,7 @@ function impact(page, entries, view) {
   const n0 = (x) => Math.round(x).toLocaleString('en-US'), to100 = (x) => Math.round(x / 100) * 100, GREY = '#8a868d';
   const times = (r) => r < 0.28 ? 'About a fifth of' : r < 0.42 ? 'About a third of' : r < 0.6 ? 'About half' : r < 0.7 ? 'About two-thirds of' : r < 0.77 ? 'About three-quarters of' : r < 0.87 ? 'About four-fifths of' : r < 1.15 ? 'About the same as' : r < 1.3 ? 'A little more than' : r < 1.7 ? 'About one and a half times' : r < 1.95 ? 'Almost twice' : r < 2.5 ? 'About twice' : 'About ' + (['', '', '', 'three', 'four', 'five'][Math.round(r)] || Math.round(r)) + ' times';
   return { views: Object.keys(IMPACT).map((k) => ({ name: IMPACT[k][0], on: k === view ? 'true' : 'false', pick: () => page.setState({ iv: k }) })), cap: IMPACT[view][1], list: entries.map((e) => {
-    const [ch, us, lo, hi, was, now] = e.q, known = us != null, o = { t: e.t, s: e.s, a: null, b: null };
+    const [ch, us, lo, hi, was, now, est] = e.q, known = us != null, o = { t: e.t, s: e.s, a: null, b: null };
     if (view === 'b') {
       const ten = (x) => Math.max(0, Math.min(10, Math.round(10 + x / 10))), men = (n, c) => Array.from({ length: 10 }, (_, i) => ({ st: 'color:' + (i < n ? c : '#454148') })), k = ten(ch), u = known ? ten(us) : null;
       o.b = [{ n: 'What happened', p: men(k, e.c), t: k + ' in 10' }].concat(known ? [{ n: 'A normal week', p: men(u, '#c9c5ca'), t: u + ' in 10' }] : []);
@@ -102,6 +102,7 @@ function impact(page, entries, view) {
       o.p = !known ? '' : 'About ' + n0(Math.max(100, to100(Math.abs(gap)))) + (gap < 0 ? ' fewer' : ' more') + ' players than expected.';
     }
     o.r = !known ? 'No other league ran this long, so we can\u2019t say what was normal.' : ch < lo ? 'No other league fell this much at the same age.' : ch > hi ? (ch > 0 ? 'Every other league lost players at the same age.' : 'Every other league fell more at the same age.') : 'Other leagues have moved by as much at the same age.';
+    if (est) o.r += ' ' + (est === 14 ? 'All 14 days are' : est + ' of the 14 days ' + (est === 1 ? 'is' : 'are')) + ' estimated from daily peaks.';
     return o;
   }) };
 }

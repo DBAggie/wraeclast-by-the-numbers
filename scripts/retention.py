@@ -6,7 +6,7 @@ Both cover one of each weekday, so later weeks compare like with like. Launch da
 servers open late in the UTC day, so most of that day is downtime.
 Writes data/retention.csv and, for Path of Exile 2, data/launch_weekend.csv.
 
-Path of Exile 1 only: some days have a daily peak but no average. There the average is estimated as the peak times the usual
+Both games, by the same rule: some days have a daily peak but no average. There the average is estimated as the peak times the usual
 average-to-peak ratio for that kind of day (weekday or weekend), and gaps of up to three days are bridged between their neighbours.
 Usage:  python retention.py [--game poe2]
 """
@@ -32,17 +32,17 @@ if a not in avg and len(h.get(b, {})) >= 23:
     avg[a] = sum(h[a][x] for x in hrs) / len(hrs) * (sum(h[b].values()) / len(h[b])) / same
     est.add(a)
 
-if G["key"] == "poe1":
-    peak = {date.fromisoformat(r["date_utc"]): float(r["peak"]) for r in csv.DictReader(open(D / "players_daily.csv")) if r["peak"]}
-    launches = {date.fromisoformat(s) for _, s, _ in L}
-    ratio = lambda wk: sorted(avg[d] / peak[d] for d in avg if d in peak and d not in launches and (d.weekday() >= 5) == wk)
-    ratio = {wk: (x := ratio(wk))[len(x) // 2] for wk in (True, False)}
-    for d in peak:
-        if d not in avg and d not in launches: avg[d] = peak[d] * ratio[d.weekday() >= 5]; est.add(d)
-    for d in sorted(avg):
-        n = next((k for k in range(2, 5) if d + timedelta(k) in avg), None)
-        if d + timedelta(1) in avg or n is None or any(d + timedelta(k) in launches for k in range(n + 1)): continue
-        for k in range(1, n): avg[d + timedelta(k)] = avg[d] * (avg[d + timedelta(n)] / avg[d]) ** (k / n); est.add(d + timedelta(k))
+# Days with a peak but no average, by the same rule for both games
+peak = {date.fromisoformat(r["date_utc"]): float(r["peak"]) for r in csv.DictReader(open(D / "players_daily.csv")) if r["peak"] and r["date_utc"] >= G["leagues"][0][3]}
+launches = {date.fromisoformat(s) for _, s, _ in L}
+ratio = lambda wk: sorted(avg[d] / peak[d] for d in avg if d in peak and d not in launches and (d.weekday() >= 5) == wk)
+ratio = {wk: (x := ratio(wk))[len(x) // 2] for wk in (True, False)}
+for d in peak:
+    if d not in avg and d not in launches: avg[d] = peak[d] * ratio[d.weekday() >= 5]; est.add(d)
+for d in sorted(avg):
+    n = next((k for k in range(2, 5) if d + timedelta(k) in avg), None)
+    if d + timedelta(1) in avg or n is None or any(d + timedelta(k) in launches for k in range(n + 1)): continue
+    for k in range(1, n): avg[d + timedelta(k)] = avg[d] * (avg[d + timedelta(n)] / avg[d]) ** (k / n); est.add(d + timedelta(k))
 
 
 def mean(s, lo, hi, last=None):

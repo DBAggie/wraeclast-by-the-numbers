@@ -60,7 +60,7 @@ for m in ("softcore", "hardcore"):
         S = {v: Q[v, m, i] for v in V if (v, m, i) in Q}
         out["at"].setdefault(m[0], {})[i] = {v: [g(mid(s, lo, hi)) for lo, hi in ((1, 3), (5, 9), (28, 32), (56, 60))] for v, s in S.items()}      # days 2, 7, 30 and 58
         vol = {}
-        for v, s in S.items():                                                         # same measure as the other pages: spread of daily changes, days 7 to 60
+        for v, s in S.items():                                                         # standard deviation of daily changes, days 7 to 60. The other pages use the median distance, but old listing prices often stand still for days
             c = [s[d] - s[d - 1] for d in range(8, 61) if d in s.index and d - 1 in s.index]
             if len(c) >= 40: vol[v] = round(100 * float(np.std(c, ddof=1)), 1)
         out["vol"].setdefault(m[0], {})[i] = vol; t = []

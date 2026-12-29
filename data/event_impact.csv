@@ -66,6 +66,7 @@ poe326,0.2,70,2025-06-13 20:00,Path of Exile 1: 3.26 Secrets of the Atlas,h,ch,-
 poe326,0.2,70,2025-06-13 20:00,Path of Exile 1: 3.26 Secrets of the Atlas,h,whi,5.1,4.3,3
 poe326,0.2,70,2025-06-13 20:00,Path of Exile 1: 3.26 Secrets of the Atlas,h,fra,43.5,2.7,93
 poe326,0.2,70,2025-06-13 20:00,Path of Exile 1: 3.26 Secrets of the Atlas,h,vol,-15.7,-15.7,1
+poe326,0.2,70,2025-06-13 20:00,Path of Exile 1: 3.26 Secrets of the Atlas,all,players,-31.8,-15.9,
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,ex,0.8,-0.5,8
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,ch,-11.2,0.6,90
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,ann,-1.5,-0.9,4
@@ -172,6 +173,7 @@ poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,pex,110.6,-1.5,100
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,pch,49.1,4.7,84
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,lig,7.2,0.0,24
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,vol,-27.2,-20.0,34
+poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,all,players,-23.6,-17.3,
 ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ex,-34.9,-32.6,15
 ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ch,97.3,7.1,90
 ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ann,134.4,12.1,90
@@ -267,27 +269,27 @@ trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,ch,54.0,15.1,78
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,lig,60.5,34.5,64
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,vol,562.2,51.6,100
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,ex,8.6,-2.7,75
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,ch,-2.5,-0.0,30
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,ann,0.6,-2.0,29
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,whi,-2.6,1.1,32
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,fra,1.9,-0.7,14
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,pex,0.7,-0.8,21
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,pch,-17.2,0.2,75
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,lig,2.5,-6.4,53
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,hin,4.4,-0.4,58
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,mir,0.3,0.4,2
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,s,vol,-10.8,-7.8,18
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,ex,-5.7,-3.5,24
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,ch,-17.5,-1.5,82
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,ann,-11.0,-5.0,34
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,whi,0.1,3.0,15
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,fra,-11.0,0.8,56
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,pex,-10.8,-0.4,48
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,pch,9.3,-9.7,41
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,lig,-9.7,1.8,58
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,h,vol,-27.2,-10.7,81
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 revealed,all,players,4.0,-18.7,
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,ex,8.6,-2.7,75
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,ch,-2.5,-0.0,30
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,ann,0.6,-2.0,29
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,whi,-2.6,1.1,32
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,fra,1.9,-0.7,14
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,pex,0.7,-0.8,21
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,pch,-17.2,0.2,75
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,lig,2.5,-6.4,53
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,hin,4.4,-0.4,58
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,mir,0.3,0.4,2
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,vol,-10.8,-7.8,18
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,ex,-5.7,-3.5,24
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,ch,-17.5,-1.5,82
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,ann,-11.0,-5.0,34
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,whi,0.1,3.0,15
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,fra,-11.0,0.8,56
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,pex,-10.8,-0.4,48
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,pch,9.3,-9.7,41
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,lig,-9.7,1.8,58
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,vol,-27.2,-10.7,81
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,all,players,4.0,-18.7,
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,ex,12.7,-0.3,82
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,ch,-2.8,-0.2,27
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,ann,-1.7,-3.7,25
@@ -308,4 +310,4 @@ poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,h,pex,17.
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,h,pch,60.5,-4.6,93
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,h,lig,10.7,1.4,48
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,h,vol,-15.0,-14.2,8
-poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,all,players,-8.6,-18.1,
+poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,all,players,-8.6,-19.5,

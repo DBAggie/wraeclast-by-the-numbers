@@ -35,12 +35,12 @@ mir,"daily swing, Day 3, pct",28.6,90.1
 mir,"daily swing, Days 4 to 7, pct",16.0,23.2
 mir,"daily swing, Week 2, pct",6.3,13.8
 mir,"daily swing, Later, pct",2.8,4.5
-ex,"spread of daily changes, days 7 to 60, pct",6.4,7.8
-ch,"spread of daily changes, days 7 to 60, pct",4.2,9.0
-ann,"spread of daily changes, days 7 to 60, pct",10.1,11.0
-fra,"spread of daily changes, days 7 to 60, pct",6.2,11.9
-hin,"spread of daily changes, days 7 to 60, pct",8.5,11.3
-mir,"spread of daily changes, days 7 to 60, pct",4.5,8.0
+ex,"spread of daily changes, days 7 to 60, pct",4.4,5.4
+ch,"spread of daily changes, days 7 to 60, pct",1.7,6.3
+ann,"spread of daily changes, days 7 to 60, pct",6.8,8.4
+fra,"spread of daily changes, days 7 to 60, pct",4.8,9.3
+hin,"spread of daily changes, days 7 to 60, pct",5.4,8.9
+mir,"spread of daily changes, days 7 to 60, pct",3.4,6.3
 all,tradable,100.0,100.0
 all,swing,9.3,6.8
 all,gap,6.2,4.5

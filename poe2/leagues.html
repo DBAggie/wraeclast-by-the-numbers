@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=7">
+<link rel="stylesheet" href="../assets/style.css?v=8">
 </head>
 <body data-src="../data/site_data.json">
 <noscript><p class="load-error">This site draws its charts with JavaScript. Turn it on to see them, or read the data <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>.</p></noscript>
@@ -101,10 +101,10 @@
 
 </div></section>
 
-<footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
+<footer style="background: #5c1518; padding: 36px max(4vw, 16px)"><div style="max-width: 1180px; margin: 0 auto; color: #f6dfdf"><p style="margin: 0; max-width: 80ch">Data to December 26, 2026. Player counts are Steam only, from SteamCharts, live and archived. Prices come from Grinding Gear Games' public currency exchange feed.</p><p style="margin: 12px 0 0; max-width: 80ch">The scripts and data are <a href="https://github.com/DBAggie/wraeclast-by-the-numbers">on GitHub</a>, so anyone can check or repeat the work. The code is open source under the <a href="https://github.com/DBAggie/wraeclast-by-the-numbers/blob/main/LICENSE">MIT license</a>, and the data keeps the licenses of its sources. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p></div></footer>
 </div>
 </template>
-<script src="../assets/app.js?v=7"></script>
+<script src="../assets/app.js?v=8"></script>
 <script>
 class Component extends Page {
   constructor() { super(); this.state = { d: null, v: '0.4', c: 'ex', md: 's', full: false, i: null }; }
@@ -153,7 +153,7 @@ class Component extends Page {
     const keys = [['Day 1', 1, 1], ['Day 2', 2, 2], ['Day 3', 3, 3], ['Days 4 to 7', 4, 7], ['Week 2', 8, 14], ['Later', 15, 999]].map(([n0, x, y], q) => { const g = gm(x, y); return { n: n0, p: g == null ? '\u2013' : f2(g), s: sw[q] == null ? '\u2013' : Math.round(sw[q]) + '%' }; });
     return {
       calc,
-      L: { ...T[v], note: 'A break in a line means no data or too few trades that day.' + (v === '0.5' ? ' Player days stop at day 97, when Forbidden Rites began and Steam counts became mixed.' : '') },
+      L: { ...T[v], note: 'A break in a line means no data or too few trades that day.' + (v === '0.5' ? ' Player days stop at day 97, when Forbidden Rites began and Steam counts became mixed.' : '') + (l && l.guess ? ' The average is estimated on ' + l.guess + ' of its days.' : '') },
       keys, kn: C[c][1], facts: !l ? [] : [nf(Z.open), nf(Z.week), Z.half_open == null ? 'Not yet' : 'Day ' + Z.half_open, W5 == null ? 'Jan 15' : Math.round(100 * W5 / Z.week) + '%', l.prev ? Math.round(Z.week / l.prev) + '×' : 'First league', p32('ex'), p32('mir')].map((q, k) => ({ v: q, k: K[k] })),
       modes: [['s', 'Softcore'], ['h', 'Hardcore']].map(([q, nm]) => { const o = btn(md === q, nm, () => this.setState({ md: q })); return { ...o, name: nm }; }),
       picks: Object.keys(T).map((x) => ({ v: x, on: x === v ? 'true' : 'false', bg: x === v ? '#ffffff' : 'transparent', ink: x === v ? '#5c1518' : '#ffffff', line: x === v ? '#ffffff' : '#b98083', pick: () => this.setState({ v: x, i: null }) })),

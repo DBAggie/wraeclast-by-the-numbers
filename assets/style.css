@@ -17,6 +17,7 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
 /* tables */
 .t{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
 .t th,.t td{border-bottom:1px solid #3a383c;padding:13px 10px;text-align:right;font-weight:400}
+.t td span{white-space:pre-line}
 .t thead th{font-size:14px;color:#b5b1b6;vertical-align:bottom}
 .t th[scope=row],.t th:first-child{text-align:left}
 .t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
@@ -32,6 +33,11 @@ button:focus-visible,a:focus-visible,.how summary:focus-visible{outline:2px soli
   .t{min-width:620px}
   .wide::before{content:'Swipe the table sideways to see more';position:sticky;left:0;display:block;width:max-content;font-size:13px;color:#b5b1b6;padding-bottom:4px}
   .t th:first-child{position:sticky;left:0;z-index:1;background:var(--bg,#1a191b);max-width:118px;padding-left:0}
+  div.big dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:end}.big dd{font-size:20px}
+  .stk .t{min-width:0;display:block}.stk thead{display:none}.stk tbody{display:block}
+  .stk tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:4px 16px;padding:12px 0;border-bottom:1px solid #3a383c}.stk tr:last-child{border-bottom:0}
+  .stk .t th[scope=row]{grid-column:1/-1;max-width:none;position:static;background:none;padding:0;border:0}
+  .stk .t td{text-align:left;padding:0;border:0}.stk td::before{content:attr(data-l);display:block;font-size:13px;color:#b5b1b6}
   .ticks>span:nth-of-type(even),.ends>span:nth-child(2){display:none}
   .ends{gap:12px}.ends>span:last-child{text-align:right}
 }

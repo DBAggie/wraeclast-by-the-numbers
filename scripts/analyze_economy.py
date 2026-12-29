@@ -54,10 +54,11 @@ save("market_daily.csv", ["league", "mode", "date_utc", "day", "total_value_in_d
 save("leagues.csv", ["league", "name", "mode", "first_trade_hour_utc", "last_trade_hour_utc"],
      [[v, n, "hardcore" if hc else "softcore", *c.execute("select min(hour), max(hour) from trades where league=? and hardcore=? and (?='' or hour < try_cast(nullif(?,'') as timestamp))", [n, hc, e, e]).fetchone()] for v, n, s, e in LEAGUES for hc in (False, True)])
 
-# 4. Volatility: standard deviation of daily log changes, days 7 to 60, needs at least 40 changes
+# 4. Volatility: how far a price moves on a typical day. 1.4826 x the median distance of daily log changes from their median, days 7 to 60, needs at
+#    least 40 changes. On well-behaved data this equals the standard deviation, but a few wild days can't distort it.
 def vol(s, lo=7, hi=60, need=40):
     ch = [math.log(s[i] / s[i - 1]) for i in range(lo + 1, hi + 1) if i in s and i - 1 in s]
-    return (100 * float(np.std(ch, ddof=1)) if len(ch) >= need else None)
+    return (148.26 * float(np.median(np.abs(np.array(ch) - np.median(ch)))) if len(ch) >= need else None)
 summ = []
 for v, *_ in LEAGUES:
     for hc in (False, True):
