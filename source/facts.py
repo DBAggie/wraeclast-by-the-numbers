@@ -1,4 +1,5 @@
 """Sentences about the leagues that are still running. They change with the data, so the build writes them. In a page, {=name=} is replaced by the text of that name.
+A push that only changes source/ or assets/ goes live in about two minutes, with the data of the last update.
 
 facts(root) gives all of them. checks(root) compares sentences that people wrote with today's data, and lists those that need another look.
 """
