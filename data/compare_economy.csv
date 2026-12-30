@@ -4,39 +4,39 @@ ex,"daily swing, Day 2, pct",34.5,49.3
 ex,"daily swing, Day 3, pct",22.9,26.8
 ex,"daily swing, Days 4 to 7, pct",21.6,10.7
 ex,"daily swing, Week 2, pct",11.2,13.8
-ex,"daily swing, Later, pct",17.4,6.5
+ex,"daily swing, Later, pct",17.6,6.9
 ch,"daily swing, Day 1, pct",79.8,41.3
 ch,"daily swing, Day 2, pct",30.0,25.4
 ch,"daily swing, Day 3, pct",11.9,23.8
 ch,"daily swing, Days 4 to 7, pct",8.3,22.2
 ch,"daily swing, Week 2, pct",5.8,13.0
-ch,"daily swing, Later, pct",4.0,6.0
+ch,"daily swing, Later, pct",4.0,6.7
 ann,"daily swing, Day 1, pct",33.4,41.7
 ann,"daily swing, Day 2, pct",39.3,39.0
 ann,"daily swing, Day 3, pct",23.9,52.0
 ann,"daily swing, Days 4 to 7, pct",19.5,29.0
 ann,"daily swing, Week 2, pct",17.7,18.1
-ann,"daily swing, Later, pct",31.6,9.5
+ann,"daily swing, Later, pct",31.6,10.1
 fra,"daily swing, Day 1, pct",109.8,86.8
 fra,"daily swing, Day 2, pct",48.7,60.7
 fra,"daily swing, Day 3, pct",24.2,31.2
 fra,"daily swing, Days 4 to 7, pct",12.6,27.2
 fra,"daily swing, Week 2, pct",6.5,14.3
-fra,"daily swing, Later, pct",11.1,10.4
+fra,"daily swing, Later, pct",11.1,11.2
 hin,"daily swing, Day 1, pct",99.5,
 hin,"daily swing, Day 2, pct",70.3,106.5
 hin,"daily swing, Day 3, pct",21.0,45.2
 hin,"daily swing, Days 4 to 7, pct",15.9,23.4
 hin,"daily swing, Week 2, pct",12.9,12.7
-hin,"daily swing, Later, pct",5.7,6.2
+hin,"daily swing, Later, pct",5.7,7.0
 mir,"daily swing, Day 1, pct",,
 mir,"daily swing, Day 2, pct",56.3,
 mir,"daily swing, Day 3, pct",28.6,90.1
 mir,"daily swing, Days 4 to 7, pct",16.0,23.2
 mir,"daily swing, Week 2, pct",6.3,13.8
-mir,"daily swing, Later, pct",2.8,4.5
+mir,"daily swing, Later, pct",2.8,5.0
 ex,"spread of daily changes, days 7 to 60, pct",4.4,5.4
-ch,"spread of daily changes, days 7 to 60, pct",1.7,6.3
+ch,"spread of daily changes, days 7 to 60, pct",1.7,6.2
 ann,"spread of daily changes, days 7 to 60, pct",6.8,8.4
 fra,"spread of daily changes, days 7 to 60, pct",4.8,9.3
 hin,"spread of daily changes, days 7 to 60, pct",5.4,8.9

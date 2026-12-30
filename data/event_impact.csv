@@ -1,31 +1,31 @@
 event,league,day,time_utc,title,mode,measure,change_pct,usual_change_pct,bigger_than_pct_of_similar_periods
 temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,ex,17.3,-11.7,92
-temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,ch,4.4,3.0,4
-temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,ann,9.9,3.0,28
-temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,whi,5.5,10.3,23
+temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,ch,4.3,3.0,4
+temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,ann,9.9,3.0,27
+temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,whi,5.6,10.3,22
 temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,mir,2.6,11.7,43
-temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,vol,34.4,6.8,88
-temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),h,ex,-46.3,-6.5,100
-temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),h,vol,34.3,9.0,72
+temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),s,vol,33.2,6.9,86
+temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),h,ex,-46.2,-6.5,100
+temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),h,vol,32.7,9.0,68
 temporalis,0.1,27,2025-01-02 22:26,Temporalis duplication closed (0.1.0e Hotfix 5),all,players,-14.6,-25.0,
-p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,ex,-5.8,-4.7,3
+p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,ex,-5.8,-4.7,4
 p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,ch,-9.3,3.6,73
 p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,ann,-13.8,2.3,70
-p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,whi,8.2,7.6,6
-p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,mir,-41.1,5.7,100
-p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,vol,47.4,-3.5,99
-p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,h,ex,-25.1,-1.9,92
+p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,whi,8.3,7.6,6
+p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,mir,-41.2,5.7,100
+p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,s,vol,46.5,-3.4,99
+p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,h,ex,-25.2,-1.9,92
 p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,h,ch,-35.3,5.4,100
-p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,h,whi,0.7,1.5,5
-p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,h,vol,40.8,-5.4,96
+p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,h,whi,0.7,1.4,5
+p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,h,vol,41.0,-5.4,95
 p011,0.1,41,2025-01-16 20:00,Patch 0.1.1: more endgame,all,players,-5.3,-26.6,
-ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,ex,-32.6,-31.6,6
-ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,ch,24.8,7.1,48
-ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,ann,0.0,11.3,35
-ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,whi,53.6,15.7,71
-ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,fra,-8.0,19.8,57
-ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,vol,1153.9,33.0,100
-ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",h,vol,976.6,44.5,100
+ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,ex,-32.6,-31.3,6
+ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,ch,24.8,9.0,43
+ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,ann,0.0,10.8,34
+ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,whi,53.6,15.7,72
+ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,fra,-8.0,20.6,58
+ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",s,vol,1153.9,35.9,100
+ritual02,0.2,4,2025-04-08 04:04,"Freedom of Faith tablet exploit closed, bans announced",h,vol,976.6,44.9,100
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,s,ex,-20.3,-11.2,44
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,s,ch,-23.7,3.0,90
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,s,ann,-31.7,3.0,89
@@ -33,12 +33,12 @@ p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,s,whi,16.2,8.4,36
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,s,fra,-3.0,4.8,21
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,s,mir,-23.7,14.7,97
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,s,vol,4.4,8.4,20
-p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,ex,-7.0,-6.4,4
+p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,ex,-7.0,-6.4,5
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,ch,-6.5,6.4,67
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,ann,59.0,0.8,89
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,whi,40.8,13.4,66
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,fra,46.4,12.5,67
-p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,vol,-3.7,13.0,54
+p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,h,vol,-3.7,13.0,53
 p020g,0.2,27,2025-05-01 03:28,Patch 0.2.0g: much better loot,all,players,-16.6,-25.0,
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,ex,-5.4,0.6,65
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,ch,0.8,0.7,2
@@ -46,7 +46,7 @@ p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,ann,-8.6,0.1,67
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,whi,8.6,-0.1,61
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,fra,13.8,1.3,77
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,mir,-7.4,0.4,77
-p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,vol,30.8,-10.9,100
+p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,s,vol,30.8,-11.4,100
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,h,ex,-15.1,-3.1,74
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,h,ch,-1.1,-2.7,10
 p021,0.2,62,2025-06-05 23:32,Patch 0.2.1: new endgame items,h,ann,-11.3,-3.9,50
@@ -77,7 +77,7 @@ poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,pch,
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,lig,-7.6,-3.2,26
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,hin,-0.4,-0.2,3
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,mir,-7.3,1.1,77
-poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,vol,-26.7,-7.7,91
+poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,s,vol,-26.7,-8.0,91
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,h,ex,3.3,-3.7,54
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,h,ch,3.6,-2.4,43
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,h,ann,-4.1,-4.2,2
@@ -88,70 +88,70 @@ poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,h,pch,
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,h,lig,-17.9,1.9,71
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,h,vol,-20.6,-10.7,61
 poe327,0.3,63,2025-10-31 19:00,Path of Exile 1: 3.27 Keepers of the Flame,all,players,-30.7,-17.9,
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,ex,-39.4,-22.4,79
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,ch,-9.9,5.6,59
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,ex,-39.4,-20.6,82
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,ch,-9.9,6.4,60
 temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,ann,96.6,8.2,89
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,whi,37.4,15.4,62
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,fra,59.2,11.6,71
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,pex,7.7,4.5,15
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,pch,54.6,14.5,67
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,lig,30.2,20.4,33
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,hin,91.4,46.2,72
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,mir,100.7,32.5,94
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,vol,35.9,23.2,24
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,ex,-22.0,-14.0,46
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,ch,1.9,14.0,43
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,ann,8.4,5.9,8
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,whi,2.7,12.6,35
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,fra,54.9,7.5,75
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,pex,4.8,11.1,28
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,pch,28.1,6.8,50
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,lig,32.3,30.2,4
-temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,vol,26.7,36.7,26
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,whi,37.4,15.6,58
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,fra,59.2,14.8,69
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,pex,7.7,4.5,16
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,pch,54.6,14.6,68
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,lig,30.2,20.5,33
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,hin,91.4,41.4,77
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,mir,100.7,32.8,94
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),s,vol,35.9,28.3,12
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,ex,-22.0,-14.2,44
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,ch,1.9,13.9,40
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,ann,8.4,4.6,9
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,whi,2.7,13.5,40
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,fra,54.9,7.6,76
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,pex,4.8,10.5,28
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,pch,28.1,5.6,53
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,lig,32.3,30.4,5
+temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),h,vol,26.7,40.4,34
 temple_up,0.4,10,2025-12-22 05:17,Many more rare monsters in endgame temples (0.4.0c Hotfix 5),all,players,-22.6,-28.3,
 holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,ex,42.7,-20.3,96
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,ch,-37.3,2.0,95
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,ann,-61.4,7.2,97
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,whi,204.7,13.7,98
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,fra,239.8,8.0,97
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,ch,-37.3,3.1,95
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,ann,-61.4,6.8,97
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,whi,204.7,14.6,98
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,fra,239.8,9.6,97
 holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,pex,-75.7,4.5,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,pch,-81.0,14.4,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,lig,210.2,14.9,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,pch,-81.0,14.5,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,lig,210.2,15.6,100
 holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,hin,69.1,33.1,63
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,mir,115.8,21.6,97
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,vol,161.7,15.4,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,ex,-26.5,-13.6,71
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,ch,-4.1,12.7,60
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,ann,-24.6,4.9,74
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,whi,104.6,13.9,97
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,fra,162.0,10.1,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,pex,-56.7,4.0,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,pch,-65.6,4.4,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,lig,116.4,23.1,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,hin,300.9,39.2,100
-holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,vol,37.6,26.6,32
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,mir,115.8,21.9,98
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),s,vol,161.7,15.2,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,ex,-26.5,-13.9,71
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,ch,-4.1,12.4,57
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,ann,-24.6,4.1,73
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,whi,104.6,14.4,97
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,fra,162.0,10.3,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,pex,-56.7,4.4,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,pch,-65.6,3.5,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,lig,116.4,23.8,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,hin,300.9,37.8,100
+holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),h,vol,37.6,27.5,29
 holten,0.4,18,2025-12-30 08:05,Holten beacon crystals disabled; map crystals and temple drops raised (0.4.0c Hotfix 12),all,players,-15.0,-26.1,
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,ex,0.8,-15.0,71
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,ch,85.4,3.2,98
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,ann,149.0,2.3,100
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,whi,27.9,11.8,61
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,fra,52.1,11.1,72
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,pex,104.2,3.3,97
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,pch,71.3,7.2,96
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,lig,18.4,13.2,35
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,hin,29.6,22.4,20
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,mir,4.7,14.4,41
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,vol,25.8,10.0,62
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,ex,1.2,-9.1,53
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,ch,3.2,6.2,11
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,ann,43.5,-0.8,82
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,whi,33.4,15.4,64
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,fra,15.9,12.2,15
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,pex,72.3,-2.6,97
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,pch,-13.6,3.5,55
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,lig,31.6,14.2,71
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,hin,33.2,44.8,41
-temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,vol,47.9,15.9,80
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,ex,0.8,-14.6,72
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,ch,85.4,4.2,98
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,ann,149.0,2.4,100
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,whi,27.9,12.3,58
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,fra,52.1,12.5,70
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,pex,104.2,3.5,97
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,pch,71.3,8.8,96
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,lig,18.4,14.2,26
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,hin,29.6,22.3,22
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,mir,4.7,14.7,42
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),s,vol,25.8,10.7,56
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,ex,1.2,-9.2,53
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,ch,3.2,5.6,9
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,ann,43.5,-1.2,83
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,whi,33.4,15.7,62
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,fra,15.9,13.1,9
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,pex,72.3,-2.1,97
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,pch,-13.6,3.2,55
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,lig,31.6,14.5,69
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,hin,33.2,39.8,22
+temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),h,vol,47.9,16.5,78
 temple_nerf,0.4,22,2026-01-03 01:11,Diminishing returns on stacked temple rooms (0.4.0c Hotfix 13),all,players,-22.3,-25.5,
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,ex,-0.3,-3.5,25
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,ch,0.3,-0.5,13
@@ -163,76 +163,76 @@ poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,pch,-8.5,3.5,71
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,lig,-6.4,1.2,43
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,hin,-5.2,7.5,81
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,mir,4.3,3.7,5
-poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,vol,-19.9,-9.6,76
+poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,s,vol,-19.9,-9.5,76
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,ex,8.4,-1.6,49
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,ch,14.2,1.5,52
-poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,ann,-8.0,4.7,54
+poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,ann,-8.0,4.3,54
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,whi,4.1,6.4,9
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,fra,-6.9,2.7,46
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,pex,110.6,-1.5,100
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,pch,49.1,4.7,84
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,lig,7.2,0.0,24
-poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,vol,-27.2,-20.0,34
+poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,h,vol,-27.2,-20.0,36
 poe328,0.4,84,2026-03-06 19:00,Path of Exile 1: 3.28 Mirage,all,players,-23.6,-17.3,
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ex,-34.9,-32.6,15
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ch,97.3,7.1,90
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ann,134.4,12.1,90
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,whi,-2.9,15.4,58
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,fra,-63.3,21.4,95
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,pex,47.8,7.3,86
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,pch,126.7,27.1,100
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,lig,67.7,19.1,97
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,hin,72.3,54.0,28
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,mir,331.4,40.5,100
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,vol,533.4,31.9,100
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,ex,-30.9,-19.3,72
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,ch,14.5,13.9,7
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,ann,89.1,15.1,92
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,whi,-44.5,10.5,100
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,pex,22.1,10.7,39
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,lig,41.8,31.1,25
-ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,vol,388.7,44.5,96
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,ex,-12.9,-27.0,44
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,ch,65.2,5.5,86
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,ann,10.7,8.7,7
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,whi,39.6,16.1,71
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,fra,-45.4,19.8,90
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,pex,-2.4,4.3,21
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,pch,4.6,22.6,35
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,lig,33.1,21.1,38
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,hin,76.8,43.0,58
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,mir,37.4,36.8,3
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,vol,81.8,23.0,79
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,ex,-14.8,-16.1,5
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,ch,75.1,7.4,100
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,ann,45.9,4.9,73
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,whi,18.7,11.8,25
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,fra,-34.7,13.1,95
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,pex,2.0,5.1,21
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,pch,4.4,13.2,19
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,lig,40.4,27.8,29
-lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,vol,78.4,34.9,73
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ex,-34.9,-31.9,19
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ch,97.3,8.5,89
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,ann,134.4,11.7,91
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,whi,-2.9,15.5,60
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,fra,-63.3,22.1,96
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,pex,47.8,6.9,86
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,pch,126.7,24.7,100
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,lig,67.7,20.5,97
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,hin,72.3,52.2,30
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,mir,331.4,39.2,100
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),s,vol,533.4,32.7,100
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,ex,-30.9,-20.1,72
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,ch,14.5,13.8,7
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,ann,89.1,14.4,95
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,whi,-44.5,9.4,100
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,pex,22.1,9.5,41
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,lig,41.8,29.9,27
+ritual05,0.5,4,2026-06-02 07:52,Ritual reroll cost reduction capped at 90% (0.5.0b Hotfix 11),h,vol,388.7,44.9,96
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,ex,-12.9,-25.8,44
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,ch,65.2,6.4,87
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,ann,10.7,8.2,8
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,whi,39.6,16.9,67
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,fra,-45.4,22.1,90
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,pex,-2.4,4.7,25
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,pch,4.6,24.7,39
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,lig,33.1,22.4,37
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,hin,76.8,41.1,65
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,mir,37.4,37.3,1
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),s,vol,81.8,23.4,80
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,ex,-14.8,-17.8,12
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,ch,75.1,6.4,100
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,ann,45.9,3.5,76
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,whi,18.7,12.2,23
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,fra,-34.7,13.3,95
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,pex,2.0,5.5,24
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,pch,4.4,6.9,7
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,lig,40.4,28.8,33
+lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),h,vol,78.4,35.1,74
 lock,0.5,8,2026-06-06 00:39,Hinekora's Lock bug fixed (0.5.1 Hotfix 4),all,players,-21.8,-28.9,
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,ex,-20.3,-21.7,3
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,ex,-20.3,-20.4,1
 p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,ch,-3.3,5.0,37
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,ann,-6.0,7.6,50
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,whi,2.9,15.2,49
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,fra,346.3,16.1,100
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,pex,-17.7,5.3,69
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,pch,-18.7,15.1,75
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,lig,7.0,20.0,53
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,hin,5.9,40.6,80
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,mir,15.3,32.5,31
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,vol,45.3,22.1,48
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,ex,-10.8,-14.6,20
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,ch,28.1,8.1,71
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,ann,0.7,5.4,11
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,whi,10.5,12.2,6
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,fra,57.0,9.7,85
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,pex,-12.9,8.5,72
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,pch,-10.3,5.4,45
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,lig,4.7,33.7,80
-p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,vol,50.5,32.1,43
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,ann,-6.0,7.2,51
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,whi,2.9,15.5,49
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,fra,346.3,18.0,100
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,pex,-17.7,5.2,70
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,pch,-18.7,15.5,76
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,lig,7.0,20.7,58
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,hin,5.9,36.9,76
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,mir,15.3,32.8,34
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,s,vol,45.3,23.1,47
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,ex,-10.8,-15.9,23
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,ch,28.1,6.8,75
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,ann,0.7,4.1,9
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,whi,10.5,12.6,9
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,fra,57.0,10.0,85
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,pex,-12.9,8.3,72
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,pch,-10.3,3.5,43
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,lig,4.7,32.8,79
+p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,h,vol,50.5,32.9,40
 p052,0.5,13,2026-06-11 22:28,Patch 0.5.2: endgame rewards adjusted,all,players,-21.0,-28.3,
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,s,ex,-3.8,-3.2,12
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,s,ch,-10.4,0.7,83
@@ -246,7 +246,7 @@ poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,s,hin
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,s,mir,3.5,2.5,14
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,s,vol,-28.2,-7.4,95
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,h,ex,11.0,-3.2,82
-poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,h,ch,25.4,-0.4,80
+poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,h,ch,25.4,-0.3,80
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,h,ann,21.5,-1.9,81
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,h,whi,-3.4,0.1,21
 poe329,0.5,56,2026-07-24 20:00,Path of Exile 1: 3.29 Curse of the Allflame,h,fra,24.5,-2.5,87
@@ -259,13 +259,13 @@ trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,ch,84.5,9.3,85
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,ann,203.4,12.6,91
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,whi,175.0,15.7,94
-trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,fra,84.7,18.8,80
+trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,fra,84.7,19.7,80
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,pex,47.5,6.9,88
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,pch,70.9,24.7,61
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,lig,139.8,20.5,100
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,hin,288.5,66.8,100
-trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,vol,26550.5,33.4,100
-trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,ex,-39.5,-17.8,98
+trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),s,vol,26550.5,35.9,100
+trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,ex,-39.5,-18.2,98
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,ch,54.0,15.1,78
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,lig,60.5,34.5,64
 trial,0.5.5,3,2026-09-07 00:45,Trial of Chaos late-join bug fixed (0.5.5 Hotfix 7),h,vol,562.2,51.6,100
@@ -279,7 +279,7 @@ reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,pch,-17.2,0.
 reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,lig,2.5,-6.4,53
 reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,hin,4.4,-0.4,58
 reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,mir,0.3,0.4,2
-reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,vol,-10.8,-7.8,18
+reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,s,vol,-10.8,-8.1,17
 reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,ex,-5.7,-3.5,24
 reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,ch,-17.5,-1.5,82
 reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,ann,-11.0,-5.0,34
@@ -292,7 +292,7 @@ reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,h,vol,-27.2,-1
 reveal,0.5.5,63,2026-11-06 20:30,ExileCon: 1.0 and 3.30 presented,all,players,4.0,-18.7,
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,ex,12.7,-0.3,82
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,ch,-2.8,-0.2,27
-poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,ann,-1.7,-3.7,25
+poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,ann,-1.7,-3.7,26
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,whi,5.3,-0.1,50
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,fra,-5.4,-3.4,10
 poe330,0.5.5,70,2026-11-13 20:00,Path of Exile 1: 3.30 Covens of Umbra,s,pex,1.7,-2.3,52

@@ -30,17 +30,23 @@ time_utc,league,day,title,item,change_pct,usual_change_pct,bigger_than_pct_of_si
 2020-12-04 20:00,3.12,77,December events: Mayhem starts,msh,3.9,0.6,47
 2020-12-04 20:00,3.12,77,December events: Mayhem starts,hou,7.3,1.9,55
 2020-12-04 20:00,3.12,77,December events: Mayhem starts,mir,3.8,2.7,13
+2021-03-10 21:00,3.13,54,GGG announces cuts to Harvest crafting,div,-0.5,1.8,47
+2021-03-10 21:00,3.13,54,GGG announces cuts to Harvest crafting,ex,0.2,1.2,19
+2021-03-10 21:00,3.13,54,GGG announces cuts to Harvest crafting,ann,0.0,2.5,36
+2021-03-10 21:00,3.13,54,GGG announces cuts to Harvest crafting,msh,9.7,2.8,58
+2021-03-10 21:00,3.13,54,GGG announces cuts to Harvest crafting,hou,6.3,3.0,44
+2021-03-10 21:00,3.13,54,GGG announces cuts to Harvest crafting,mir,9.2,5.2,32
 2021-04-20 09:00,3.14,4,"Ultimatum reward bug capped, 20 accounts banned",div,132.5,49.4,95
 2021-04-20 09:00,3.14,4,"Ultimatum reward bug capped, 20 accounts banned",ex,51.1,32.8,45
 2021-04-20 09:00,3.14,4,"Ultimatum reward bug capped, 20 accounts banned",ann,88.8,53.4,45
 2021-04-20 09:00,3.14,4,"Ultimatum reward bug capped, 20 accounts banned",hou,-14.5,62.7,84
 2021-04-20 09:00,3.14,4,"Ultimatum reward bug capped, 20 accounts banned",mir,158.0,66.0,71
 2021-12-03 19:00,3.16,42,December events: Endless Delve starts,div,26.5,0.9,98
-2021-12-03 19:00,3.16,42,December events: Endless Delve starts,ex,2.8,1.9,11
-2021-12-03 19:00,3.16,42,December events: Endless Delve starts,ann,5.2,2.8,24
-2021-12-03 19:00,3.16,42,December events: Endless Delve starts,msh,16.3,6.7,59
-2021-12-03 19:00,3.16,42,December events: Endless Delve starts,hou,19.4,6.5,54
-2021-12-03 19:00,3.16,42,December events: Endless Delve starts,mir,16.8,7.6,55
+2021-12-03 19:00,3.16,42,December events: Endless Delve starts,ex,2.8,1.8,13
+2021-12-03 19:00,3.16,42,December events: Endless Delve starts,ann,5.2,2.7,27
+2021-12-03 19:00,3.16,42,December events: Endless Delve starts,msh,16.3,6.6,58
+2021-12-03 19:00,3.16,42,December events: Endless Delve starts,hou,19.4,6.5,55
+2021-12-03 19:00,3.16,42,December events: Endless Delve starts,mir,16.8,7.6,54
 2022-08-21 23:00,3.19,2,GGG confirms a large loot bonus was removed,div,45.6,70.5,47
 2022-08-21 23:00,3.19,2,GGG confirms a large loot bonus was removed,ex,-17.0,52.9,90
 2022-08-21 23:00,3.19,2,GGG confirms a large loot bonus was removed,ann,93.9,87.7,14

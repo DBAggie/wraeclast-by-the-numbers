@@ -12395,6 +12395,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,exalted,0.00652514,153.253,198947,1173.8,1
 3.30,softcore,2026-12-26,43,exalted,0.00597902,167.251,206853,1167.7,1
 3.30,softcore,2026-12-27,44,exalted,0.00538786,185.603,197753,1007.7,1
+3.30,softcore,2026-12-28,45,exalted,0.00553975,180.514,171535,875.2,1
+3.30,softcore,2026-12-29,46,exalted,0.00531123,188.28,188534,953.8,1
 3.30,softcore,2026-11-14,1,mirror,144,0.00694444,4,576.0,1
 3.30,softcore,2026-11-15,2,mirror,179.178,0.00558104,101,18097.0,1
 3.30,softcore,2026-11-16,3,mirror,263.582,0.00379389,165,43491.0,1
@@ -12439,6 +12441,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,mirror,1291.48,0.000774307,247,318995.0,1
 3.30,softcore,2026-12-26,43,mirror,1294.29,0.000772625,194,251092.0,1
 3.30,softcore,2026-12-27,44,mirror,1290.34,0.000774988,234,301940.0,1
+3.30,softcore,2026-12-28,45,mirror,1319.54,0.000757837,204,269187.0,1
+3.30,softcore,2026-12-29,46,mirror,1296.7,0.000771187,178,230813.0,1
 3.30,softcore,2026-11-14,1,mirror_shard,13.0392,0.0766917,51,665.0,1
 3.30,softcore,2026-11-15,2,mirror_shard,19.9187,0.0502041,610,12150.4,1
 3.30,softcore,2026-11-16,3,mirror_shard,23.9679,0.0417224,1248,29912.0,1
@@ -12483,6 +12487,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,mirror_shard,66.2915,0.0150849,221,14650.4,1
 3.30,softcore,2026-12-26,43,mirror_shard,65.5714,0.0152505,252,16524.0,1
 3.30,softcore,2026-12-27,44,mirror_shard,65.8819,0.0151787,254,16734.0,1
+3.30,softcore,2026-12-28,45,mirror_shard,65.0749,0.0153669,307,19978.0,1
+3.30,softcore,2026-12-29,46,mirror_shard,64.1667,0.0155844,378,24255.0,1
 3.30,softcore,2026-11-14,1,fracturing,1.57744,0.633938,1245,1963.9,1
 3.30,softcore,2026-11-15,2,fracturing,3.21201,0.311332,4412,14171.4,1
 3.30,softcore,2026-11-16,3,fracturing,4.93011,0.202835,7047,34742.5,1
@@ -12527,6 +12533,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,fracturing,7.40144,0.135109,1316,9740.3,1
 3.30,softcore,2026-12-26,43,fracturing,8.2635,0.121014,1541,12734.1,1
 3.30,softcore,2026-12-27,44,fracturing,8.56911,0.116698,1412,12099.6,1
+3.30,softcore,2026-12-28,45,fracturing,8.50909,0.117521,1199,10202.4,1
+3.30,softcore,2026-12-29,46,fracturing,8.45652,0.118252,1409,11915.2,1
 3.30,softcore,2026-11-14,1,hinekora,22.9109,0.0436474,101,2314.0,1
 3.30,softcore,2026-11-15,2,hinekora,34.9278,0.0286305,458,15996.9,1
 3.30,softcore,2026-11-16,3,hinekora,43.1568,0.0231713,904,39013.7,1
@@ -12571,6 +12579,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,hinekora,231.5,0.00431965,246,56949.0,1
 3.30,softcore,2026-12-26,43,hinekora,239.6,0.00417362,340,81464.0,1
 3.30,softcore,2026-12-27,44,hinekora,249.518,0.00400772,272,67869.0,1
+3.30,softcore,2026-12-28,45,hinekora,238.381,0.00419496,223,53159.0,1
+3.30,softcore,2026-12-29,46,hinekora,248.531,0.00402365,262,65115.0,1
 3.30,softcore,2026-11-13,0,annulment,0.0417747,23.9379,40,1.7,0
 3.30,softcore,2026-11-14,1,annulment,0.0352286,28.3861,59310,2089.4,1
 3.30,softcore,2026-11-15,2,annulment,0.04615,21.6685,211727,9771.2,1
@@ -12616,6 +12626,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,annulment,0.0384373,26.0164,47455,1824.0,1
 3.30,softcore,2026-12-26,43,annulment,0.0443354,22.5554,51570,2286.4,1
 3.30,softcore,2026-12-27,44,annulment,0.0425531,23.5,48835,2078.1,1
+3.30,softcore,2026-12-28,45,annulment,0.0384136,26.0324,46068,1769.6,1
+3.30,softcore,2026-12-29,46,annulment,0.0340198,29.3947,50622,1722.1,1
 3.30,softcore,2026-11-13,0,chaos,0.0334197,29.9224,14273,477.0,1
 3.30,softcore,2026-11-14,1,chaos,0.0104308,95.8697,21175865,222079.5,1
 3.30,softcore,2026-11-15,2,chaos,0.00787098,127.049,93039896,733701.6,1
@@ -12661,6 +12673,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,chaos,0.00468409,213.488,13963167,65529.2,1
 3.30,softcore,2026-12-26,43,chaos,0.00477454,209.444,14441958,69022.8,1
 3.30,softcore,2026-12-27,44,chaos,0.0049257,203.017,14394255,70959.5,1
+3.30,softcore,2026-12-28,45,chaos,0.00506438,197.458,12232141,62023.3,1
+3.30,softcore,2026-12-29,46,chaos,0.00499449,200.22,12185782,60909.3,1
 3.30,softcore,2026-11-14,1,valdo,0.326461,3.06315,4243,1385.2,1
 3.30,softcore,2026-11-15,2,valdo,0.411017,2.43299,30923,12709.9,1
 3.30,softcore,2026-11-16,3,valdo,0.584794,1.71,67389,39408.7,1
@@ -12705,6 +12719,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,valdo,0.876543,1.14085,27339,23963.8,1
 3.30,softcore,2026-12-26,43,valdo,0.918606,1.08861,28751,26410.8,1
 3.30,softcore,2026-12-27,44,valdo,0.901631,1.1091,30481,27482.6,1
+3.30,softcore,2026-12-28,45,valdo,0.919823,1.08717,19213,17672.6,1
+3.30,softcore,2026-12-29,46,valdo,0.94812,1.05472,23410,22195.5,1
 3.30,softcore,2026-11-14,1,house,24.025,0.0416233,40,961.0,1
 3.30,softcore,2026-11-15,2,house,34.8964,0.0286563,415,14482.0,1
 3.30,softcore,2026-11-16,3,house,53.7201,0.018615,1104,59307.0,1
@@ -12749,6 +12765,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,house,253.544,0.00394409,1470,372710.0,1
 3.30,softcore,2026-12-26,43,house,272.471,0.00367011,1488,405437.0,1
 3.30,softcore,2026-12-27,44,house,287.813,0.00347448,1579,454456.0,1
+3.30,softcore,2026-12-28,45,house,284.143,0.00351935,1433,407177.0,1
+3.30,softcore,2026-12-29,46,house,278.388,0.00359211,1217,338798.0,1
 3.30,softcore,2026-11-14,1,apothecary,23.8593,0.0419124,199,4748.0,1
 3.30,softcore,2026-11-15,2,apothecary,32.0133,0.031237,1416,45330.8,1
 3.30,softcore,2026-11-16,3,apothecary,35.5435,0.0281345,3089,109794.0,1
@@ -12793,6 +12811,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,softcore,2026-12-25,42,apothecary,41.454,0.0241231,1036,42946.4,1
 3.30,softcore,2026-12-26,43,apothecary,41.9802,0.0238207,657,27581.0,1
 3.30,softcore,2026-12-27,44,apothecary,43.9047,0.0227766,934,41007.0,1
+3.30,softcore,2026-12-28,45,apothecary,42.4823,0.0235392,767,32583.9,1
+3.30,softcore,2026-12-29,46,apothecary,45.4247,0.0220144,698,31706.5,1
 3.30,hardcore,2026-11-14,1,exalted,,,1131,17.6,0
 3.30,hardcore,2026-11-15,2,exalted,,,3449,39.8,0
 3.30,hardcore,2026-11-16,3,exalted,,,4622,42.0,0
@@ -12837,6 +12857,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-25,42,exalted,0.0151515,66,267,4.0,0
 3.30,hardcore,2026-12-26,43,exalted,0.0151515,66,407,6.2,0
 3.30,hardcore,2026-12-27,44,exalted,,,72,1.1,0
+3.30,hardcore,2026-12-28,45,exalted,,,231,4.0,0
+3.30,hardcore,2026-12-29,46,exalted,,,421,6.6,0
 3.30,hardcore,2026-11-15,2,mirror,80,0.0125,1,80.0,0
 3.30,hardcore,2026-11-19,6,mirror,150,0.00666667,1,150.0,0
 3.30,hardcore,2026-11-20,7,mirror,180,0.00555556,1,180.0,0
@@ -12891,6 +12913,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-22,39,mirror_shard,20,0.05,2,40.0,0
 3.30,hardcore,2026-12-23,40,mirror_shard,17,0.0588235,1,17.0,0
 3.30,hardcore,2026-12-26,43,mirror_shard,17,0.0588235,3,51.0,1
+3.30,hardcore,2026-12-28,45,mirror_shard,17,0.0588235,1,17.0,0
+3.30,hardcore,2026-12-29,46,mirror_shard,17,0.0588235,2,34.0,0
 3.30,hardcore,2026-11-15,2,fracturing,3.46667,0.288462,15,52.0,1
 3.30,hardcore,2026-11-16,3,fracturing,4.25,0.235294,20,85.0,1
 3.30,hardcore,2026-11-17,4,fracturing,4.3871,0.227941,31,136.0,1
@@ -12934,6 +12958,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-25,42,fracturing,14,0.0714286,3,42.0,1
 3.30,hardcore,2026-12-26,43,fracturing,14.2308,0.0702703,13,185.0,1
 3.30,hardcore,2026-12-27,44,fracturing,16,0.0625,1,16.0,0
+3.30,hardcore,2026-12-28,45,fracturing,18.3333,0.0545455,3,55.0,1
+3.30,hardcore,2026-12-29,46,fracturing,13.5714,0.0736842,7,95.0,1
 3.30,hardcore,2026-11-15,2,hinekora,0.325492,3.07227,1,0.3,0
 3.30,hardcore,2026-11-16,3,hinekora,15,0.0666667,1,15.0,0
 3.30,hardcore,2026-11-17,4,hinekora,26.5,0.0377358,4,106.0,1
@@ -12965,6 +12991,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-23,40,hinekora,170,0.00588235,1,170.0,0
 3.30,hardcore,2026-12-24,41,hinekora,200,0.005,1,200.0,0
 3.30,hardcore,2026-12-27,44,hinekora,193.333,0.00517241,3,580.0,1
+3.30,hardcore,2026-12-28,45,hinekora,180,0.00555556,1,180.0,0
+3.30,hardcore,2026-12-29,46,hinekora,180,0.00555556,2,360.0,0
 3.30,hardcore,2026-11-14,1,annulment,0.0644469,15.5167,160,10.3,0
 3.30,hardcore,2026-11-15,2,annulment,0.0898106,11.1345,548,49.2,1
 3.30,hardcore,2026-11-16,3,annulment,0.0982247,10.1807,946,92.9,1
@@ -13009,6 +13037,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-25,42,annulment,0.167232,5.97971,89,14.9,0
 3.30,hardcore,2026-12-26,43,annulment,0.126673,7.89433,86,10.9,0
 3.30,hardcore,2026-12-27,44,annulment,0.132609,7.54096,103,13.7,0
+3.30,hardcore,2026-12-28,45,annulment,0.0994703,10.0533,75,7.5,0
+3.30,hardcore,2026-12-29,46,annulment,0.124604,8.0254,136,16.9,0
 3.30,hardcore,2026-11-14,1,chaos,0.0149876,66.7216,31159,467.0,1
 3.30,hardcore,2026-11-15,2,chaos,0.0108497,92.1682,130418,1415.0,1
 3.30,hardcore,2026-11-16,3,chaos,0.00937712,106.643,212112,1989.0,1
@@ -13053,6 +13083,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-25,42,chaos,0.00713776,140.1,21442,153.0,1
 3.30,hardcore,2026-12-26,43,chaos,0.00714542,139.95,25225,180.2,1
 3.30,hardcore,2026-12-27,44,chaos,0.0072307,138.299,37894,274.0,1
+3.30,hardcore,2026-12-28,45,chaos,0.00773085,129.352,27940,216.0,1
+3.30,hardcore,2026-12-29,46,chaos,0.00843267,118.586,29528,249.0,1
 3.30,hardcore,2026-11-15,2,valdo,0.271243,3.68673,1,0.3,0
 3.30,hardcore,2026-11-16,3,valdo,0.522135,1.91521,22,11.5,0
 3.30,hardcore,2026-11-17,4,valdo,0.384662,2.59968,13,5.0,0
@@ -13096,6 +13128,8 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-25,42,valdo,1.07066,0.934,3,3.2,0
 3.30,hardcore,2026-12-26,43,valdo,1.00312,0.996887,69,69.2,1
 3.30,hardcore,2026-12-27,44,valdo,1.0094,0.990687,9,9.1,0
+3.30,hardcore,2026-12-28,45,valdo,1.07887,0.926892,16,17.3,0
+3.30,hardcore,2026-12-29,46,valdo,0.993864,1.00617,59,58.6,1
 3.30,hardcore,2026-11-17,4,house,18,0.0555556,3,54.0,1
 3.30,hardcore,2026-11-21,8,house,22,0.0454545,1,22.0,0
 3.30,hardcore,2026-11-22,9,house,25.5,0.0392157,4,102.0,1
@@ -13150,6 +13184,7 @@ league,mode,date_utc,day,currency,price_in_divines,per_divine,units_traded,value
 3.30,hardcore,2026-12-23,40,apothecary,115,0.00869565,1,115.0,0
 3.30,hardcore,2026-12-24,41,apothecary,115,0.00869565,2,230.0,0
 3.30,hardcore,2026-12-26,43,apothecary,125,0.008,2,250.0,0
+3.30,hardcore,2026-12-29,46,apothecary,117.5,0.00851064,4,470.0,1
 Ancestors,softcore,2026-06-26,1,exalted,0.0689655,14.5,22409,166.1,1
 Ancestors,softcore,2026-06-27,2,exalted,0.0306306,32.6471,77519,474.4,1
 Ancestors,softcore,2026-06-28,3,exalted,0.0145228,68.8571,121613,728.3,1

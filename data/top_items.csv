@@ -1,34 +1,34 @@
 league,mode,rank,item,kind,value_in_divines,share,game_path
-0.1,softcore,1,Currency Ritual Boss Fragment,maps,3596962,11.31,MapFragments/CurrencyRitualBossFragment
-0.1,softcore,2,Currency Add Skill Gem Socket5,other,2296483,7.22,Currency/CurrencyAddSkillGemSocket5
-0.1,softcore,3,Currency Add Skill Gem Socket4,other,1683062,5.29,Currency/CurrencyAddSkillGemSocket4
-0.1,softcore,4,Currency Breach Fragment,maps,1354687,4.26,MapFragments/CurrencyBreachFragment
-0.1,softcore,5,Pinnacle Key2,maps,1013296,3.19,Pinnacle/PinnacleKey2
-0.1,softcore,6,Currency Affliction Fragment,maps,976727,3.07,MapFragments/CurrencyAfflictionFragment
-0.1,softcore,7,Soul Core Light,runes,676463,2.13,SoulCores/SoulCoreLight
-0.1,softcore,8,Omen On Chaos Lowest Level Mod,omens,642552,2.02,Currency/OmenOnChaosLowestLevelMod
-0.1,softcore,9,Currency Duplicate,mirror,526991,1.66,Currency/CurrencyDuplicate
-0.1,softcore,10,Currency Gem Quality,other,426155,1.34,Currency/CurrencyGemQuality
-0.1,softcore,11,Currency Upgrade Randomly,other,387496,1.22,Currency/CurrencyUpgradeRandomly
-0.1,softcore,12,Pinnacle Key1,maps,352691,1.11,Pinnacle/PinnacleKey1
-0.1,softcore,13,Currency Affliction Shard,crafting,334119,1.05,Currency/CurrencyAfflictionShard
-0.1,softcore,14,Pinnacle Key3,maps,330522,1.04,Pinnacle/PinnacleKey3
-0.1,softcore,15,Omen On Vaal Remove Do Nothing Outcome,omens,325069,1.02,Currency/OmenOnVaalRemoveDoNothingOutcome
-0.1,hardcore,1,Currency Add Skill Gem Socket4,other,2841,8.35,Currency/CurrencyAddSkillGemSocket4
-0.1,hardcore,2,Currency Add Skill Gem Socket5,other,1641,4.82,Currency/CurrencyAddSkillGemSocket5
-0.1,hardcore,3,Currency Gem Quality,other,1342,3.94,Currency/CurrencyGemQuality
-0.1,hardcore,4,Currency Armour Quality,other,996,2.92,Currency/CurrencyArmourQuality
-0.1,hardcore,5,Currency Corrupt,other,933,2.74,Currency/CurrencyCorrupt
-0.1,hardcore,6,Currency Upgrade Randomly,other,886,2.60,Currency/CurrencyUpgradeRandomly
-0.1,hardcore,7,Currency Upgrade To Rare,other,743,2.18,Currency/CurrencyUpgradeToRare
-0.1,hardcore,8,Currency Upgrade Magic To Rare,other,698,2.05,Currency/CurrencyUpgradeMagicToRare
-0.1,hardcore,9,Currency Ritual Boss Fragment,maps,533,1.57,MapFragments/CurrencyRitualBossFragment
-0.1,hardcore,10,Currency Breach Fragment,maps,469,1.38,MapFragments/CurrencyBreachFragment
-0.1,hardcore,11,Currency Add Skill Gem Socket3,other,393,1.15,Currency/CurrencyAddSkillGemSocket3
-0.1,hardcore,12,Omen On Low Life Fully Heal,omens,381,1.12,Currency/OmenOnLowLifeFullyHeal
-0.1,hardcore,13,Soul Core Chaos,runes,331,0.97,SoulCores/SoulCoreChaos
-0.1,hardcore,14,Soul Core Enlighten,runes,300,0.88,SoulCores/SoulCoreEnlighten
-0.1,hardcore,15,Omen On Vaal Remove Do Nothing Outcome,omens,229,0.67,Currency/OmenOnVaalRemoveDoNothingOutcome
+0.1,softcore,1,Currency Ritual Boss Fragment,maps,3631232,11.32,MapFragments/CurrencyRitualBossFragment
+0.1,softcore,2,Currency Add Skill Gem Socket5,other,2314721,7.22,Currency/CurrencyAddSkillGemSocket5
+0.1,softcore,3,Currency Add Skill Gem Socket4,other,1693274,5.28,Currency/CurrencyAddSkillGemSocket4
+0.1,softcore,4,Currency Breach Fragment,maps,1367540,4.26,MapFragments/CurrencyBreachFragment
+0.1,softcore,5,Pinnacle Key2,maps,1024445,3.19,Pinnacle/PinnacleKey2
+0.1,softcore,6,Currency Affliction Fragment,maps,986083,3.07,MapFragments/CurrencyAfflictionFragment
+0.1,softcore,7,Soul Core Light,runes,683480,2.13,SoulCores/SoulCoreLight
+0.1,softcore,8,Omen On Chaos Lowest Level Mod,omens,649216,2.02,Currency/OmenOnChaosLowestLevelMod
+0.1,softcore,9,Currency Duplicate,mirror,531897,1.66,Currency/CurrencyDuplicate
+0.1,softcore,10,Currency Gem Quality,other,428674,1.34,Currency/CurrencyGemQuality
+0.1,softcore,11,Currency Upgrade Randomly,other,391144,1.22,Currency/CurrencyUpgradeRandomly
+0.1,softcore,12,Pinnacle Key1,maps,356700,1.11,Pinnacle/PinnacleKey1
+0.1,softcore,13,Currency Affliction Shard,crafting,337587,1.05,Currency/CurrencyAfflictionShard
+0.1,softcore,14,Pinnacle Key3,maps,334504,1.04,Pinnacle/PinnacleKey3
+0.1,softcore,15,Omen On Vaal Remove Do Nothing Outcome,omens,328004,1.02,Currency/OmenOnVaalRemoveDoNothingOutcome
+0.1,hardcore,1,Currency Add Skill Gem Socket4,other,2876,8.36,Currency/CurrencyAddSkillGemSocket4
+0.1,hardcore,2,Currency Add Skill Gem Socket5,other,1655,4.81,Currency/CurrencyAddSkillGemSocket5
+0.1,hardcore,3,Currency Gem Quality,other,1356,3.94,Currency/CurrencyGemQuality
+0.1,hardcore,4,Currency Armour Quality,other,1006,2.93,Currency/CurrencyArmourQuality
+0.1,hardcore,5,Currency Corrupt,other,940,2.73,Currency/CurrencyCorrupt
+0.1,hardcore,6,Currency Upgrade Randomly,other,901,2.62,Currency/CurrencyUpgradeRandomly
+0.1,hardcore,7,Currency Upgrade To Rare,other,750,2.18,Currency/CurrencyUpgradeToRare
+0.1,hardcore,8,Currency Upgrade Magic To Rare,other,706,2.05,Currency/CurrencyUpgradeMagicToRare
+0.1,hardcore,9,Currency Ritual Boss Fragment,maps,533,1.55,MapFragments/CurrencyRitualBossFragment
+0.1,hardcore,10,Currency Breach Fragment,maps,470,1.37,MapFragments/CurrencyBreachFragment
+0.1,hardcore,11,Currency Add Skill Gem Socket3,other,397,1.15,Currency/CurrencyAddSkillGemSocket3
+0.1,hardcore,12,Omen On Low Life Fully Heal,omens,386,1.12,Currency/OmenOnLowLifeFullyHeal
+0.1,hardcore,13,Soul Core Chaos,runes,334,0.97,SoulCores/SoulCoreChaos
+0.1,hardcore,14,Soul Core Enlighten,runes,302,0.88,SoulCores/SoulCoreEnlighten
+0.1,hardcore,15,Omen On Vaal Remove Do Nothing Outcome,omens,233,0.68,Currency/OmenOnVaalRemoveDoNothingOutcome
 0.2,softcore,1,Omen On Chaos Lowest Level Mod,omens,4589093,12.70,Currency/OmenOnChaosLowestLevelMod
 0.2,softcore,2,Currency Add Skill Gem Socket5,other,2042966,5.66,Currency/CurrencyAddSkillGemSocket5
 0.2,softcore,3,Currency Ritual Boss Fragment,maps,1212458,3.36,MapFragments/CurrencyRitualBossFragment
@@ -179,33 +179,33 @@ league,mode,rank,item,kind,value_in_divines,share,game_path
 0.5.5,hardcore,13,Omen On Chaos Prefix,omens,43143,1.72,Currency/OmenOnChaosPrefix
 0.5.5,hardcore,14,Abyssal Bench Ticket Armour High,other,35595,1.42,Currency/AbyssalBenchTicketArmourHigh
 0.5.5,hardcore,15,Support Gem Atziris Communion,gems,34557,1.38,Gem/SupportGemAtzirisCommunion
-1.0,softcore,1,Omen On Annul Remove Abyss Mod,omens,14891047,5.14,Currency/OmenOnAnnulRemoveAbyssMod
-1.0,softcore,2,Currency Duplicate,mirror,13667703,4.71,Currency/CurrencyDuplicate
-1.0,softcore,3,Omen On Chaos Lowest Level Mod,omens,12684432,4.38,Currency/OmenOnChaosLowestLevelMod
-1.0,softcore,4,Currency Hinekoras Lock,mirror,10845492,3.74,Currency/CurrencyHinekorasLock
-1.0,softcore,5,Omen On Abyss Reroll Options,omens,7738206,2.67,Currency/OmenOnAbyssRerollOptions
-1.0,softcore,6,Currency Add Mod To Rare3,other,6301145,2.17,Currency/CurrencyAddModToRare3
-1.0,softcore,7,Currency Remove Mod,other,6049096,2.09,Currency/CurrencyRemoveMod
-1.0,softcore,8,Support Gem Atziris Communion,gems,5950389,2.05,Gem/SupportGemAtzirisCommunion
-1.0,softcore,9,Support Gem Voranas Siege,gems,5739355,1.98,Gem/SupportGemVoranasSiege
-1.0,softcore,10,Rune Warping Olroths Legacy,runes,5290300,1.82,SoulCores/RuneWarpingOlrothsLegacy
-1.0,softcore,11,Support Gem Atalui Bloodletting,gems,4930093,1.70,Gems/SupportGemAtaluiBloodletting
-1.0,softcore,12,Currency Reroll Rare3,other,4894213,1.69,Currency/CurrencyRerollRare3
-1.0,softcore,13,Abyssal Bench Ticket Weapon High,other,4657180,1.61,Currency/AbyssalBenchTicketWeaponHigh
-1.0,softcore,14,Currency Add Skill Gem Socket5,other,3605010,1.24,Currency/CurrencyAddSkillGemSocket5
-1.0,softcore,15,Omen On Chaos Prefix,omens,3115964,1.07,Currency/OmenOnChaosPrefix
-1.0,hardcore,1,Omen On Abyss Reroll Options,omens,54760,6.43,Currency/OmenOnAbyssRerollOptions
-1.0,hardcore,2,Omen On Annul Remove Abyss Mod,omens,47043,5.53,Currency/OmenOnAnnulRemoveAbyssMod
-1.0,hardcore,3,Currency Add Skill Gem Socket5,other,31108,3.65,Currency/CurrencyAddSkillGemSocket5
-1.0,hardcore,4,Omen On Chaos Lowest Level Mod,omens,24728,2.90,Currency/OmenOnChaosLowestLevelMod
-1.0,hardcore,5,Currency Add Mod To Rare3,other,20155,2.37,Currency/CurrencyAddModToRare3
-1.0,hardcore,6,Abyssal Bench Ticket Weapon High,other,16986,2.00,Currency/AbyssalBenchTicketWeaponHigh
-1.0,hardcore,7,Rune Warping Olroths Legacy,runes,16381,1.92,SoulCores/RuneWarpingOlrothsLegacy
-1.0,hardcore,8,Currency Remove Mod,other,13128,1.54,Currency/CurrencyRemoveMod
-1.0,hardcore,9,Support Gem Voranas Siege,gems,13030,1.53,Gem/SupportGemVoranasSiege
-1.0,hardcore,10,Abyssal Bench Ticket Armour High,other,12576,1.48,Currency/AbyssalBenchTicketArmourHigh
-1.0,hardcore,11,Currency Fracture Rare,other,11335,1.33,Currency/CurrencyFractureRare
-1.0,hardcore,12,Conquerors Reforge Armour,other,10228,1.20,Currency/ConquerorsReforgeArmour
-1.0,hardcore,13,Currency Reroll Rare3,other,9992,1.17,Currency/CurrencyRerollRare3
-1.0,hardcore,14,Support Gem Uul Netols Embrace,gems,8938,1.05,Gem/SupportGemUulNetolsEmbrace
-1.0,hardcore,15,Conquerors Reforge Jewellery,other,8885,1.04,Currency/ConquerorsReforgeJewellery
+1.0,softcore,1,Currency Duplicate,mirror,25339508,5.49,Currency/CurrencyDuplicate
+1.0,softcore,2,Omen On Annul Remove Abyss Mod,omens,24615495,5.33,Currency/OmenOnAnnulRemoveAbyssMod
+1.0,softcore,3,Omen On Chaos Lowest Level Mod,omens,22730912,4.93,Currency/OmenOnChaosLowestLevelMod
+1.0,softcore,4,Currency Hinekoras Lock,mirror,19794662,4.29,Currency/CurrencyHinekorasLock
+1.0,softcore,5,Omen On Abyss Reroll Options,omens,11111090,2.41,Currency/OmenOnAbyssRerollOptions
+1.0,softcore,6,Support Gem Atziris Communion,gems,10200917,2.21,Gem/SupportGemAtzirisCommunion
+1.0,softcore,7,Currency Remove Mod,other,9843613,2.13,Currency/CurrencyRemoveMod
+1.0,softcore,8,Currency Add Mod To Rare3,other,9753404,2.11,Currency/CurrencyAddModToRare3
+1.0,softcore,9,Support Gem Voranas Siege,gems,8767569,1.90,Gem/SupportGemVoranasSiege
+1.0,softcore,10,Rune Warping Olroths Legacy,runes,8642406,1.87,SoulCores/RuneWarpingOlrothsLegacy
+1.0,softcore,11,Currency Reroll Rare3,other,8570134,1.86,Currency/CurrencyRerollRare3
+1.0,softcore,12,Abyssal Bench Ticket Weapon High,other,7286781,1.58,Currency/AbyssalBenchTicketWeaponHigh
+1.0,softcore,13,Support Gem Atalui Bloodletting,gems,6830349,1.48,Gems/SupportGemAtaluiBloodletting
+1.0,softcore,14,Currency Fracture Rare,other,5546871,1.20,Currency/CurrencyFractureRare
+1.0,softcore,15,Omen On Annul Remove Prefixes,omens,5429898,1.18,Currency/OmenOnAnnulRemovePrefixes
+1.0,hardcore,1,Omen On Abyss Reroll Options,omens,77539,6.12,Currency/OmenOnAbyssRerollOptions
+1.0,hardcore,2,Omen On Annul Remove Abyss Mod,omens,73104,5.77,Currency/OmenOnAnnulRemoveAbyssMod
+1.0,hardcore,3,Omen On Chaos Lowest Level Mod,omens,43676,3.45,Currency/OmenOnChaosLowestLevelMod
+1.0,hardcore,4,Currency Add Skill Gem Socket5,other,41980,3.31,Currency/CurrencyAddSkillGemSocket5
+1.0,hardcore,5,Currency Add Mod To Rare3,other,32586,2.57,Currency/CurrencyAddModToRare3
+1.0,hardcore,6,Rune Warping Olroths Legacy,runes,26265,2.07,SoulCores/RuneWarpingOlrothsLegacy
+1.0,hardcore,7,Abyssal Bench Ticket Weapon High,other,25898,2.04,Currency/AbyssalBenchTicketWeaponHigh
+1.0,hardcore,8,Currency Remove Mod,other,21511,1.70,Currency/CurrencyRemoveMod
+1.0,hardcore,9,Support Gem Voranas Siege,gems,19153,1.51,Gem/SupportGemVoranasSiege
+1.0,hardcore,10,Currency Fracture Rare,other,19050,1.50,Currency/CurrencyFractureRare
+1.0,hardcore,11,Abyssal Bench Ticket Armour High,other,18624,1.47,Currency/AbyssalBenchTicketArmourHigh
+1.0,hardcore,12,Currency Reroll Rare3,other,17974,1.42,Currency/CurrencyRerollRare3
+1.0,hardcore,13,Support Gem Uul Netols Embrace,gems,14797,1.17,Gem/SupportGemUulNetolsEmbrace
+1.0,hardcore,14,Distilled Emotion10,crafting,14459,1.14,Currency/DistilledEmotion10
+1.0,hardcore,15,Currency Hinekoras Lock,mirror,13791,1.09,Currency/CurrencyHinekorasLock
