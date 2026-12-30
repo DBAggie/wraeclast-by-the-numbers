@@ -32,7 +32,7 @@ for d, v in A["poe1"].items(): part.setdefault(f"{d:%Y-%m}", []).append(v)
 if len(part[max(part)]) >= 20: mon["poe1"].setdefault(max(part), round(float(np.mean(part[max(part)]))))
 months = sorted(set(mon["poe1"]) | set(mon["poe2"])); out["months"] = dict(m=months, **{g: [mon[g].get(m) for m in months] for g in GAMES})
 d0 = date(2024, 7, 26); last = min(max(A[g]) for g in GAMES); n = (last - d0).days + 1
-out["days"] = dict(start=str(d0), last=str(last), **{g: [round(A[g][d]) if (d := d0 + T(i)) in A[g] else None for i in range(n)] for g in GAMES})
+out["days"] = dict(start=str(d0), last=str(last), **{g: [round(A[g][d]) if (d := d0 + T(i)) in A[g] else None for i in range(n)] for g in GAMES}, est={g: [i for i in range(n) if d0 + T(i) in EST[g]] for g in GAMES})
 both = [(A["poe1"][d], A["poe2"][d]) for i in range(n) if (d := d0 + T(i)) in A["poe1"] and d in A["poe2"] and d > date(2024, 12, 6)]
 guess = sum(d0 + T(i) in EST['poe1'] or d0 + T(i) in EST['poe2'] for i in range(n) if (d := d0 + T(i)) in A["poe1"] and d in A["poe2"] and d > date(2024, 12, 6))
 out["ahead"] = dict(days=len(both), estimated=guess, poe2=sum(b > a for a, b in both), last7={g: round(mean(g, last - T(6))) for g in GAMES})

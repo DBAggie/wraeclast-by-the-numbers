@@ -1,0 +1,45 @@
+<!--include:league-->
+<script>
+class Component extends Base {
+  static keep = { mode: 'm', price: 'c' };
+  constructor() { super({ v: '1.0', m: 's', c: 'ex', full: false }); }
+  renderVals() {
+    const { d, v, c, m, full } = this.state;
+    const T = {
+      '0.1': { kicker: '0.1 Early Access launch, December 2024 to April 2025', h: 'The longest visit of any league so far', sub: 'It took 43 days to fall below half of its opening weekend. In later leagues it took 22 at most. New endgame content in January brought people back, and the Exalted Orb had its sharpest fall in two years in the second week.' },
+      '0.2': { kicker: '0.2 Dawn of the Hunt, April to August 2025', h: 'Fewer came back, and half had moved on by day 16', sub: 'Its opening weekend was 45% of the original launch\u2019s. A Ritual exploit was closed on day 4 and the people who abused it were banned. Better loot in May brought a one-day jump of 26%.' },
+      '0.3': { kicker: '0.3 Rise of the Abyssal, August to December 2025', h: 'The first free weekend brought 23 times the players', sub: 'The first full week averaged 202,227 players, up from 8,742 in the last week of the league before. Visits were as short as in 0.2. In late October a new Path of Exile 1 league drew many of them over.' },
+      '0.4': { kicker: '0.4 Fate of the Vaal, December 2025 to May 2026', h: 'The Divine Orb lost 45% of its Exalted value in five days', sub: 'It fell from 462 to 252 Exalted between December 28 and January 2, while players were farming an exploit in the Vaal temple. The most valuable currency doubled or tripled at the same time. In hardcore most currencies moved the same way, but the Divine kept gaining on the Exalted.' },
+      '0.5': { kicker: '0.5 Runes of Aldur, May to December 2026', h: 'The biggest league between the two league starts', sub: 'It opened with 295,327 average players and stayed above half until day 22. Exploits were closed quickly, and the market stayed orderly apart from a wild ride for the Fracturing Orb.' },
+      '0.5.5': { kicker: '0.5.5 Forbidden Rites, September to December 2026', h: 'A side event that changed what players trade with', sub: 'Forbidden Rites ran alongside Runes of Aldur. By day 7 it had 92% of their combined softcore trade, and Chaos Orbs had replaced Exalted Orbs for everyday trades. Player counts include both leagues, because Steam doesn\'t separate them.' },
+      '1.0': { kicker: '1.0 Conquerors of Wraeclast, from December 2026', h: 'The biggest league start so far, and free to everyone', sub: 'The opening weekend averaged 465,870 players. The second weekend kept 92% of the first Saturday and Sunday. The original launch kept 94%.' }
+    };
+    const l = d ? d.leagues.find((x) => x.v === v) : null, n = l ? (full ? l.days : Math.min(40, l.days)) : 40;
+    const K = ['Opening weekend average', 'First full week average', 'Half had moved on by', 'Still playing in week 5', 'First week against the week before', 'Exalted per Divine, day 32', 'Mirror in Divines, day 32'];
+    const p32 = (q) => { const x = (d.eco[v][m][q] || [])[32]; return x == null ? (v === '1.0' ? 'Jan 13' : 'No price') : this.num(x); }, nf = (q) => Math.round(q).toLocaleString('en-US');
+    const mw = (s, e) => { let t = 0; for (let k = s; k <= e; k++) { if (!l || l.avg[k] == null) return null; t += l.avg[k]; } return t / (e - s + 1); };
+    const Z = l ? d.story.players[v] : null, W5 = Z ? Z.weeks[4] : null;
+    const calc = !l ? '' : [
+      'Opening weekend: (' + nf(Z.days[1]) + ' + ' + nf(Z.days[2]) + ' + ' + nf(Z.days[3]) + ') \u00f7 3 = ' + nf(Z.open) + ' for Saturday, Sunday and Monday.',
+      'First full week: seven daily averages, days 1 to 7, added up and divided by 7 = ' + nf(Z.week) + '.',
+      Z.half_open == null ? 'Half had moved on: not yet.' : 'Half had moved on: half the weekend is ' + nf(Z.open / 2) + '. The seven days centered on day ' + Z.half_open + ' are the first to average less.',
+      W5 == null ? 'Still playing in week 5: needs days 29 to 35, which are still to come.' : 'Still playing in week 5: ' + nf(W5) + ' (days 29 to 35) \u00f7 ' + nf(Z.week) + ' = ' + (100 * W5 / Z.week).toFixed(1) + '%.',
+      l.prev ? 'Against the week before: ' + nf(Z.week) + ' \u00f7 ' + nf(l.prev) + ' (last seven full days before the old league closed) = ' + (Z.week / l.prev).toFixed(1) + ' times.' : 'Against the week before: nothing came before 0.1.'
+    ].join('\n');
+    const f2 = (q) => q >= 1e6 ? Number((q / 1e6).toFixed(2)) + 'M' : q >= 1e4 ? Number((q / 1e3).toFixed(1)) + 'K' : q >= 10 ? Math.round(q).toLocaleString('en-US') : String(Number(q.toPrecision(2))), bk = d ? d.back.rows.find((q) => q.v === v && !q.side) : null;
+    const PS = d ? V.map((x) => d.story.players[x]) : [], e32 = (k) => d ? V.map((x) => (d.eco[x][m][k] || [])[32]) : [], sp = l ? d.story : null;
+    const PLACE = !l ? [] : [place(PS.map((q) => q.open), Z.open), place(PS.map((q) => q.week), Z.week), Z.half_open ? place(PS.map((q) => q.half_open), Z.half_open, 'longest') : null, W5 ? place(PS.map((q) => q.weeks[4] ? Math.round(100 * q.weeks[4] / q.week) : null), Math.round(100 * W5 / Z.week)) : null, l.prev ? place(d.leagues.map((x) => x.prev ? Math.round(d.story.players[x.v].week / x.prev) : null), Math.round(Z.week / l.prev)) : null, place(e32('ex'), e32('ex')[V.indexOf(v)]), place(e32('mir'), e32('mir')[V.indexOf(v)])];
+    const ev = l ? timeline(this, l) : [], series = d ? (c === 'vol' ? d.vol[v][m] : d.eco[v][m][c]) || [] : [], opts = { n, ticks: this.days(n), quiet: 1, head: (i) => l ? this.date(new Date(Date.parse(l.start) + i * 864e5).toISOString().slice(0, 10)) + ', day ' + i : '' }, has = series.slice(0, n).some((q) => q);
+    const pl = this.plot([{ s: l ? l.avg.slice(0, n) : [], c: 'var(--poe2)', w: 3, n: 'Average players', est: l ? Array.from({ length: n }, (_, i) => l.est.includes(i)) : null }], { ...opts, steam: 1, f: (x) => this.n0(x), axis: (x) => this.k(x), marks: rings(ev, n) }), pr = this.plot([{ s: series.slice(0, n).map((x) => x || null), c: 'var(--ink-2)', w: 2.5, n: SHORT[c] }], { ...opts, f: f2, marks: rings(ev, n).map((q) => ({ ...q, k: null, t: null })) });
+    return {
+      calc, L: { k: 'Path of Exile 2 ' + T[v].kicker, h: T[v].h, s: T[v].sub }, facts: !l ? [] : [nf(Z.open), nf(Z.week), Z.half_open == null ? 'Not yet' : 'Day ' + Z.half_open, W5 == null ? 'Jan 15' : Math.round(100 * W5 / Z.week) + '%', l.prev ? '\u00d7' + Math.round(Z.week / l.prev) : 'First league', p32('ex'), p32('mir')].map((q, k) => ({ v: q, k: K[k], p: PLACE[k] })),
+      ranges: [this.btn(!full, 'First 40 days', { full: false }), this.btn(full, 'Whole league', { full: true })], pl, pr, events: ev, evNote: 'Events show timing. They don\'t prove what caused a change. The Patches & exploits page has what each one was and did.',
+      plNote: (l && l.est.some((i) => i < n) ? 'The dotted parts are estimated from daily peaks. ' : '') + 'A break in the line means no data for those days.' + (ev.length ? ' The numbered rings are the events listed below.' : ''), hasPrice: true, cur: UNIT[c], curs: Object.keys(UNIT).map((x) => this.btn(x === c, SHORT[x], { c: x })), modes: this.modes(m),
+      prNote: d && !has ? SHORT[c] + ' has no ' + (m === 's' ? 'softcore' : 'hardcore') + ' price in ' + v + ' for these days. It either didn\'t exist yet or was traded too little.' : 'All of the currency traded that day \u00f7 what was paid for it, in Divines. A break in the line means too few trades that day.',
+      keys: d ? keyPoints(series, (d.story.swing[m][c] || {})[v] || [], f2) : null, came: bk ? tagsOf(bk) : null, cameNote: bk ? 'Its opening was ' + bk.open_vs + '% of what is usual for the leagues around it' + (bk.stay_vs ? ', and players stayed ' + bk.stay_vs + '% as long' : '') + '. These things happened around it. They may explain that, but don\u2019t prove it.' : '', snap: null,
+      notes: ['Player counts are Steam only.', 'Prices come from GGG\u2019s own record of every trade on the Currency Exchange.'].concat(l && l.guess ? ['The average is estimated on ' + l.guess + ' of its days.'] : [], v === '0.5' ? ['Player days stop at day 97, when Forbidden Rites began and Steam counts became mixed.'] : [], v === '0.5.5' ? ['It ran beside Runes of Aldur, and Steam counts both together.'] : [], v === '1.0' ? ['The league is still running.'] : []),
+    };
+  }
+}
+start(Component, 'v', V);
+</script>

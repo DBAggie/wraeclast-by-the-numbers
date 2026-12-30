@@ -43,7 +43,7 @@ for v, name, _, s, e, _ in POE1["leagues"]:
     q.append(("Prices come from GGG's own record of every trade" + ("." if v == POE1["now"] else ", except Headhunter's, which are listing prices from poe.ninja.")) if v in feed else "Prices come from poe.ninja: one listed price per day, in Chaos Orbs. Trade value and swings within a day can't be measured." if v in long["leagues"] else "No price data exists for a league this old.")
     back = [avg.get(s0 - T(i)) for i in range(5, 12)]                   # the last week before the old league closed, a few days before launch
     if full: story["players"][v]["weeks_est"] = [sum(s0 + T(1 + 7 * k + i) in est for i in range(7)) for k in range(16)]
-    leagues.append(dict(prev_est=sum(s0 - T(i) in est for i in range(5, 12)), v=v, name=FULL.get(v, name), start=s, end=e or None, days=n, avg=a, ret=ret.get(v, {}), prev=round(sum(back) / 7) if all(back) else None, ev=evs(v, s0, n), note=q, src="GGG" if v in feed else "ninja" if v in long["leagues"] else None))
+    leagues.append(dict(prev_est=sum(s0 - T(i) in est for i in range(5, 12)), v=v, name=FULL.get(v, name), start=s, end=e or None, days=n, avg=a, est=[i for i in range(n) if s0 + T(i) in est], ret=ret.get(v, {}), prev=round(sum(back) / 7) if all(back) else None, ev=evs(v, s0, n), note=q, src="GGG" if v in feed else "ninja" if v in long["leagues"] else None))
 side = []
 for v, name, _, s, e, host in POE1["events"]:
     s0 = date.fromisoformat(s); n = (date.fromisoformat(e) - s0).days + 1

@@ -49,7 +49,7 @@ It is a Cloudflare Worker with a D1 database, and it fits the free plan: about 2
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), choose Workers & Pages, Create, Import a repository, and pick this repository.
 2. Set the root directory to `api`. Name the project `wraeclast-characters`, leave the build command empty and keep the deploy command `npx wrangler deploy`. The server creates its own tables. On another account, first take `database_id` out of `api/wrangler.jsonc`, and the first deploy creates the database.
 3. Make a Turnstile widget for the site's address, put its sitekey in `assets/characters-page.js`, and store its secret in the server's settings as `TURNSTILE_SECRET`.
-4. Put the server's address in `data/characters/api.json` and run `python scripts/publish.py`. That opens the form and adds the page to the menu.
+4. Put the server's address in `data/characters/api.json` and run `python scripts/build.py`. That opens the form and adds the page to the menu.
 
 Every push to `main` updates the server. To test on your own computer: `cd api`, `npm install`, `npx wrangler dev`.
 

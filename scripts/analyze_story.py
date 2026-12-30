@@ -90,7 +90,7 @@ for m in "sh":
             ch = {v: mid(Q[v, m, k], *WIN[-1][1:]) - mid(Q[v, m, k], lo, hi) for v in OLDE if (v, m, k) in Q}; ch = {v: q for v, q in ch.items() if not np.isnan(q)}
             r = dict(x=round(float(np.exp(np.median(list(ch.values())))), 2), lo=round(float(np.exp(min(ch.values()))), 2), hi=round(float(np.exp(max(ch.values()))), 2), up=sum(q > 0 for q in ch.values()), n=len(ch)) if len(ch) >= 3 else None
             timing.setdefault(m, {}).setdefault(k, []).append(r)
-            if r: rows.append([m, k, n, *r.values(), json.dumps({v: round(float(np.exp(q)), 2) for v, q in ch.items()})])
+            if r: rows.append([m, k, n, *r.values(), json.dumps({v: round(float(np.exp(q)), 2) for v, q in ch.items()})]); r["each"] = {v: round(float(np.exp(q)), 2) for v, q in ch.items()}          # the chart shows every league
 out["timing"] = timing; pd.DataFrame(rows, columns=["mode", "currency", "bought", "median_multiple_by_days_46_60", "lowest", "highest", "leagues_up", "leagues", "each_league"]).to_csv(D / "timing.csv", index=False)
 
 # 3. Health checks, days 15 to 60 (1.0 has not got there yet)

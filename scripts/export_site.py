@@ -32,7 +32,7 @@ for v, name, s, n, prev in L:
         ev.append([round(d, 1), r["time_utc"][:10], r["type"], t, r["source"]])
     p = None
     if prev: q = [avg[date.fromisoformat(prev) + timedelta(i)] for i in range(7)]; p = round(sum(q) / 7)
-    leagues.append(dict(v=v, name=name, start=s, days=n, avg=[round(avg[s0 + timedelta(i)]) if s0 + timedelta(i) in avg else None for i in range(n)], ret=ret[v], prev=p, prev_est=sum(date.fromisoformat(prev) + timedelta(i) in est for i in range(7)) if prev else 0, guess=sum(s0 + timedelta(i) in est for i in range(1, n)), ev=ev))
+    leagues.append(dict(v=v, name=name, start=s, days=n, avg=[round(avg[s0 + timedelta(i)]) if s0 + timedelta(i) in avg else None for i in range(n)], est=[i for i in range(n) if s0 + timedelta(i) in est], ret=ret[v], prev=p, prev_est=sum(date.fromisoformat(prev) + timedelta(i) in est for i in range(7)) if prev else 0, guess=sum(s0 + timedelta(i) in est for i in range(1, n)), ev=ev))
 K = {"exalted": "ex", "chaos": "ch", "annulment": "ann", "whittling": "whi", "fracturing": "fra", "perfect_exalted": "pex", "perfect_chaos": "pch", "light": "lig", "hinekora": "hin", "mirror": "mir"}
 def fill(d):
     return [d.get(i) for i in range(max(d) + 1)] if d else []

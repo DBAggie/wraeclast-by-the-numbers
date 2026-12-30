@@ -70,14 +70,22 @@ Trade history is about 1.3 GB per game, so it is not in this repository. `fetch_
 
     pip install playwright
     python scripts/character_terms.py --poe1 PathOfBuilding --poe2 PathOfBuilding-PoE2     # word lists for submitted characters, after a new league
-    python scripts/publish.py --clear     # before editing a page: takes the saved copies out
-    python scripts/publish.py             # after editing or updating data, as the last step
+    python scripts/build.py --images      # after editing or updating data, as the last step. Leave out --images to skip the preview pictures
 
-This writes titles and descriptions for search engines, the page of each league, `sitemap.xml`, and a saved copy of every page's first view, so its
-text is there before any script runs. It needs Google Chrome or Chromium. The text file with a long code as its name proves to search engines that
-we own the site (IndexNow), and `googledd7c34ff2d60bea6.html` does the same for Google Search Console. Keep both. Raise the `?v=` number in every page when code or data changes. `CNAME` holds the site's address for GitHub Pages, so don't delete it.
+Edit pages in `source/pages/`, never the `.html` files outside `source/`: the build writes those. The league page of both games is `source/parts/league.html`.
 
-Re-running the scripts above updates every chart. Headlines and sentences in the `.html` files are written by hand, so check them against the new numbers.
+The build adds the header, menu, footer, "On this page" lists, titles and descriptions for search engines, the page of each league, the list of all sections,
+the 404 page, the preview pictures, `sitemap.xml`, and a saved copy of every page's first view, so its text is there before any script runs.
+It also gives the code and data a new version tag, so browsers don't keep old files. It needs Google Chrome or Chromium.
+
+To see which figures a change moved, press every button on every page before and after it and compare the two files:
+
+    python scripts/check_figures.py snapshot . before.json
+
+The text file with a long code as its name proves to search engines that we own the site (IndexNow), and `googledd7c34ff2d60bea6.html` does the same for
+Google Search Console. Keep both. `CNAME` holds the site's address for GitHub Pages, so don't delete it.
+
+Re-running the scripts above updates every chart. Headlines and sentences in `source/pages/` are written by hand, so check them against the new numbers.
 
 The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 1 in `data/poe1/`.
 

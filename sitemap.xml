@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://wraeclastbythenumbers.com/</loc><lastmod>2026-12-27</lastmod><priority>1.0</priority></url>
+<url><loc>https://wraeclastbythenumbers.com/sections.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+<url><loc>https://wraeclastbythenumbers.com/1-vs-2.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/help.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/poe1/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/poe1/players.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
@@ -61,6 +63,9 @@
 <url><loc>https://wraeclastbythenumbers.com/poe1/league/1.2-rampage-and-beyond.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/poe1/league/1.1-ambush-and-invasion.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/poe1/league/1.0-domination-and-nemesis.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+<url><loc>https://wraeclastbythenumbers.com/poe1/league/ancestors-event.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+<url><loc>https://wraeclastbythenumbers.com/poe1/league/legacy-of-phrecia-2.0.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+<url><loc>https://wraeclastbythenumbers.com/poe1/league/legacy-of-phrecia.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/poe2/league/1.0-conquerors-of-wraeclast.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/poe2/league/0.5.5-forbidden-rites.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
 <url><loc>https://wraeclastbythenumbers.com/poe2/league/0.5-runes-of-aldur.html</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
