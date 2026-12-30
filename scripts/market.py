@@ -199,8 +199,8 @@ for i in sorted(path, key=lambda i: (kind(i), name[i], path[i])):
     rows.append([nm, kind(i), q, n1 if (n1 := FEE.get(name[i])) is not None else None, sig(float(cur.iloc[-1]), 4) if cur is not None and cur.index.max() >= today - 3 else None, sig(lastv[0], 3),
                  mid(i, False, Q[q], "gap"), mid(i, False, Q[q], "ret"), mid(i, False, Q[q], "done"), hp, sp])
     blocks.setdefault(n // BLOCK, {})[n] = rec
-if OUT.exists(): shutil.rmtree(OUT)
-OUT.mkdir(parents=True); dump = lambda f, x: (OUT / f).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+for f in [OUT / "index.json", *OUT.glob("[0-9]*.json")]: f.unlink(missing_ok=True)          # not other.json and other/: those are from market_other.py
+OUT.mkdir(parents=True, exist_ok=True); dump = lambda f, x: (OUT / f).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 for k, x in blocks.items(): dump(f"{k:03d}.json", x)
 LN = {q[0]: q[1] for q in G["leagues"]} | {q[0]: q[1] for q in G.get("events", [])}
 sd = json.loads((ROOT / "data" / G["dir"] / "site_data.json").read_text(encoding="utf-8")); LN |= {l["v"]: l["name"] for l in sd["leagues"] + sd.get("side", []) if l["v"] in LN}          # the full names the other pages use

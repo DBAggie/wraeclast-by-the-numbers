@@ -49,6 +49,12 @@ for g, G in GAMES.items():
             elif i > 7 and not .67 < q / p < 1.5: look.append(f"{n}: the {k} price moved by {100 * (q / p - 1):+.0f}% from day {i} to day {j} of {now}. An event worth adding?")
     a, b = J(OLD / "market" / g / "index.json"), J(NEW / "market" / g / "index.json")
     if len(b["items"]) < .98 * len(a["items"]): hold.append(f"{n}: the Trading page lost items, {len(a['items'])} before and {len(b['items'])} now.")
+    if g == "poe1":
+        a, b = (J(d / "market" / g / "other.json") if (d / "market" / g / "other.json").exists() else {"items": []} for d in (OLD, NEW))
+        if len(b["items"]) < max(1, .98 * len(a["items"])): hold.append(f"{n}: the uniques and gems on the Trading page lost items, {len(a['items'])} before and {len(b['items'])} now.")
+# no file may disappear, except numbered blocks of items when there are fewer items
+gone = [str(p.relative_to(OLD)) for p in OLD.rglob("*") if p.is_file() and not p.stem.isdigit() and not (NEW / p.relative_to(OLD)).exists()]
+if gone: hold.append(f"{len(gone)} data files disappeared, for example {gone[0]}.")
 # the public record of forecasts may only grow
 a, b = J(OLD / "forecasts.json")["sets"], J(NEW / "forecasts.json")["sets"]; bare = lambda s: json.dumps([{k: v for k, v in q.items() if k != "result"} for q in s["forecasts"]])
 if len(b) < len(a) or any(bare(x) != bare(y) or any(p["result"] and p["result"] != q["result"] for p, q in zip(x["forecasts"], y["forecasts"])) for x, y in zip(a, b)): hold.append("A saved forecast changed. They must never change.")
