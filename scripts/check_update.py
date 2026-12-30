@@ -34,7 +34,7 @@ for g, G in GAMES.items():
         if not a: continue
         if len(b) < len(a): hold.append(f"{n}: {f} lost {len(a) - len(b)} rows.")
         fixed = {tuple(r) for r in a[1:] if (r[key] != now if key is not None else r[0] < str(day(a[-1][0]) - timedelta(35)))}; gone = fixed - {tuple(r) for r in b}
-        if gone: hold.append(f"{n}: {len(gone)} rows of finished leagues or older days changed in {f}, for example {', '.join(sorted(gone)[0][:4])}.")
+        if gone: (look if os.environ.get("ACCEPT_HISTORY") else hold).append(f"{n}: {len(gone)} rows of finished leagues or older days changed in {f}, for example {', '.join(sorted(gone)[0][:4])}.")
     # do the newest numbers make sense?
     P = [(r["date_utc"], float(r["average"])) for r in csv.DictReader(open(d / "players_daily.csv", encoding="utf-8")) if r["average"]][-9:]
     for (x, p), (y, q) in zip(P, P[1:]):

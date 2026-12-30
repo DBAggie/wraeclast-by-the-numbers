@@ -56,6 +56,8 @@ for i in range(0, len(todo), 250):
     con.executemany("insert into files values (?)", [(Path(f).name,) for f in part])
     con.execute("commit")
     print(f"  {min(i + 250, len(todo)):,}/{len(todo):,}  {time.time() - t0:.0f} s", flush=True)
+if a.game == "poe2":          # Early Access later became Standard, and GGG's feed sometimes answers with that name for its old hours. Nothing else traded then
+    con.execute("update trades set league = 'Early Access' where hour < '2025-04-04' and league in ('Standard', 'Hardcore')")
 n, h0, h1 = con.execute("select count(*), min(hour), max(hour) from trades").fetchone()
 print(f"{n:,} market-hours with trades, {h0} to {h1}")
 con.close()

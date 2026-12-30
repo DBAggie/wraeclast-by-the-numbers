@@ -6,13 +6,14 @@ on:
   schedule: [{ cron: "41 10 * * *" }]          # 4:41 am in Chicago, 5:41 in summer
   workflow_dispatch:
     inputs:
+      accept_history: { description: "Finished leagues changed for a known reason: accept that once", type: boolean, default: false }
       test_alert: { description: "Test the alert: hold this update on purpose", type: boolean, default: false }
   push:
     branches: [main]
     paths: ["source/**", "assets/**", "scripts/**", "data/**", "api/**", ".github/workflows/update.yml", "*.html", "*.txt", "CNAME"]
 permissions: { contents: write, pages: write, id-token: write, issues: write }
 concurrency: { group: update-the-site, cancel-in-progress: false }
-env: { POE_DATA: "${{ github.workspace }}/../poe-data", PYTHONIOENCODING: utf-8, GH_TOKEN: "${{ github.token }}" }
+env: { POE_DATA: "${{ github.workspace }}/poe-data", PYTHONIOENCODING: utf-8, GH_TOKEN: "${{ github.token }}" }
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -40,12 +41,12 @@ jobs:
       - name: The data on the site now
         run: |
           mkdir -p "$POE_DATA"
-          if [ -f results.tar ]; then tar xf results.tar -C "$POE_DATA/.." --one-top-level=was; else mkdir -p "$POE_DATA/../was"; cp -r data "$POE_DATA/../was/"; fi
+          mkdir -p "$RUNNER_TEMP/was"; if [ -f results.tar ]; then tar xf results.tar -C "$RUNNER_TEMP/was"; else cp -r data "$RUNNER_TEMP/was/"; fi
 
       - name: Trade history
         if: steps.plan.outputs.full || !steps.results.outputs.cache-matched-key
         uses: actions/cache/restore@v4
-        with: { path: "../poe-data/*.duckdb", key: "trades-none", restore-keys: "trades-" }
+        with: { path: "poe-data/*.duckdb", key: "trades-none", restore-keys: "trades-" }
       - name: Download and work everything out
         id: update
         if: steps.plan.outputs.full || !steps.results.outputs.cache-matched-key
@@ -53,14 +54,14 @@ jobs:
       - name: Keep the trade history
         if: steps.update.outcome == 'success'
         uses: actions/cache/save@v4
-        with: { path: "../poe-data/*.duckdb", key: "trades-${{ github.run_id }}-${{ github.run_attempt }}" }
+        with: { path: "poe-data/*.duckdb", key: "trades-${{ github.run_id }}-${{ github.run_attempt }}" }
       - name: Does it look right?
         if: steps.update.outcome == 'success'
-        env: { TEST_HOLD: "${{ inputs.test_alert && '1' || '' }}" }
-        run: python3 scripts/check_update.py "$POE_DATA/../was/data" --report "$RUNNER_TEMP/report.md"
+        env: { TEST_HOLD: "${{ inputs.test_alert && '1' || '' }}", ACCEPT_HISTORY: "${{ inputs.accept_history && '1' || '' }}" }
+        run: python3 scripts/check_update.py "$RUNNER_TEMP/was/data" --report "$RUNNER_TEMP/report.md"
       - name: Only the pages changed, so take the results of the last update
         if: steps.update.outcome == 'skipped'
-        run: cp -r "$POE_DATA/../was/data/." data/
+        run: cp -r "$RUNNER_TEMP/was/data/." data/
 
       - name: Build the pages
         run: python3 scripts/build.py --images

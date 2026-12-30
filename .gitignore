@@ -8,3 +8,4 @@ raw_exchange/
 node_modules/
 .wrangler/
 results.tar
+poe-data/
