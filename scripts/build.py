@@ -7,7 +7,7 @@ Each finished page also holds a saved copy of its first view, so its text is the
 Usage:  python scripts/build.py [--images] [--only part-of-a-name] [--chrome /path/to/chrome]
 --images draws the preview images again (assets/preview/). Afterwards, scripts/check_figures.py shows whether any figure changed.
 """
-import argparse, functools, hashlib, html, http.server, json, re, shutil, threading
+import argparse, functools, hashlib, html, http.server, json, re, shutil, sys, threading
 from datetime import date
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; SRC = R / "source/pages"; SITE = "https://wraeclastbythenumbers.com/"; GH = "https://github.com/DBAggie/wraeclast-by-the-numbers"; NAME = "Wraeclast by the numbers"
@@ -51,6 +51,7 @@ url = lambda p: SITE + re.sub(r"index\.html$", "", p)
 D = {"poe1": json.loads(rd("data/poe1/site_data.json")), "poe2": json.loads(rd("data/site_data.json"))}; LAST = max(d["players_to"] for d in D.values())
 MON = "January February March April May June July August September October November December".split()
 day = lambda s: f"{MON[int(s[5:7]) - 1]} {int(s[8:])}, {s[:4]}"
+sys.path.insert(0, str(R / "source")); from facts import facts, put; FACTS = facts(R)          # the sentences that change with the data
 FULL = {"poe1": "Path of Exile 1", "poe2": "Path of Exile 2"}
 slug = lambda v, n: re.sub(r"[^a-z0-9.]+", "-", f"{v} {n}".lower().replace("'", "")).strip("-")
 name_of = lambda v, n: f"{v} {n}" if v[0].isdigit() else n
@@ -95,6 +96,7 @@ def footer(p):
     a = col("The site", [("", "Home"), ("1-vs-2.html", "The two games compared"), ("help.html", "Unsolved questions")] + ([("characters.html", "Add your character")] if OPEN else [])).replace("</ul>", f'<li><a href="{GH}">Data and code on GitHub</a></li></ul>').replace(f'href="{up}"', f'href="{up or "./"}"', 1)
     return f"""<footer class="ft" id="all-pages" tabindex="-1"><div class="w"><div class="ftg">{a}{col(FULL["poe1"], game("poe1"))}{col(FULL["poe2"], game("poe2"))}</div>
 <div class="small"><p>Path of Exile 1 data to {day(D["poe1"]["players_to"])}, Path of Exile 2 to {day(D["poe2"]["players_to"])}. Player counts are Steam only, from SteamCharts, live and archived, and an <a href="https://doi.org/10.17632/ycy3sy3vj2.1">open dataset</a> by Wannigamage and others (CC BY 4.0). Prices come from Grinding Gear Games' public Currency Exchange feed, and before 3.25 from <a href="https://poe.ninja/">poe.ninja</a> (CC BY-SA 3.0).</p>
+<p>The numbers and charts are updated every morning. The text around them was last checked on {FACTS["checked"]}, so a figure in a sentence can be a little behind its chart.</p>
 <p>Anyone can check or repeat the work. The code is open source under the <a href="{GH}/blob/main/LICENSE">MIT license</a>, and the data keeps the licenses of its sources. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
 <p>We count visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which uses no cookies.</p></div></div></footer>
 """
@@ -249,11 +251,11 @@ N = [0]
 # ---- the pages
 pages = []
 def source(p):
-    t = (SRC / p).read_text(encoding="utf-8"); t = re.sub(r"<!--include:(\w+)-->", lambda m: rd(f"source/parts/{m[1]}.html"), t); i = t.find("<script"); return (t, "") if i < 0 else (t[:i], t[i:])
+    t = (SRC / p).read_text(encoding="utf-8"); t = put(re.sub(r"<!--include:(\w+)-->", lambda m: rd(f"source/parts/{m[1]}.html"), t), FACTS); i = t.find("<script"); return (t, "") if i < 0 else (t[:i], t[i:])
 TRADE = {"poe1": {"old": " Leagues before 3.25 use poe.ninja's listing prices. Before 3.19 there is no price in Divines, because the Divine wasn't the main currency then.", "melt": "Early in a league the Chaos Orb loses value against the Divine, week after week. Measured in Chaos, almost everything looks like a good investment. Divines are what players save in, so a gain in Divines is a real one. You can switch to Chaos to see the difference.",
-             "listlead": "After the second week, quick flips on the 25 most-traded items returned next to nothing in our test. Items outside the top 300 returned a quarter or more, but fewer than 35 Divines' worth of each changes hands in a day.", "odds": "Buying in week 2 and holding made a profit in 61% of tests. Buying in weeks 7 and 8 lost more often than it won. Selling farmed items in the best week beat the average in 75%.", "db": "https://poedb.tw/us/Currency_Exchange", "dbn": "PoEDB", "feed": "Prices come from the PC exchange. Consoles have markets of their own."},
+             "listlead": "After the second week, quick flips on the 25 most-traded items returned next to nothing in our test. Items outside the top 300 returned a quarter or more, but fewer than 35 Divines' worth of each changes hands in a day.", "odds": FACTS["odds1"] + " Buying in weeks 7 and 8 lost more often than it won. " + FACTS["odds1b"], "db": "https://poedb.tw/us/Currency_Exchange", "dbn": "PoEDB", "feed": "Prices come from the PC exchange. Consoles have markets of their own."},
     "poe2": {"old": "", "melt": "The Exalted Orb loses value against the Divine in every league. Measured in Exalted, almost everything looks like a good investment. Divines are what players save in, so a gain in Divines is a real one. You can switch to Exalted or Chaos to see the difference.",
-             "listlead": "From the third week on, quick flips on the 25 most-traded items lost money in our test, up to 4% a flip. Items outside the top 300 returned about a third or more, but far less of each changes hands in a day.", "odds": "Buying in week 2 and holding made a profit in 65% of tests, and buying in week 3 in 72%. Selling what you farm in the best week beat the average in 63%.", "db": "https://poe2db.tw/us/Currency_Exchange", "dbn": "PoE2DB", "feed": "Prices come from GGG's public exchange feed."}}
+             "listlead": "From the third week on, quick flips on the 25 most-traded items lost money in our test, up to 4% a flip. Items outside the top 300 returned about a third or more, but far less of each changes hands in a day.", "odds": FACTS["odds2"], "db": "https://poe2db.tw/us/Currency_Exchange", "dbn": "PoE2DB", "feed": "Prices come from GGG's public exchange feed."}}
 def fill(p, t):          # the parts of a page that come from the data
     g, part, up = places(p); link = lambda a, v: up + next(u for x, _, u, _ in LEAGUES[a] if x == v)
     t = re.sub(r"<!--league:(?:(poe\d):)?([\w. ]+)-->", lambda m: link(m[1] or g, m[2]), t); t = re.sub(r'href="((?:\.\./)?(?:poe\d/)?)leagues\.html#([\d.]+)"', lambda m: f'href="{link((re.search("poe.", m[1]) or [g])[0], m[2])}"', t)

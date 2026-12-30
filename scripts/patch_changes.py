@@ -8,9 +8,9 @@ Usage:  python patch_changes.py [--poe1 C:/Dev/poe2-data/poe1/poe1.duckdb] [--po
 import json, re, statistics as S, sys
 from pathlib import Path
 import duckdb
-from games import GAMES, feed_leagues
+from games import DATA, GAMES, feed_leagues
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-DB = {"poe1": arg("--poe1", "C:/Dev/poe2-data/poe1/poe1.duckdb"), "poe2": arg("--poe2", "C:/Dev/poe2-data/poe2.duckdb")}; F = "https://www.pathofexile.com/forum/view-thread/"; C = "Currency/Currency"
+DB = {"poe1": arg("--poe1", str(DATA / "poe1.duckdb")), "poe2": arg("--poe2", str(DATA / "poe2.duckdb"))}; F = "https://www.pathofexile.com/forum/view-thread/"; C = "Currency/Currency"
 CHANGES = {"poe1": [   # league, item, pattern of its path, expected direction, kind, what GGG changed, source
   ("3.26", "Orb of Regret", C + "PassiveRefund$", 1, "drop", "Lower drop chance", F + "3787013"),
   ("3.28", "Exalted Orb", C + "AddModToRare$", -1, "drop", "More common", F + "3913392"),

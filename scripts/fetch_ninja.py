@@ -8,13 +8,14 @@ Usage:  python fetch_ninja.py [--out C:/Dev/poe2-data] [--delay 3]
 """
 import argparse, time, urllib.parse, urllib.request
 from pathlib import Path
+from games import DATA
 
 LEAGUES = ("Essence Breach Legacy Harbinger Abyss Bestiary Incursion Delve Betrayal Synthesis Legion Blight Metamorph Delirium Harvest Heist "
            "Ritual Ultimatum Expedition Scourge Archnemesis Sentinel Kalandra Sanctum Crucible Ancestor Affliction Necropolis "
            "Settlers Mercenaries Keepers Mirage Allflame").split()            # the last five overlap GGG's feed and show how well the two agree
 LEAGUES += ["Phrecia", "Phrecia 2.0", "Ancestors"]                       # short events; GGG's feed has their currency, these files add items
 ap = argparse.ArgumentParser()
-ap.add_argument("--out", default="C:/Dev/poe2-data", help="keep this outside OneDrive")
+ap.add_argument("--out", default=str(DATA), help="keep this outside OneDrive")
 ap.add_argument("--delay", type=float, default=3)
 a = ap.parse_args()
 out = Path(a.out) / "poe1" / "raw_ninja"; out.mkdir(parents=True, exist_ok=True)

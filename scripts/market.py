@@ -9,20 +9,27 @@ For each item, league and mode:
   sell      each period's price against the item's average price over days 1 to 84
 The days around known patches and exploits are left out (event day and the two after), and every pick is tested on a league that had no part in choosing it.
 Names: repoe-fork.github.io (base_items). Gold fees: data/market/gold-*.json, from PoEDB and PoE2DB.
+Older Path of Exile 1 leagues come from poe.ninja's files. --listings reads those again and keeps what is needed in data/poe1/listings.json.gz.
 Run after build_db.py. Writes data/market/<game>/index.json and data/market/<game>/NNN.json.
 Usage:  python market.py [--game poe2] [--db C:/Dev/poe2-data/poe2.duckdb] [--names base_items.min.json]
 """
-import csv, json, re, shutil, sys, urllib.request, zipfile
+import csv, gzip, json, re, shutil, sys, urllib.request, zipfile
 from datetime import date, datetime
 from pathlib import Path
 import duckdb, numpy as np, pandas as pd
 from numba import njit
-from games import parse, feed_leagues, ROOT
+from games import parse, feed_leagues, DATA, ROOT
 from market_stats import PER, SLOT, levels, hold_pick, sell_pick, sig, thin, tested
 
 a = parse(__doc__, db=True); G = a.g; g = G["key"]; arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-OUT = ROOT / "data" / "market" / g; NINJA = Path(arg("--ninja", "C:/Dev/poe2-data/poe1/raw_ninja")); BLOCK = 10
-nf = arg("--names", ""); NAMES = json.loads(Path(nf).read_text(encoding="utf-8") if nf else urllib.request.urlopen("https://repoe-fork.github.io/" + ("poe2/" if g == "poe2" else "") + "base_items.min.json").read())
+OUT = ROOT / "data" / "market" / g; LISTINGS = ROOT / "data" / "poe1" / "listings.json.gz"; NINJA = Path(arg("--ninja", str(DATA / "poe1" / "raw_ninja"))); BLOCK = 10
+nf = arg("--names", ""); KEEP = ROOT / "data" / "market" / f"names-{g}.json"
+try: NAMES = json.loads(Path(nf).read_text(encoding="utf-8") if nf else urllib.request.urlopen("https://repoe-fork.github.io/" + ("poe2/" if g == "poe2" else "") + "base_items.min.json", timeout=60).read())
+except OSError as e: print("Item names from the saved copy:", e); NAMES = {}
+SAVED = json.loads(KEEP.read_text(encoding="utf-8")) if KEEP.exists() else {}
+def called(p):          # an item that is too new for the list gets a name from its file name
+    if p in NAMES: return NAMES[p]["name"]
+    return SAVED.get(p) or re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", re.sub(r"^DivinationCard", "", p.split("/")[-1]))
 FEE = json.loads((ROOT / f"data/market/gold-{g}.json").read_text(encoding="utf-8"))
 c = duckdb.connect(a.db, read_only=True); c.execute("set TimeZone='UTC'"); M = "Metadata/Items/"
 path = dict(c.execute("select id,path from items").fetchall()); ident = {p: i for i, p in path.items()}
@@ -104,8 +111,9 @@ FL = {0: table(B[~B.ev], F[~F.ev]), 1: table(B, F)}
 
 # ---- older Path of Exile 1 leagues, from poe.ninja: one listing price a day, in Chaos Orbs, no volume
 old, oldrate, OLD = {}, {}, []
-name = {i: NAMES[p]["name"] for i, p in path.items()}
-if g == "poe1" and NINJA.exists():
+name = {i: called(p) for i, p in path.items()}; KEEP.write_text(json.dumps({p: name[i] for i, p in sorted(path.items(), key=lambda q: q[1])}, ensure_ascii=False, indent=0), encoding="utf-8")
+if g == "poe1" and "--listings" in sys.argv:
+    arr3 = lambda s, n: [int(s.index.min()), [None if pd.isna(x) else sig(x, n) for x in s.reindex(range(int(s.index.min()), int(s.index.max()) + 1))]]
     first = [q[0] for q in G["leagues"]].index(G["feed_from"]); want = {n: i for i, n in name.items()}
     for v, nm, _, s, e, _ in G["leagues"][:first]:
         f = NINJA / f"{nm}.zip"
@@ -128,6 +136,10 @@ if g == "poe1" and NINJA.exists():
                 if len(y) >= 14: old.setdefault((want[n], hc), {})[v] = y
                 if n == "Divine Orb": oldrate[v, hc] = y
         print("poe.ninja", v, flush=True)
+    LISTINGS.write_bytes(gzip.compress(json.dumps(dict(leagues=OLD, rate=[[v, hc, arr3(s, 4)] for (v, hc), s in oldrate.items()], items=[[path[i], hc, {v: arr3(s, 3) for v, s in q.items()}] for (i, hc), q in old.items()]), separators=(",", ":")).encode(), 9, mtime=0))
+if g == "poe1" and LISTINGS.exists():
+    z = json.loads(gzip.decompress(LISTINGS.read_bytes())); ser = lambda a: pd.Series(a[1], index=range(a[0], a[0] + len(a[1])), dtype=float).dropna(); OLD = z["leagues"]
+    oldrate = {(v, hc): ser(a) for v, hc, a in z["rate"]}; old = {(ident[p], hc): {v: ser(a) for v, a in q.items()} for p, hc, q in z["items"] if p in ident}
 
 # ---- one record per item
 KIND = [("cards", r"DivinationCards/"), ("scarabs", r"(Scarabs)/"), ("fossils", r"Delve/|Currency/CurrencyDelve"), ("essences", r"Currency/(Currency(Lesser|Greater|Perfect|Corrupted)?Essence|CurrencyConquerorsBloodboundEssence|CurrencyEssence)"),

@@ -8,8 +8,8 @@ import argparse, csv, json
 from datetime import date, timedelta
 from pathlib import Path
 import duckdb, numpy as np, pandas as pd
-from games import GAMES, feed_leagues
-ap = argparse.ArgumentParser(); ap.add_argument("--db1", default="C:/Dev/poe2-data/poe1.duckdb"); ap.add_argument("--db2", default="C:/Dev/poe2-data/poe2.duckdb"); A = ap.parse_args()
+from games import DATA, GAMES, feed_leagues
+ap = argparse.ArgumentParser(); ap.add_argument("--db1", default=str(DATA / "poe1.duckdb")); ap.add_argument("--db2", default=str(DATA / "poe2.duckdb")); A = ap.parse_args()
 D = Path(__file__).resolve().parent.parent / "data"; FIRST, LAST = 8, 28          # days of a league that are compared, launch day is day 1
 week5 = {(r["game"], r["league"]): float(r["week5_pct"]) for r in csv.DictReader(open(D / "compare_launches.csv", encoding="utf-8")) if r["week5_pct"]}
 OFFLINE = {"poe1": "2025-10-31", "poe2": "2025-08-29"}; out = {}

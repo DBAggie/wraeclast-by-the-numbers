@@ -8,7 +8,7 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 import duckdb, numpy as np, pandas as pd
-from games import parse, feed_leagues
+from games import parse, feed_leagues, weeks_ahead, days_ahead, calm_days
 
 a = parse(__doc__, db=True); G, D = a.g, a.out; NOW = G["now"]
 from retention import avg, est                              # daily averages, with a few days estimated
@@ -97,7 +97,7 @@ out["timing"] = timing; pd.DataFrame(rows, columns=["mode", "currency", "bought"
 health = {}
 for v in VE:
     for m in "sh":
-        lo, hi = (4 if end[v] < 30 else 15, min(60, end[v])) if v != NOW else G["now_days"]; f = lambda x: x[(x.v == v) & (x.m == m) & (x.d >= lo) & (x.d <= hi)]
+        lo, hi = (4 if end[v] < 30 else 15, min(60, end[v])) if v != NOW else calm_days(end[v]); f = lambda x: x[(x.v == v) & (x.m == m) & (x.d >= lo) & (x.d <= hi)]
         n = hi - lo + 1; q = f(hp); s1 = f(sw)
         health.setdefault(m, {})[v] = dict(tradable=round(100 * len(q[q.c.isin(G["basic"])]) / (4 * 24 * n)), swing=round(float(s1[s1.c.isin(["ex", "ch", "ann"])].sw.median()), 1) if len(s1) else None,
             gap=round(float(f(gap).gap.median()), 1), markets=round(float(f(pairs).n.median())))
@@ -162,14 +162,20 @@ pd.concat([pd.DataFrame(pk).assign(kind="players"), pd.DataFrame(oc).assign(kind
 n0 = len(A[NOW]) - 1; proj, rows = {}, []
 def outlook(f, base, back, pool):
     R = {v: f(v) for v in pool}; R = {v: q for v, q in R.items() if q is not None and np.isfinite(q)}
+    if len(R) < 3: return None          # too few leagues lasted that long
     miss = {v: round(100 * (float(np.exp(abs(np.log(np.median([q for u, q in R.items() if u != v]) / R[v])))) - 1)) for v in R}; x = list(R.values())
     return dict(mid=back(base * np.median(x)), lo=back(base * min(x)), hi=back(base * max(x)), miss=round(float(np.median(list(miss.values())))), worst=max(miss.values()), n=len(x), each={v: back(base * q) for v, q in R.items()})
 recent = lambda v: float(np.nanmean(A[v][n0 - 6:n0 + 1])); r0 = lambda x: round(float(x))
-proj["players"] = {k: outlook(lambda v: (float(np.nanmean(A[v][1 + 7 * (k - 1):8 + 7 * (k - 1)])) if np.isfinite(A[v][1 + 7 * (k - 1):8 + 7 * (k - 1)]).sum() >= 4 else np.nan) / recent(v), recent(NOW), r0, OLD[-10:]) for k in G["player_weeks"]}
-e1 = end[NOW]
+proj["players"] = {k: outlook(lambda v: (float(np.nanmean(A[v][1 + 7 * (k - 1):8 + 7 * (k - 1)])) if np.isfinite(A[v][1 + 7 * (k - 1):8 + 7 * (k - 1)]).sum() >= 4 else np.nan) / recent(v), recent(NOW), r0, OLD[-10:]) for k in weeks_ahead(n0)}
+proj["players"] = {k: q for k, q in proj["players"].items() if q}
+e1 = end[NOW]; price = {}
 for k in G["outlook"]:
     now = mid(Q[NOW, "s", k], e1 - 2, e1); bk = (lambda x: round(1 / float(x), 1)) if k in ("ex", "ch") else r0
-    proj[k] = {str(t): outlook(lambda v: float(np.exp(mid(Q[v, "s", k], t - 2, t + 2) - mid(Q[v, "s", k], e1 - 2, e1))), float(np.exp(now)), bk, [v for v in OLDE if (v, "s", k) in Q]) for t in G["price_days"]}; proj[k]["now"] = bk(np.exp(now))
+    price[k] = lambda t, k=k, now=now, bk=bk: outlook(lambda v: float(np.exp(mid(Q[v, "s", k], t - 2, t + 2) - mid(Q[v, "s", k], e1 - 2, e1))), float(np.exp(now)), bk, [v for v in OLDE if (v, "s", k) in Q])
+    proj[k] = {"now": bk(np.exp(now))}
+for t in days_ahead(e1, lambda t: all(f(t) for f in price.values())):
+    for k, f in price.items(): proj[k][str(t)] = f(t)
+proj["eday"] = e1
 proj["asof"] = str(last); proj["day"] = n0; proj["recent"] = r0(recent(NOW)); out["proj"] = proj
 pd.DataFrame([[m, t, q["mid"], q["lo"], q["hi"], q["miss"], q["worst"], q["n"]] for m in ("players", *G["outlook"]) for t, q in proj[m].items() if isinstance(q, dict)],
              columns=["measure", "week_or_day", "middle", "lowest", "highest", "typical_miss_pct", "worst_miss_pct", "leagues"]).to_csv(D / "projections.csv", index=False)

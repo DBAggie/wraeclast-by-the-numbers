@@ -34,6 +34,7 @@ ap.add_argument("--game", choices=GAMES, default="poe2")
 ap.add_argument("--contact", default="")
 ap.add_argument("--max-seconds", type=int, default=0, help="stop fetching after N seconds, keep what was cached")
 ap.add_argument("--offline", action="store_true", help="fetch nothing, rebuild the CSVs from pages already saved")
+ap.add_argument("--add", action="store_true", help="only add the newest days from SteamCharts to the files we have, without the archive")
 args = ap.parse_args()
 APP, SUB, LAUNCHES = GAMES[args.game]
 LAUNCHES = [date.fromisoformat(d) for d in LAUNCHES]
@@ -122,6 +123,38 @@ def add_ranking(b):
         d = date.fromisoformat(d[:10])
         hours_daily[d] = max(v, hours_daily.get(d, 0))
     return True
+
+
+def monthly(b):                      # monthly averages and peaks since the game appeared on Steam
+    rows = re.findall(r'month-cell[^>]*>\s*([A-Z][a-z]+ \d{4})\s*</td>\s*<td[^>]*>([\d.,]+)</td>.*?<td class="right num">([\d,]+)</td>', b.decode("utf-8", "replace"), re.S)
+    with open(DATA / "players_monthly.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["month", "average", "peak"])
+        for m, a, p in reversed(rows):
+            w.writerow([f"{datetime.strptime(m, '%B %Y'):%Y-%m}", a.replace(",", ""), p.replace(",", "")])
+
+
+def add_newest():
+    """Every day: the live chart holds about 30 days of hourly counts. Days that are complete there replace ours. Everything older stays as it is."""
+    b = get(f"https://steamcharts.com/app/{APP}/chart-data.json")
+    if not b: sys.exit("SteamCharts does not answer.")
+    add_chart(b); today = datetime.now(timezone.utc).date(); H = {r["utc_time"]: int(r["players"]) for r in csv.DictReader(open(DATA / "players_hourly.csv"))}; n0 = len(H)
+    H.update({f"{datetime.fromtimestamp(t, timezone.utc):%Y-%m-%d %H:%M:%S}": v for t, v in hourly.items()})
+    with open(DATA / "players_hourly.csv", "w", newline="") as f: w = csv.writer(f); w.writerow(["utc_time", "players"]); w.writerows([t, H[t]] for t in sorted(H))
+    old = list(csv.DictReader(open(DATA / "players_daily.csv"))); D = {r["date_utc"]: r for r in old}; by = defaultdict(list); first = str(utcday(min(hourly) * 1000)) if hourly else "9"
+    for t, v in H.items():
+        if t[:10] >= first: by[t[:10]].append(v)
+    last = date.fromisoformat(max(D))
+    for k in range(1, (today - last).days): D[str(last + timedelta(k))] = dict.fromkeys(old[0], "") | {"date_utc": str(last + timedelta(k)), "hourly_samples": 0}
+    for d, v in by.items():
+        if d in D and d < str(today) and len(v) >= max(20, int(D[d]["hourly_samples"] or 0)):
+            D[d].update(peak=max(v), peak_source="steamcharts_hourly", average=round(sum(v) / len(v), 1), average_source="steamcharts_hourly", hourly_samples=len(v))
+        elif d in D and d < str(today) and not D[d]["average"]: D[d]["hourly_samples"] = len(v)
+    for d, v in peak_daily.items():
+        if (r := D.get(str(d))) and not r["peak"]: r.update(peak=v, peak_source="steamcharts_daily")
+    with open(DATA / "players_daily.csv", "w", newline="") as f: w = csv.DictWriter(f, list(old[0])); w.writeheader(); w.writerows(D[d] for d in sorted(D))
+    b = get(f"https://steamcharts.com/app/{APP}")
+    if b and (DATA / "players_monthly.csv").exists(): monthly(b)
+    print(f"{len(H) - n0} new hourly counts, days to {max(D)}, no average: {[d for d in sorted(D)[-10:] if not D[d]['average']] or 'none'}")
 
 
 def main():
@@ -215,12 +248,7 @@ def main():
 
     out = DATA
     b = get(f"https://steamcharts.com/app/{APP}") if done else None
-    if b:                           # monthly averages and peaks since the game appeared on Steam
-        rows = re.findall(r'month-cell[^>]*>\s*([A-Z][a-z]+ \d{4})\s*</td>\s*<td[^>]*>([\d.,]+)</td>.*?<td class="right num">([\d,]+)</td>', b.decode("utf-8", "replace"), re.S)
-        with open(out / "players_monthly.csv", "w", newline="") as f:
-            w = csv.writer(f); w.writerow(["month", "average", "peak"])
-            for m, a, p in reversed(rows):
-                w.writerow([f"{datetime.strptime(m, '%B %Y'):%Y-%m}", a.replace(",", ""), p.replace(",", "")])
+    if b: monthly(b)
     with open(out / "players_hourly.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["utc_time", "players"])
         for t in sorted(hourly):
@@ -257,4 +285,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    add_newest() if args.add else main()

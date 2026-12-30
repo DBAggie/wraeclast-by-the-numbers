@@ -1,0 +1,6 @@
+duckdb==2.0.1
+numpy==2.5.3
+pandas==3.0.5
+numba==0.68.1
+scipy==1.18.1
+playwright==1.63.0

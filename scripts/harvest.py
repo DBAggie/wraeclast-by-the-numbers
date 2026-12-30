@@ -9,7 +9,8 @@ import argparse, json, zipfile
 from datetime import date
 from pathlib import Path
 import numpy as np, pandas as pd
-ap = argparse.ArgumentParser(); ap.add_argument("--ninja", default="C:/Dev/poe2-data/poe1/raw_ninja"); A = ap.parse_args()
+from games import DATA
+ap = argparse.ArgumentParser(); ap.add_argument("--ninja", default=str(DATA / "poe1" / "raw_ninja")); A = ap.parse_args()
 OUT = Path(__file__).resolve().parent.parent / "data" / "poe1" / "harvest.json"; FIRST, LAST = 22, 42
 LEAGUES = [("3.9", "Metamorph", "2019-12-13"), ("3.10", "Delirium", "2020-03-13"), ("3.11", "Harvest", "2020-06-19"), ("3.12", "Heist", "2020-09-18"), ("3.13", "Ritual", "2021-01-15"), ("3.14", "Ultimatum", "2021-04-16"), ("3.15", "Expedition", "2021-07-23")]
 V = [v for v, *_ in LEAGUES]; ON = ["3.11", "3.13"]

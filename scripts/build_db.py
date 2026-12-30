@@ -9,10 +9,11 @@ Usage:  python build_db.py [--game poe2] [--data C:/Dev/poe2-data] [--db PATH] [
 import argparse, time
 from pathlib import Path
 import duckdb
+from games import DATA
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--game", choices=["poe1", "poe2"], default="poe2")
-ap.add_argument("--data", default="C:/Dev/poe2-data")
+ap.add_argument("--data", default=str(DATA))
 ap.add_argument("--db", default="", help="default: poe1.duckdb or poe2.duckdb inside --data")
 ap.add_argument("--max-seconds", type=int, default=0)
 a = ap.parse_args()

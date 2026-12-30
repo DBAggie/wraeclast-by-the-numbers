@@ -8,8 +8,8 @@ import csv, json, re, statistics as S, sys
 from datetime import date, timedelta
 from pathlib import Path
 import duckdb
-from games import GAMES, feed_leagues
-db = sys.argv[sys.argv.index("--db") + 1] if "--db" in sys.argv else "C:/Dev/poe2-data/poe1/poe1.duckdb"; D = Path(__file__).resolve().parent.parent / "data" / "poe1"
+from games import DATA, GAMES, feed_leagues
+db = sys.argv[sys.argv.index("--db") + 1] if "--db" in sys.argv else str(DATA / "poe1.duckdb"); D = Path(__file__).resolve().parent.parent / "data" / "poe1"
 P = {r["date_utc"]: float(r["average"]) for r in csv.DictReader(open(D / "players_daily.csv", encoding="utf-8")) if r["average"]}
 LG = [q for q in feed_leagues(GAMES["poe1"]) if re.match(r"\d", q[0])]; V = [q[0] for q in LG]; st = {v: date.fromisoformat(s) for v, _, s, _ in LG}; c = duckdb.connect(db, read_only=True); C = "Currency/Currency"
 c.execute("create temp table lg(v varchar, league varchar, s date, e date)"); c.executemany("insert into lg values (?,?,?::date,nullif(?, '')::date)", LG); on = lambda v, n: P.get((st[v] + timedelta(days=n)).isoformat())

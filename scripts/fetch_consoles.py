@@ -8,8 +8,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import duckdb
-from games import GAMES, feed_leagues
-db = sys.argv[sys.argv.index("--db") + 1] if "--db" in sys.argv else "C:/Dev/poe2-data/poe1/poe1.duckdb"
+from games import DATA, GAMES, feed_leagues
+db = sys.argv[sys.argv.index("--db") + 1] if "--db" in sys.argv else str(DATA / "poe1.duckdb")
 F = Path(__file__).resolve().parent.parent / "data" / "poe1" / "consoles.csv"; HEAD = ["league", "day", "hour_utc", "platform", "divines_traded", "markets"]
 DV = "Metadata/Items/Currency/CurrencyModValues"; now = datetime.now(timezone.utc)
 old = list(csv.DictReader(open(F, encoding="utf-8"))) if F.exists() else []; done = {r["league"] for r in old if int(r["day"]) == 35}

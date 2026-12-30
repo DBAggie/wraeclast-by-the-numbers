@@ -10,9 +10,9 @@ import argparse, json, zipfile
 from datetime import date, timedelta
 from pathlib import Path
 import numpy as np, pandas as pd
-from games import POE1, ROOT
+from games import DATA, POE1, ROOT
 
-ap = argparse.ArgumentParser(); ap.add_argument("--data", default="C:/Dev/poe2-data"); a, _ = ap.parse_known_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--data", default=str(DATA)); a, _ = ap.parse_known_args()
 D = ROOT / "data" / "poe1"; RAW = Path(a.data) / "poe1" / "raw_ninja"
 NAMES = {"Divine Orb": "div", "Exalted Orb": "ex", "Orb of Annulment": "ann", "Fracturing Orb": "fra", "Valdo's Puzzle Box": "val", "Mirror Shard": "msh", "The Apothecary": "apo", "Hinekora's Lock": "hin",
          "House of Mirrors": "hou", "Mirror of Kalandra": "mir", "Headhunter": "hh"}
@@ -42,6 +42,9 @@ for v, _, name, s, e, _ in POE1["events"]:                                      
         for dt, p in q[(q.Name == "Headhunter") & q.Confidence.isin(["High", "Medium"])].groupby("Date").Value.median().items():
             d = (date.fromisoformat(dt) - date.fromisoformat(s)).days
             if d >= 0 and dt <= e: rows.append([v, m, date.fromisoformat(dt), d, "hh", p, "poe.ninja"])
+got = {(q[0], q[1], q[4]) for q in rows}; past = pd.read_csv(D / "long_prices.csv", dtype={"league": str}) if (D / "long_prices.csv").exists() else None
+if past is not None:                                                                    # leagues whose files aren't here: their prices as worked out before
+    rows += [[r.league, r.mode, r.date_utc, r.day, r.item, r.chaos, r.source] for r in past[past.source == "poe.ninja"].itertuples() if (r.league, r.mode, r.item) not in got]
 eco = pd.read_csv(D / "economy_daily.csv", dtype={"league": str}); eco = eco[(eco.enough_trades == 1) & eco.league.isin([q[0] for q in L])]
 ch = eco[eco.currency == "chaos"].set_index(["league", "mode", "day"]).per_divine
 for r in eco.itertuples():

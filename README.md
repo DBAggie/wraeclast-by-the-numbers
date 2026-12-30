@@ -23,9 +23,23 @@ The open questions are on [the Help page](https://wraeclastbythenumbers.com/help
 
 To look at the site on your own computer, run `python -m http.server` in this folder and open http://localhost:8000.
 
+## It updates itself
+
+Every morning at 10:41 UTC, `.github/workflows/update.yml` runs on GitHub. It downloads new trades and player counts, works everything out again (`scripts/update.py`), checks the
+result (`scripts/check_update.py`), builds the pages and publishes them. Nothing is published if a step fails or a number looks wrong: the site stays as it was, and the issue
+"The daily update needs a look" says why. The same issue lists sentences that no longer fit the data. A change to `source/` or `assets/` is built and published right after the push.
+
+- The trade history (about 800 MB) and the results of the last update are kept in GitHub's cache. If they are ever lost, the next run downloads everything from GGG's feed again, which takes a few hours.
+- Player counts, reviews, achievements, console trades and the forecast record can't all be downloaded again, so each update saves them in `data/` here. Other files in `data/` are a snapshot from the day they were last committed. The site always has the current ones.
+- Sentences about the running leagues are in `source/facts.py`. A page uses them as `{=name=}`. The date in `source/checked.txt` is when a person last read all text against the data.
+- `python scripts/update.py --no-download` works everything out again on your own computer.
+
+**When a new league starts**, the update holds until the league is known. Add its name and first day in `scripts/games.py`, give the league before it an end date, set `now`, and write its texts.
+When poe.ninja publishes a finished Path of Exile 1 league, run `fetch_ninja.py` (add the league's name there first), then `market.py --game poe1 --listings`, `market_other.py`, `analyze_long.py` and `harvest.py`, and commit `data/`.
+
 ## Run it
 
-One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in this order. Path of Exile 2:
+One-time setup: `pip install -r scripts/requirements.txt`. The steps below are what `scripts/update.py` runs. By hand, from this folder, in this order. Path of Exile 2:
 
     python scripts/fetch_exchange.py      # new trade hours to C:\Dev\poe2-data
     python scripts/fetch_players.py       # Steam player counts
@@ -87,7 +101,7 @@ To see which figures a change moved, press every button on every page before and
 The text file with a long code as its name proves to search engines that we own the site (IndexNow), and `googledd7c34ff2d60bea6.html` does the same for
 Google Search Console. Keep both. `CNAME` holds the site's address for GitHub Pages, so don't delete it.
 
-Re-running the scripts above updates every chart. Headlines and sentences in `source/pages/` are written by hand, so check them against the new numbers.
+Re-running the scripts above updates every chart. Most headlines and sentences in `source/pages/` are written by hand, so check them against the new numbers.
 
 The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 1 in `data/poe1/`.
 
@@ -111,6 +125,7 @@ The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 
 | achievements.csv | Percent of Steam players with each achievement, one snapshot per day |
 | all_platforms.csv | Player totals for all platforms that GGG has announced, next to Steam |
 | patch_changes.json | What balance changes did to prices, and how many different items were traded on the first days of each league |
+| poe1/listings.json.gz | Daily poe.ninja prices of leagues before 3.25, for the Trading page. Made by `market.py --game poe1 --listings` |
 | poe1/consoles.csv | Divine Orbs traded on PC, PlayStation and Xbox in the same hours, every fourth hour |
 
 ## Trading files (made by market.py and market_other.py)

@@ -7,3 +7,4 @@ raw_exchange/
 .env
 node_modules/
 .wrangler/
+results.tar

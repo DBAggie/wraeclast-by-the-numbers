@@ -10,10 +10,10 @@ import json, re, shutil, sys, zipfile
 from datetime import date
 from pathlib import Path
 import pandas as pd
-from games import POE1 as G, ROOT
+from games import DATA, POE1 as G, ROOT
 from market_stats import PER, SLOT, levels, hold_pick, sell_pick, sig, tested
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-NINJA = Path(arg("--ninja", "C:/Dev/poe2-data/poe1/raw_ninja")); OUT = ROOT / "data/market/poe1"; X = json.loads((OUT / "index.json").read_text(encoding="utf-8")); BLOCK = 20
+NINJA = Path(arg("--ninja", str(DATA / "poe1" / "raw_ninja"))); OUT = ROOT / "data/market/poe1"; X = json.loads((OUT / "index.json").read_text(encoding="utf-8")); BLOCK = 20
 on = {re.sub(r" \(2\)$", "", r[0]) for r in X["items"]}; SKIP = ["BaseType", "ClusterJewel", "Flask", "Wombgift", "ValdoMap", "HelmetEnchant", "ImbuedGem", "ShrineBelt"]
 KIND = {"SkillGem": "gems", "ForbiddenJewel": "jewels", "UniqueJewel": "jewels", "UniqueArmour": "armour", "UniqueWeapon": "weapons", "UniqueAccessory": "accessories", "UniqueFlask": "flasks"}
 L = [(v, n, s, e) for v, n, _, s, e, _ in G["leagues"]]; L = [q for q in L[[q[0] for q in L].index("3.19"):] if (NINJA / f"{q[1]}.zip").exists()]
