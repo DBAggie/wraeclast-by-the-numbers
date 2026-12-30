@@ -1,0 +1,32 @@
+<section class="hero"><div class="w">
+<p class="kick">Path of Exile 1 trading</p><h1>Quick flips pay on quiet items, not on busy ones</h1>
+<p>For players who treat the currency exchange as a market. Pick any item to see its price in every league, what buying low and selling high returned, and when it sold best.</p></div></section>
+<!--include:trading-->
+<section class="sec" aria-label="Items outside the exchange" id="other" data-short="Outside the exchange" data-part="The whole market"><div class="w">
+<h2>Items outside the exchange</h2>
+<p class="lead">Uniques, gems, beasts and other goods that players sell to each other directly. These are asking prices from poe.ninja, not completed trades, so they can't show a margin.</p>
+<template data-if="o.wait"><p class="cap" role="status">Loading the list…</p></template>
+<template data-if="o.ready"><div>
+<form class="fi" data-on-submit="{{ o.find }}"><label for="find-other">Find a unique, gem or other item</label><div class="frow"><span class="inp"><input id="find-other" data-on-focus="{{ o.type }}" list="other-names" placeholder="Headhunter" autocomplete="off" spellcheck="false"></span><button type="submit">Open</button></div><datalist id="other-names"><template data-for="o.names" data-as="n"><option data-set-value="{{ n.n }}"></option></template></datalist></form>
+<div aria-live="polite"><template data-if="o.say"><p class="cap">{{ o.say.t }}</p><div class="bs mt1"><template data-for="o.say.l" data-as="b"><button class="b" data-on-click="{{ b.pick }}">{{ b.n }}</button></template></div></template><template data-if="o.wait"><p class="cap">{{ o.wait }}</p></template></div>
+<h3 class="h2s mt3">{{ o.name }}</h3>
+<div class="stack mt2"><div class="bs"><span>Priced in</span><template data-for="o.units" data-as="b"><button class="b" data-on-click="{{ b.pick }}" data-set-aria-pressed="{{ b.on }}">{{ b.name }}</button></template></div>
+<div class="picks2"><label><span>League in front</span><select data-key="ov" data-set-data-v="{{ o.lg }}" data-on-change="{{ setLg }}"><template data-for="o.leagues" data-as="l"><option data-set-value="{{ l.v }}">{{ l.n }}</option></template></select></label></div></div>
+<template data-if="o.only"><p class="note">{{ o.only }}</p></template>
+<template data-if="o.chart"><wbn-chart data-prop-spec="{{ o.chart }}"></wbn-chart></template>
+<p class="note">Leagues since 3.19. poe.ninja publishes its files after a league ends, so 3.30 isn't here yet.</p>
+<h3 class="mt3">When it sold best</h3>
+<template data-if="o.sell.none"><p class="p2">{{ o.sell.none }}</p></template>
+<template data-if="o.sell.spec"><div><p class="p2">{{ o.sell.text }}</p><p class="verdict mt1"><i data-set-class="{{ o.sell.vd }}"></i>{{ o.sell.word }}</p><p class="cap">{{ o.sell.test }}</p><wbn-chart data-prop-spec="{{ o.sell.spec }}"></wbn-chart></div></template>
+<h3 class="mt3">Bought and held</h3><p class="p2">{{ o.hold.text }}{{ o.hold.none }}</p><template data-if="o.hold.test"><p class="cap">{{ o.hold.test }}</p></template>
+<div class="picks2 mt1"><label><span>Bought in</span><select data-key="a3" data-set-data-v="{{ a }}" data-on-change="{{ setA }}"><template data-for="periods" data-as="l"><option data-set-value="{{ l.v }}">{{ l.n }}</option></template></select></label></div>
+<template data-if="o.hold.spec"><wbn-chart class="short" unit="What 1 became by the time of sale" label="What it was worth when sold later, in every league" first="Sold in" data-prop-spec="{{ o.hold.spec }}"></wbn-chart></template>
+<h3 class="h2s mt3">All {{ o.total }} of them</h3>
+<div class="picks2 mt2"><label><span>Rank by</span><select data-key="ork" data-set-data-v="{{ o.rk }}" data-on-change="{{ o.setRk }}"><template data-for="o.ranks" data-as="l"><option data-set-value="{{ l.v }}">{{ l.n }}</option></template></select></label><label><span>Kind</span><select data-key="okd" data-set-data-v="{{ o.kd }}" data-on-change="{{ o.setKd }}"><template data-for="o.kinds" data-as="l"><option data-set-value="{{ l.v }}">{{ l.n }}</option></template></select></label></div>
+<p class="cap" aria-live="polite">{{ o.count }} items. Prices are from the last week of {{ o.last }}.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Items outside the exchange, ranked"><table class="t"><thead><tr><th scope="col">Item</th><th scope="col">Asking price, in Chaos</th><th scope="col">Best time to sell, tested</th><th scope="col">Buy and hold, tested</th></tr></thead><tbody><template data-for="o.list" data-as="r"><tr><th scope="row"><button class="lk" data-on-click="{{ r.pick }}">{{ r.n }}</button></th><td>{{ r.price }}</td><td>{{ r.sell }}<div class="sm t3">{{ r.sellS }}</div></td><td>{{ r.hold }}<div class="sm t3">{{ r.holdS }}</div></td></tr></template></tbody></table></div>
+<template data-if="o.more"><p class="mt2"><button class="b" data-on-click="{{ o.next }}">Show more</button></p></template>
+<p class="note">Kept: items with a price on at least 30 days of {{ o.last }} and worth at least 5 Chaos Orbs there. Left out: ordinary base items, cluster jewels and flasks, because the files don't say which item level a price belongs to, and Valdo's maps, because no two are alike. Across all of them, the best week chosen from other leagues beat the average in {{ o.test }} of tests. Prices by <a href="https://poe.ninja/poe1/data">poe.ninja</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</div></template>
+</div></section>
+<script>start(Trading);</script>

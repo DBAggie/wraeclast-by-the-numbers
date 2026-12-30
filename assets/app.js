@@ -91,7 +91,7 @@ const nav = performance.getEntriesByType && performance.getEntriesByType('naviga
 function start(Component, old, allowed) {
   const page = new Component(), { f, update } = piece(document.getElementById('page')), app = document.getElementById('app'), q = new URLSearchParams(location.search), want = decodeURIComponent(location.hash.slice(1)), at = document.body.dataset.at; let asked = false;
   page.first = { ...page.state }; if (old && at) page.state[old] = page.first[old] = at;
-  for (const [key, k] of Object.entries(Component.keep || {})) if (q.has(key)) { const v = q.get(key); if (/^[\w. -]{1,24}$/.test(v)) { page.state[k] = typeof page.first[k] === 'number' ? +v : v; asked = true; } }
+  for (const [key, k] of Object.entries(Component.keep || {})) if (q.has(key)) { const v = q.get(key); if (/^[\w. -]{1,64}$/.test(v)) { page.state[k] = typeof page.first[k] === 'number' ? +v : v; asked = true; } }
   if (old && allowed.includes(want)) { page.state[old] = want; asked = true; }
   page.update = update; try { page.draw(); } catch (e) { page.state = { ...page.first }; page.draw(); }
   const saved = app.childElementCount; const set = page.setState.bind(page); page.setState = (c) => { page.touched = true; set(c); };

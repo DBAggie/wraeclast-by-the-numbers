@@ -22,6 +22,7 @@ P = {
     "poe1/index.html": ("Path of Exile player count history and league statistics since 2013", "Thirteen years of PoE leagues in numbers: Steam player counts, league starts, currency prices, patches and exploits, from Domination to Covens of Umbra.", "Path of Exile 1"),
     "poe1/players.html": ("Path of Exile player count by league, 2013 to now", "How many people played each PoE league on Steam, how fast they left, how many came back for the next one, and why some leagues did better.", "Path of Exile 1 player counts"),
     "poe1/economy.html": ("Path of Exile currency prices by league: Divine, Chaos, Mirror", "PoE currency prices since 2016: what a Divine, Mirror, Hinekora's Lock or Headhunter cost in each league, when prices calm down, and what held its value.", "Path of Exile 1 economy"),
+    "poe1/trading.html": ("Path of Exile currency exchange trading: prices, margins and when to sell", "Price history of every item on PoE's currency exchange in each league, what quick flips and longer holds returned, and the best weeks to sell fossils, cards, scarabs and more.", "Path of Exile 1 trading"),
     "poe1/events.html": ("Path of Exile patches and exploits: what they did to players and prices", "What happened to PoE's player count and currency prices around each big patch, bug, exploit and Path of Exile 2 league start, compared with a normal week.", "Path of Exile 1 events"),
     "poe1/outlook.html": ("Path of Exile 3.30 outlook: player count and price forecasts", "Where PoE 3.30 Covens of Umbra could go next, based on earlier leagues, with a public scorecard of how our forecasts turn out.", "Path of Exile 1 forecasts"),
     "poe1/leagues.html": ("Every Path of Exile league: players, prices and events", "All 42 PoE leagues since 2013. Pick one to see its Steam player count, currency prices, patches and what could have shaped it.", ""),
@@ -30,6 +31,7 @@ P = {
     "poe2/index.html": ("Path of Exile 2 player count and economy since Early Access", "PoE 2 in numbers: Steam player counts for every league, currency prices, what patches and exploits changed, and what may come next.", "Path of Exile 2"),
     "poe2/players.html": ("Path of Exile 2 player count by league, Early Access to 1.0", "How many people played each PoE 2 league on Steam, how long they stayed, what free weekends did, and how 1.0 compares.", "Path of Exile 2 player counts"),
     "poe2/economy.html": ("Path of Exile 2 currency prices: Divine, Exalted, Chaos, Mirror", "Which PoE 2 currency held its value in each league, how far prices swing, and when the market calms down.", "Path of Exile 2 economy"),
+    "poe2/trading.html": ("Path of Exile 2 currency exchange trading: prices, margins and when to sell", "Price history of every item on the PoE 2 currency exchange in each league, what quick flips and longer holds returned, and the best weeks to sell omens, runes, gems and more.", "Path of Exile 2 trading"),
     "poe2/events.html": ("Path of Exile 2 patches and exploits: effect on players and prices", "What the temple exploit, nerfs, content patches and other events did to PoE 2's player count and currency prices.", "Path of Exile 2 events"),
     "poe2/outlook.html": ("Path of Exile 2 1.0 outlook: player count and price forecasts", "How many people may play PoE 2 1.0 in the coming weeks, based on earlier leagues, with a public scorecard of how our forecasts turn out.", "Path of Exile 2 forecasts"),
     "poe2/leagues.html": ("Every Path of Exile 2 league: players, prices and events", "All PoE 2 leagues since Early Access. Pick one to see its Steam player count, currency prices and what happened when.", ""),
@@ -39,7 +41,7 @@ P = {
 
 OPEN = bool(json.loads((R / "data/characters/api.json").read_text())["url"])          # is the server for characters running?
 if OPEN: P["characters.html"] = ("Add your Path of Exile character to a free, anonymous build database", "Share a level 90 or higher PoE 1 or PoE 2 character from Path of Building. Names and accounts are taken out in your browser. Anyone can download the data.", "")
-NAV = [("index", "Overview"), ("players", "Players"), ("economy", "Economy"), ("leagues", "Leagues"), ("events", "Patches &amp; exploits"), ("outlook", "Forecast"), ("methods", "Methods")]
+NAV = [("index", "Overview"), ("players", "Players"), ("economy", "Economy"), ("trading", "Trading"), ("leagues", "Leagues"), ("events", "Patches &amp; exploits"), ("outlook", "Forecast"), ("methods", "Methods")]
 PART = {k: html.unescape(n) for k, n in NAV} | {"compare": "Compare two leagues"}
 COUNT = """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "cc82583eda534d6f8d2262a5e9ecb604"}'></script>\n"""          # visits to the site, without cookies
 esc = lambda s: html.escape(s, quote=True)
@@ -53,7 +55,7 @@ FULL = {"poe1": "Path of Exile 1", "poe2": "Path of Exile 2"}
 slug = lambda v, n: re.sub(r"[^a-z0-9.]+", "-", f"{v} {n}".lower().replace("'", "")).strip("-")
 name_of = lambda v, n: f"{v} {n}" if v[0].isdigit() else n
 LEAGUES = {g: [(l["v"], l["name"], f"{g}/league/{slug(l['v'] if l['v'][0].isdigit() else '', l['name'])}.html", l) for l in list(reversed(D[g]["leagues"])) + list(reversed(D[g].get("side", [])))] for g in D}          # newest first, then the short events
-V = hashlib.sha1(b"".join((R / f).read_bytes() for f in ["assets/app.js", "assets/chart.js", "assets/site.js", "assets/style.css", "assets/poe1.js", "assets/poe2.js", "assets/character.js", "assets/characters-page.js", "data/site_data.json", "data/poe1/site_data.json", "data/compare.json"])).hexdigest()[:8]          # new whenever code or data change, so nobody gets half of an update
+V = hashlib.sha1(b"".join((R / f).read_bytes() for f in ["assets/app.js", "assets/chart.js", "assets/site.js", "assets/style.css", "assets/poe1.js", "assets/poe2.js", "assets/trading.js", "data/market/poe1/index.json", "data/market/poe2/index.json", "assets/character.js", "assets/characters-page.js", "data/site_data.json", "data/poe1/site_data.json", "data/compare.json"])).hexdigest()[:8]          # new whenever code or data change, so nobody gets half of an update
 
 def ld(p, title, desc, crumbs):
     out = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": url(p), "dateModified": LAST, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": NAME, "url": SITE}}]
@@ -98,7 +100,7 @@ def footer(p):
 """
 
 def menu(p):          # the same pages as the footer, in a panel. Without script, Menu leads to the footer
-    g, part, up = places(p); one = "leagues" if part == "compare" else part; cur = lambda x: ' aria-current="page"' if x else ""; about = {"index": "The story so far", "players": "League starts, and how long people stay", "economy": "Prices, trade and when to buy", "leagues": "Every league, and any two side by side", "events": "What they did to players and prices", "outlook": "Where this league could go, and our record", "methods": "How every number is worked out"}
+    g, part, up = places(p); one = "leagues" if part == "compare" else part; cur = lambda x: ' aria-current="page"' if x else ""; about = {"index": "The story so far", "players": "League starts, and how long people stay", "economy": "Prices, trade and when to buy", "trading": "Every item's price, margins and best time to sell", "leagues": "Every league, and any two side by side", "events": "What they did to players and prices", "outlook": "Where this league could go, and our record", "methods": "How every number is worked out"}
     G = g or "poe1"; pages = "".join(f'<a href="{up}{G}/{"" if k == "index" else k + ".html"}"{cur(g and k == one)}><b>{n}</b><span>{about[k]}</span></a>' for k, n in NAV)
     return f'<dialog class="sheet" id="menu" aria-label="Menu"><div class="shh"><span class="serif">Menu</span><button type="button" class="xb" data-close>{icon("close")}Close</button></div><div class="shb">{switch(p, " wide-sw")}<h2>{FULL[G]}{'' if g else '. Path of Exile 2 has the same pages'}</h2><nav class="big-links" aria-label="Pages">{pages}</nav><h2>The site</h2><nav class="big-links" aria-label="Site pages"><a href="{up or "./"}"{cur(p == "index.html")}><b>Home</b><span>Short answers, and a way in</span></a><a href="{up}1-vs-2.html"{cur(p == "1-vs-2.html")}><b>The two games compared</b><span>Size, coming back, visits, prices</span></a><a href="{up}help.html"{cur(p == "help.html")}><b>Unsolved questions</b><span>What we can\'t explain. Were you there?</span></a>' + (f'<a href="{up}characters.html"{cur(p == "characters.html")}><b>Add your character</b><span>Anonymous, level 90 and up</span></a>' if OPEN else "") + "</nav></div></dialog>\n"
 
@@ -146,7 +148,7 @@ def finder(up):          # find a league by its name or number. Without script t
     return f'<form class="fi" data-finder><label for="find">Find a league</label><div class="frow"><span class="inp">{icon("find")}<input id="find" list="leagues" placeholder="Ritual or 3.13" autocomplete="off" spellcheck="false"></span><button type="submit">Open</button></div><output aria-live="polite"></output><datalist id="leagues">{opts}</datalist></form>'
 
 def page(p, title, desc, crumbs, content, scripts, body_at="", rail=True):
-    g, part, up = places(p); src = {"poe1": "data/poe1/site_data.json", "poe2": "data/site_data.json"}.get(g, "data/compare.json"); live = "{{" in content
+    g, part, up = places(p); src = {"poe1": "data/poe1/site_data.json", "poe2": "data/site_data.json"}.get(g, "data/compare.json"); src = f"data/market/{g}/index.json" if part == "trading" else src; live = "{{" in content
     content = content.replace("<!--finder-->", finder(up)).replace("<!--data-day-->", day(LAST)); hero = ""
     m = re.match(r'\s*<section class="hero[^"]*".*?</section>\n?', content, re.S)
     if m and "{{" not in m[0]: hero = m[0]; content = content[m.end():]
@@ -182,7 +184,7 @@ def page(p, title, desc, crumbs, content, scripts, body_at="", rail=True):
 """
     noscript = f'<noscript><p class="load-error">The buttons on this page need JavaScript. Without it you see a saved copy. The data is <a href="{GH}">on GitHub</a>.</p></noscript>\n' if live else ""
     main = f'{hero}{bar}<div class="{"cols" if nav else "plain"}">{nav}<div id="app">' + ("" if live else content) + "</div></div>"
-    js = f'<script src="{up}assets/site.js?v={V}" defer></script>\n' + (f'<script src="{up}assets/chart.js?v={V}"></script>\n<script src="{up}assets/app.js?v={V}"></script>\n' + (f'<script src="{up}assets/{g}.js?v={V}"></script>\n' if g else "") if live else "")
+    js = f'<script src="{up}assets/site.js?v={V}" defer></script>\n' + (f'<script src="{up}assets/chart.js?v={V}"></script>\n<script src="{up}assets/app.js?v={V}"></script>\n' + (f'<script src="{up}assets/{"trading" if part == "trading" else g}.js?v={V}"></script>\n' if g else "") if live else "")
     if g and hero: hero = re.sub(r'(<p class="kick">[^<]*)', lambda q: q[1] + f'<span class="kd">, data to {day(D[g]["players_to"])}</span>', hero, count=1)
     k = [x for x, _ in NAV]; o = {"poe1": "poe2", "poe2": "poe1"}.get(g); nx = k[(k.index(part) + 1) % len(k)] if g and part in k else "leagues" if g else None
     card = lambda u, a, c: f'<a class="go" href="{u}"><b>{a}</b><small>{c}</small></a>'; file = lambda a, x: f"{up}{a}/" + ("" if x == "index" else x + ".html")
@@ -248,9 +250,15 @@ N = [0]
 pages = []
 def source(p):
     t = (SRC / p).read_text(encoding="utf-8"); t = re.sub(r"<!--include:(\w+)-->", lambda m: rd(f"source/parts/{m[1]}.html"), t); i = t.find("<script"); return (t, "") if i < 0 else (t[:i], t[i:])
+TRADE = {"poe1": {"old": " Leagues before 3.25 use poe.ninja's listing prices. Before 3.19 there is no price in Divines, because the Divine wasn't the main currency then.", "melt": "Early in a league the Chaos Orb loses value against the Divine, week after week. Measured in Chaos, almost everything looks like a good investment. Divines are what players save in, so a gain in Divines is a real one. You can switch to Chaos to see the difference.",
+             "listlead": "After the second week, quick flips on the 25 most-traded items returned next to nothing in our test. Items outside the top 300 returned a quarter or more, but fewer than 35 Divines' worth of each changes hands in a day.", "odds": "Buying in week 2 and holding made a profit in 61% of tests. Buying in weeks 7 and 8 lost more often than it won. Selling farmed items in the best week beat the average in 75%.", "db": "https://poedb.tw/us/Currency_Exchange", "dbn": "PoEDB", "feed": "Prices come from the PC exchange. Consoles have markets of their own."},
+    "poe2": {"old": "", "melt": "The Exalted Orb loses value against the Divine in every league. Measured in Exalted, almost everything looks like a good investment. Divines are what players save in, so a gain in Divines is a real one. You can switch to Exalted or Chaos to see the difference.",
+             "listlead": "From the third week on, quick flips on the 25 most-traded items lost money in our test, up to 4% a flip. Items outside the top 300 returned about a third or more, but far less of each changes hands in a day.", "odds": "Buying in week 2 and holding made a profit in 65% of tests, and buying in week 3 in 72%. Selling what you farm in the best week beat the average in 63%.", "db": "https://poe2db.tw/us/Currency_Exchange", "dbn": "PoE2DB", "feed": "Prices come from GGG's public exchange feed."}}
 def fill(p, t):          # the parts of a page that come from the data
     g, part, up = places(p); link = lambda a, v: up + next(u for x, _, u, _ in LEAGUES[a] if x == v)
     t = re.sub(r"<!--league:(?:(poe\d):)?([\w. ]+)-->", lambda m: link(m[1] or g, m[2]), t); t = re.sub(r'href="((?:\.\./)?(?:poe\d/)?)leagues\.html#([\d.]+)"', lambda m: f'href="{link((re.search("poe.", m[1]) or [g])[0], m[2])}"', t)
+    if part == "trading":
+        for k, x in TRADE[g].items(): t = t.replace(f"<!--{k}-->", x)
     for k, f in {"home-hero": home_hero, "tape-inner": tape, "sky": lambda: over(g), "tape": lambda: f'<div class="w first">{tape()}<div class="routes"><a class="go" href="poe1/"><b><i class="dot" style="background:var(--poe1)"></i>Path of Exile 1</b><small>42 leagues since 2013, plus three events</small></a><a class="go" href="poe2/"><b><i class="dot" style="background:var(--poe2)"></i>Path of Exile 2</b><small>7 leagues since December 2024</small></a></div></div>', "stamp": lambda: f'Path of Exile 1 data to {day(D["poe1"]["players_to"])}, Path of Exile 2 to {day(D["poe2"]["players_to"])}.', "list": lambda: league_list(g), "sections": sections}.items():
         if f"<!--{k}-->" in t: t = t.replace(f"<!--{k}-->", f())
     return t

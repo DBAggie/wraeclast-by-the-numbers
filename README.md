@@ -42,6 +42,7 @@ One-time setup: `pip install duckdb numpy pandas`. Then, from this folder, in th
     python scripts/supply_per_player.py   # data/poe1/supply_per_player.json, amounts traded per player, for Keepers and Mirage
     python scripts/patch_changes.py       # data/patch_changes.json, prices before and after balance changes, needs both games
     python scripts/categories.py          # everything players trade, by kind. Same with --game poe1
+    python scripts/market.py              # data/market/poe2/, every item's prices, quick flips, holds and best times to sell. Same with --game poe1
 
 Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
 
@@ -59,6 +60,7 @@ Path of Exile 1 uses the same scripts with `--game poe1`, plus three of its own:
     python scripts/sensitivity.py         # data/poe1/sensitivity.json, the weak-league results under other rules
     python scripts/harvest.py             # data/poe1/harvest.json, prices around Harvest crafting, only when the poe.ninja files change
     python scripts/trading.py             # data/trading.json, trading before and after offline selling, needs both games
+    python scripts/market_other.py        # data/market/poe1/other/, uniques, gems and more from poe.ninja, after market.py --game poe1
     python scripts/export_poe1.py         # data/poe1/site_data.json
 
 Leagues, dates and currencies of both games are in `scripts/games.py`.
@@ -110,6 +112,17 @@ The files below exist for both games: Path of Exile 2 in `data/`, Path of Exile 
 | all_platforms.csv | Player totals for all platforms that GGG has announced, next to Steam |
 | patch_changes.json | What balance changes did to prices, and how many different items were traded on the first days of each league |
 | poe1/consoles.csv | Divine Orbs traded on PC, PlayStation and Xbox in the same hours, every fourth hour |
+
+## Trading files (made by market.py and market_other.py)
+
+| File in data/market/ | Contents |
+|---|---|
+| poe1/index.json, poe2/index.json | Leagues, periods, daily rates, days left out, and one row per item with its results |
+| poe1/NNN.json, poe2/NNN.json | Ten items each: daily prices per league in Chaos Orbs (Path of Exile 1) or Exalted Orbs (Path of Exile 2), units traded and quick flips |
+| poe1/other.json, poe1/other/NNN.json | The same for items that don't trade on the exchange: asking prices from poe.ninja, CC BY-SA 3.0 |
+| gold-poe1.json, gold-poe2.json | Gold per unit asked for, from PoEDB and PoE2DB, read on December 29, 2026 |
+
+The sums are in `scripts/market_stats.py`, and `assets/trading.js` repeats them in the browser. Item names come from [repoe-fork](https://repoe-fork.github.io/).
 
 ## Story files (made by analyze_story.py)
 
