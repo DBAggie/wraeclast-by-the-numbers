@@ -11,30 +11,30 @@ league,measure,lag_days,days_used,correlation,low95,high95
 3.29,trade volume,0,35,-0.120,-0.200,0.333
 3.29,exalted per divine,0,35,-0.244,-0.456,0.080
 3.29,mirror price,0,35,-0.209,-0.332,0.205
-3.30,trade volume,0,42,0.624,0.036,0.892
-3.30,exalted per divine,0,42,0.031,-0.250,0.330
-3.30,mirror price,0,42,0.100,-0.537,0.441
-Phrecia,trade volume,0,44,0.077,-0.335,0.463
-Phrecia,exalted per divine,0,44,-0.098,-0.353,0.195
-Phrecia,mirror price,0,44,-0.353,-0.527,-0.181
-all,exalted per divine,-3,282,-0.004,-0.129,0.110
-all,exalted per divine,-2,288,0.045,-0.063,0.184
-all,exalted per divine,-1,294,-0.051,-0.223,0.022
-all,exalted per divine,0,300,-0.029,-0.090,0.109
-all,exalted per divine,1,296,0.125,0.022,0.212
-all,exalted per divine,2,292,0.026,-0.081,0.135
-all,exalted per divine,3,288,-0.055,-0.144,0.054
-all,mirror price,-3,280,-0.125,-0.241,-0.042
-all,mirror price,-2,286,-0.071,-0.144,0.031
-all,mirror price,-1,292,-0.015,-0.142,0.053
-all,mirror price,0,298,0.055,-0.101,0.133
-all,mirror price,1,295,0.052,-0.046,0.209
-all,mirror price,2,292,0.060,-0.042,0.167
-all,mirror price,3,288,0.074,-0.023,0.172
-all,trade volume,-3,282,-0.074,-0.202,0.068
-all,trade volume,-2,288,-0.006,-0.080,0.104
-all,trade volume,-1,294,0.121,-0.001,0.213
-all,trade volume,0,300,0.135,-0.014,0.339
-all,trade volume,1,296,0.060,-0.090,0.225
-all,trade volume,2,292,0.075,-0.027,0.172
-all,trade volume,3,288,0.051,-0.043,0.203
+3.30,trade volume,0,43,0.619,0.078,0.883
+3.30,exalted per divine,0,43,0.033,-0.222,0.340
+3.30,mirror price,0,43,0.086,-0.526,0.416
+Phrecia,trade volume,0,44,0.077,-0.338,0.470
+Phrecia,exalted per divine,0,44,-0.098,-0.370,0.199
+Phrecia,mirror price,0,44,-0.353,-0.527,-0.187
+all,exalted per divine,-3,283,-0.001,-0.125,0.108
+all,exalted per divine,-2,289,0.044,-0.061,0.181
+all,exalted per divine,-1,295,-0.049,-0.216,0.025
+all,exalted per divine,0,301,-0.028,-0.091,0.115
+all,exalted per divine,1,297,0.125,0.021,0.211
+all,exalted per divine,2,293,0.028,-0.085,0.147
+all,exalted per divine,3,289,-0.054,-0.145,0.062
+all,mirror price,-3,281,-0.126,-0.247,-0.044
+all,mirror price,-2,287,-0.072,-0.147,0.025
+all,mirror price,-1,293,-0.017,-0.144,0.045
+all,mirror price,0,299,0.053,-0.102,0.132
+all,mirror price,1,296,0.050,-0.052,0.204
+all,mirror price,2,293,0.053,-0.044,0.166
+all,mirror price,3,289,0.069,-0.022,0.168
+all,trade volume,-3,283,-0.072,-0.200,0.062
+all,trade volume,-2,289,-0.005,-0.079,0.098
+all,trade volume,-1,295,0.119,0.001,0.224
+all,trade volume,0,301,0.136,-0.015,0.347
+all,trade volume,1,297,0.061,-0.077,0.229
+all,trade volume,2,293,0.073,-0.027,0.171
+all,trade volume,3,289,0.050,-0.050,0.197
