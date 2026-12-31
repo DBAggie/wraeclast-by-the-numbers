@@ -36,13 +36,14 @@ c.execute(f"""create or replace temp table price2 as select p.v,p.hc,p.d,p.i,uni
 c.execute(f"""create temp table val as select t.v,t.hc,t.d,a,b, case when a={D} then va when b={D} then vb when a={E} then va/ex when b={E} then vb/ex
   when a={H} then va/ch when b={H} then vb/ch else coalesce(va*x.p, vb*y.p) end dv
   from t join rate using(v,hc,d) left join price2 x on (x.v,x.hc,x.d,x.i)=(t.v,t.hc,t.d,t.a) left join price2 y on (y.v,y.hc,y.d,y.i)=(t.v,t.hc,t.d,t.b)""")
-tot = {(v, hc, d): (x, n) for v, hc, d, x, n in c.execute("select v,hc,d,sum(dv),count(*) from val group by all").fetchall() if x}
-inv = {(v, hc, d, i): x for v, hc, d, i, x in c.execute(f"select v,hc,d,i,sum(dv) from (select v,hc,d,a i,dv from val union all select v,hc,d,b,dv from val) where i in ({','.join(map(str, [D, *ID.values()]))}) group by all").fetchall() if x}
+even = lambda x: x and float(f"{x:.9g}")          # the last digits depend on how many processors did the adding. 2.5 must not become 2 on one computer and 3 on another
+tot = {(v, hc, d): (even(x), n) for v, hc, d, x, n in c.execute("select v,hc,d,sum(dv),count(*) from val group by all").fetchall() if x}
+inv = {(v, hc, d, i): even(x) for v, hc, d, i, x in c.execute(f"select v,hc,d,i,sum(dv) from (select v,hc,d,a i,dv from val union all select v,hc,d,b,dv from val) where i in ({','.join(map(str, [D, *ID.values()]))}) group by all").fetchall() if x}
 
 MIN_DIV, MIN_UNITS = 20, G["min_units"]
 rows, series = [], defaultdict(dict)
 for v, hc, d, i, units, dv, p in c.execute(f"select v,hc,d,i,units,dv,p from price2 where i in ({','.join(map(str, ID.values()))}) order by v,hc,i,d").fetchall():
-    k = NAME[i]; ok = dv is not None and p is not None and dv >= MIN_DIV and units >= MIN_UNITS.get(k, 0); day = (d - START[v]).days
+    dv, p = even(dv), even(p); k = NAME[i]; ok = dv is not None and p is not None and dv >= MIN_DIV and units >= MIN_UNITS.get(k, 0); day = (d - START[v]).days
     if ok: series[v, hc, k][day] = p
     rows.append([v, "hardcore" if hc else "softcore", d, day, k, f"{p:.6g}" if p else "", f"{1/p:.6g}" if p else "", f"{units:.0f}", f"{dv:.1f}" if dv is not None else "", int(ok)])
 def save(name, head, x):

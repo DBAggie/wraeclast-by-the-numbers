@@ -12,6 +12,15 @@ OLD = Path(sys.argv[1]); NEW = ROOT / "data"; hold, look = [], []; today = datet
 rows = lambda p: list(csv.reader(open(p, encoding="utf-8"))) if p.exists() else []; J = lambda p: json.loads(p.read_text(encoding="utf-8")); day = date.fromisoformat
 if os.environ.get("TEST_HOLD"): hold.append("This is a test of the alert. Nothing is wrong.")
 
+def same(a, b):          # equal, or one step apart in the last digit shown: that is rounding, not new data
+    if len(a) != len(b): return False
+    for x, y in zip(a, b):
+        if x == y: continue
+        try: p, q = float(x), float(y)
+        except ValueError: return False
+        if abs(p - q) > max(1.01 * 10.0 ** -min(len(s.partition(".")[2]) for s in (x, y)) if "e" not in x + y else 0, 2e-5 * abs(p)): return False
+    return True
+
 for g, G in GAMES.items():
     n = "Path of Exile " + g[-1]; o, d = OLD / G["dir"], NEW / G["dir"]; now = G["now"]
     # is it new, and is it whole?
@@ -34,6 +43,8 @@ for g, G in GAMES.items():
         if not a: continue
         if len(b) < len(a): hold.append(f"{n}: {f} lost {len(a) - len(b)} rows.")
         fixed = {tuple(r) for r in a[1:] if (r[key] != now if key is not None else r[0] < str(day(a[-1][0]) - timedelta(35)))}; gone = fixed - {tuple(r) for r in b}
+        if gone:
+            k = {"economy_daily.csv": 5, "market_daily.csv": 4, "players_daily.csv": 1, "long_prices.csv": 5, "retention.csv": 2}[f]; at = {tuple(r[:k]): r for r in b}; gone = {r for r in gone if not same(r, at.get(r[:k], ()))}
         if gone: (look if os.environ.get("ACCEPT_HISTORY") else hold).append(f"{n}: {len(gone)} rows of finished leagues or older days changed in {f}, for example {', '.join(sorted(gone)[0][:4])}.")
     # do the newest numbers make sense?
     P = [(r["date_utc"], float(r["average"])) for r in csv.DictReader(open(d / "players_daily.csv", encoding="utf-8")) if r["average"]][-9:]

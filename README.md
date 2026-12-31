@@ -25,7 +25,7 @@ To look at the site on your own computer, run `python -m http.server` in this fo
 
 ## It updates itself
 
-Every morning at 10:41 UTC, `.github/workflows/update.yml` runs on GitHub. It downloads new trades and player counts, works everything out again (`scripts/update.py`), checks the
+Every day `.github/workflows/update.yml` runs on GitHub. It asks for three times, because GitHub starts such runs hours late and sometimes skips one. The first one that works does the update. It downloads new trades and player counts, works everything out again (`scripts/update.py`), checks the
 result (`scripts/check_update.py`), builds the pages and publishes them. Nothing is published if a step fails or a number looks wrong: the site stays as it was, and the issue
 "The daily update needs a look" says why. The same issue lists sentences that no longer fit the data. A change to `source/` or `assets/` is built and published right after the push.
 

@@ -96,7 +96,7 @@ def footer(p):
     a = col("The site", [("", "Home"), ("1-vs-2.html", "The two games compared"), ("help.html", "Unsolved questions")] + ([("characters.html", "Add your character")] if OPEN else [])).replace("</ul>", f'<li><a href="{GH}">Data and code on GitHub</a></li></ul>').replace(f'href="{up}"', f'href="{up or "./"}"', 1)
     return f"""<footer class="ft" id="all-pages" tabindex="-1"><div class="w"><div class="ftg">{a}{col(FULL["poe1"], game("poe1"))}{col(FULL["poe2"], game("poe2"))}</div>
 <div class="small"><p>Path of Exile 1 data to {day(D["poe1"]["players_to"])}, Path of Exile 2 to {day(D["poe2"]["players_to"])}. Player counts are Steam only, from SteamCharts, live and archived, and an <a href="https://doi.org/10.17632/ycy3sy3vj2.1">open dataset</a> by Wannigamage and others (CC BY 4.0). Prices come from Grinding Gear Games' public Currency Exchange feed, and before 3.25 from <a href="https://poe.ninja/">poe.ninja</a> (CC BY-SA 3.0).</p>
-<p>The numbers and charts are updated every morning. The text around them was last checked on {FACTS["checked"]}, so a figure in a sentence can be a little behind its chart.</p>
+<p>The numbers and charts are updated every day. The text around them was last checked on {FACTS["checked"]}, so a figure in a sentence can be a little behind its chart.</p>
 <p>Anyone can check or repeat the work. The code is open source under the <a href="{GH}/blob/main/LICENSE">MIT license</a>, and the data keeps the licenses of its sources. This site isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
 <p>We count visits with <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>, which uses no cookies.</p></div></div></footer>
 """

@@ -1,9 +1,12 @@
-# Every morning: new trades and player counts, everything worked out again, checked, and put on the site.
+# Every day: new trades and player counts, everything worked out again, checked, and put on the site.
 # If something fails or looks wrong, nothing is published: the site stays as it was, and an issue says why.
 # A change to the pages themselves is built and published right away, with the data of the last update.
 name: Update the site
 on:
-  schedule: [{ cron: "41 10 * * *" }]          # 4:41 am in Chicago, 5:41 in summer
+  schedule:          # GitHub often starts these hours late and sometimes not at all, so there are three. Once the day's data is on the site, the others stop right away
+    - cron: "23 2 * * *"
+    - cron: "47 6 * * *"
+    - cron: "13 11 * * *"
   workflow_dispatch:
     inputs:
       accept_history: { description: "Finished leagues changed for a known reason: accept that once", type: boolean, default: false }
@@ -15,7 +18,18 @@ permissions: { contents: write, pages: write, id-token: write, issues: write }
 concurrency: { group: update-the-site, cancel-in-progress: false }
 env: { POE_DATA: "${{ github.workspace }}/poe-data", PYTHONIOENCODING: utf-8, GH_TOKEN: "${{ github.token }}" }
 jobs:
+  needed:
+    runs-on: ubuntu-latest
+    outputs: { go: "${{ steps.done.outputs.go }}" }
+    steps:
+      - id: done
+        run: |
+          today=$(date -u +%F); go=1
+          if [ "${{ github.event_name }}" = schedule ] && gh api "repos/$GITHUB_REPOSITORY/commits?since=${today}T00:00:00Z&per_page=100" --jq '.[].commit.message' | grep -qx "Data of $today"; then go=; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "Needed: ${go:-no, today's data is on the site}"
   update:
+    needs: needed
+    if: needs.needed.outputs.go
     runs-on: ubuntu-latest
     timeout-minutes: 350
     environment: { name: github-pages, url: "https://wraeclastbythenumbers.com/" }
