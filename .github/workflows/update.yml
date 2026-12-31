@@ -26,7 +26,7 @@ jobs:
         run: |
           today=$(date -u +%F); go=1
           if [ "${{ github.event_name }}" = schedule ] && gh api "repos/$GITHUB_REPOSITORY/commits?since=${today}T00:00:00Z&per_page=100" --jq '.[].commit.message' | grep -qx "Data of $today"; then go=; fi
-          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "Needed: ${go:-no, today's data is on the site}"
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "Needed: ${go:-no, the data of today is on the site}"
   update:
     needs: needed
     if: needs.needed.outputs.go
