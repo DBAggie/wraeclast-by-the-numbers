@@ -14,7 +14,7 @@ on:
   push:
     branches: [main]
     paths: ["source/**", "assets/**", "scripts/**", "data/**", "api/**", ".github/workflows/update.yml", "*.html", "*.txt", "CNAME"]
-permissions: { contents: write, pages: write, id-token: write, issues: write }
+permissions: { actions: write, contents: write, pages: write, id-token: write, issues: write }
 concurrency: { group: update-the-site, cancel-in-progress: false }
 env: { POE_DATA: "${{ github.workspace }}/poe-data", PYTHONIOENCODING: utf-8, GH_TOKEN: "${{ github.token }}" }
 jobs:
@@ -60,15 +60,22 @@ jobs:
       - name: Trade history
         if: steps.plan.outputs.full || !steps.results.outputs.cache-matched-key
         uses: actions/cache/restore@v4
+        id: trades
         with: { path: "poe-data/*.duckdb", key: "trades-none", restore-keys: "trades-" }
       - name: Download and work everything out
         id: update
         if: steps.plan.outputs.full || !steps.results.outputs.cache-matched-key
         run: python3 scripts/update.py
-      - name: Keep the trade history
+      - name: Is the stored trade history getting old?
+        id: old
         if: steps.update.outcome == 'success'
+        run: |          # a new copy every 5 days is enough: the hours since then download in seconds. Copies nobody uses disappear after 7 days
+          have="${{ steps.trades.outputs.cache-matched-key }}"; have="${have#trades-}"; today=$(date -u +%F); echo "today=$today" >> "$GITHUB_OUTPUT"
+          if [[ "$have" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2} ]] && [ $(( ($(date -u -d "$today" +%s) - $(date -u -d "${have:0:10}" +%s)) / 86400 )) -lt 5 ]; then echo "The copy from ${have:0:10} is still fine"; else echo "save=1" >> "$GITHUB_OUTPUT"; echo "Time for a new copy"; fi
+      - name: Keep the trade history
+        if: steps.old.outputs.save
         uses: actions/cache/save@v4
-        with: { path: "poe-data/*.duckdb", key: "trades-${{ github.run_id }}-${{ github.run_attempt }}" }
+        with: { path: "poe-data/*.duckdb", key: "trades-${{ steps.old.outputs.today }}-${{ github.run_id }}" }
       - name: Does it look right?
         if: steps.update.outcome == 'success'
         env: { TEST_HOLD: "${{ inputs.test_alert && '1' || '' }}", ACCEPT_HISTORY: "${{ inputs.accept_history && '1' || '' }}" }
@@ -84,11 +91,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site"; git ls-files -co --exclude-standard | grep -vE '^(\.github/|results\.tar)' | tar cf - -T - | tar xf - -C "$RUNNER_TEMP/site"
           du -sh "$RUNNER_TEMP/site"
           tar cf results.tar data
-      - uses: actions/upload-pages-artifact@v3
+      - id: package
+        uses: actions/upload-pages-artifact@v3
         with: { path: "${{ runner.temp }}/site" }
       - name: Publish
         if: steps.plan.outputs.live
         uses: actions/deploy-pages@v4
+      - name: Delete the package, the site is published          # stored files count against the account's free 0.5 GB for every hour they exist
+        if: always() && steps.package.outputs.artifact_id
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ steps.package.outputs.artifact_id }}"
 
       - name: Keep the results
         if: steps.update.outcome == 'success' && (steps.plan.outputs.live || github.event_name == 'workflow_dispatch')
