@@ -11,30 +11,30 @@ league,measure,lag_days,days_used,correlation,low95,high95
 3.29,trade volume,0,35,-0.120,-0.200,0.333
 3.29,exalted per divine,0,35,-0.244,-0.456,0.080
 3.29,mirror price,0,35,-0.209,-0.332,0.205
-3.30,trade volume,0,44,0.614,0.058,0.880
-3.30,exalted per divine,0,44,0.040,-0.216,0.350
-3.30,mirror price,0,44,0.081,-0.531,0.385
+3.30,trade volume,0,45,0.612,0.026,0.882
+3.30,exalted per divine,0,45,-0.028,-0.214,0.382
+3.30,mirror price,0,45,0.070,-0.507,0.362
 Phrecia,trade volume,0,44,0.077,-0.338,0.470
 Phrecia,exalted per divine,0,44,-0.098,-0.370,0.199
 Phrecia,mirror price,0,44,-0.353,-0.527,-0.187
-all,exalted per divine,-3,284,-0.001,-0.125,0.105
-all,exalted per divine,-2,290,0.045,-0.052,0.180
-all,exalted per divine,-1,296,-0.049,-0.208,0.026
-all,exalted per divine,0,302,-0.027,-0.091,0.116
-all,exalted per divine,1,298,0.127,0.022,0.212
-all,exalted per divine,2,294,0.030,-0.081,0.142
-all,exalted per divine,3,290,-0.045,-0.147,0.067
-all,mirror price,-3,282,-0.126,-0.252,-0.045
-all,mirror price,-2,288,-0.073,-0.152,0.021
-all,mirror price,-1,294,-0.018,-0.141,0.045
-all,mirror price,0,300,0.053,-0.099,0.129
-all,mirror price,1,297,0.050,-0.051,0.203
-all,mirror price,2,294,0.053,-0.050,0.164
-all,mirror price,3,290,0.065,-0.027,0.164
-all,trade volume,-3,284,-0.071,-0.198,0.070
-all,trade volume,-2,290,-0.005,-0.080,0.099
-all,trade volume,-1,296,0.120,0.003,0.222
-all,trade volume,0,302,0.137,-0.011,0.354
-all,trade volume,1,298,0.061,-0.073,0.229
-all,trade volume,2,294,0.073,-0.027,0.173
-all,trade volume,3,290,0.048,-0.048,0.205
+all,exalted per divine,-3,285,0.003,-0.121,0.108
+all,exalted per divine,-2,291,0.046,-0.052,0.185
+all,exalted per divine,-1,297,-0.042,-0.210,0.034
+all,exalted per divine,0,303,-0.037,-0.097,0.112
+all,exalted per divine,1,299,0.124,0.025,0.210
+all,exalted per divine,2,295,0.026,-0.078,0.148
+all,exalted per divine,3,291,-0.048,-0.142,0.061
+all,mirror price,-3,283,-0.131,-0.255,-0.049
+all,mirror price,-2,289,-0.078,-0.149,0.016
+all,mirror price,-1,295,-0.021,-0.142,0.044
+all,mirror price,0,301,0.051,-0.102,0.127
+all,mirror price,1,298,0.050,-0.059,0.204
+all,mirror price,2,295,0.052,-0.052,0.168
+all,mirror price,3,291,0.064,-0.031,0.160
+all,trade volume,-3,285,-0.077,-0.198,0.065
+all,trade volume,-2,291,-0.007,-0.078,0.103
+all,trade volume,-1,297,0.116,-0.006,0.212
+all,trade volume,0,303,0.138,-0.019,0.343
+all,trade volume,1,299,0.062,-0.083,0.233
+all,trade volume,2,295,0.074,-0.025,0.176
+all,trade volume,3,291,0.048,-0.051,0.205
