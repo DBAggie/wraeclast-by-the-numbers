@@ -56,10 +56,13 @@ def facts(root):
     r = X["rev"]["poe2"]; q = r["rows"][-1]; gap = q["pos"] - r["median"]; f["pos2"] = f'<span class="bv"><i style="width:{q["pos"]:.1f}%;background:var(--poe2)"></i><strong>{q["pos"]}%</strong></span>'
     f["pos2_title"] = f"{q['v']} is " + ("close to the middle" if abs(gap) <= 7 else "above the middle" if gap > 0 else "below the middle"); f["pos2_text"] = f"{q['pos']}% of its first {r2(q['up'] + q['down'], 3)} reviews are positive. The middle league has {r['median']}%." + (" This figure can still change." if b["age"] < 60 else "")
     # New Year
-    D = {r["date_utc"]: float(r["average"] or 0) for r in X["csv"]("players_daily.csv")}; e0, e1, e2 = (D.get(x) for x in ("2026-12-30", "2026-12-31", "2027-01-01"))
-    f["ny_title"] = "New Year is the next one to watch"; f["ny"] = "1.0 may well do the same."
-    if e0 and e1 and e2:
-        x, y = (100 * (e1 / e0 - 1), 100 * (e2 / e1 - 1)); says = lambda q: f"{'lost' if q < 0 else 'gained'} {abs(q):.0f}%"; f["ny_title"] = "New Year moved the count"; f["ny"] = f"1.0 {says(x)} on December 31 and {says(y)} on January 1."
+    h = json.loads((Path(root) / "data" / "holidays.json").read_text(encoding="utf-8"))["1.0"]; f["ny_title"] = "New Year is the next one to watch"; f["ny"] = "1.0 may well do the same."
+    if "ny" in h:
+        (x, ux), (y, uy) = h["nye"][:2], h["ny"][:2]; says = lambda q: f"{'lost' if q < 0 else 'gained'} {abs(q):.0f}%"; was = lambda q: f"a {'loss' if q < 0 else 'gain'} of {abs(q):.0f}%"
+        f["ny_title"] = "Three New Years, one pattern" if x < ux and y > uy else "New Year moved the count"; f["ny"] = f"1.0 {says(x)} on December 31, when {was(ux)} is usual at that age, and {says(y)} on January 1, when {was(uy)} is usual."
+    # how many stayed, in the latest full week
+    K = b["d"]["story"]["players"]; k = max(i for i, w in enumerate(P["weeks"]) if w); part = lambda p: round(100 * p["weeks"][k] / p["weeks"][0]); me = part(P); rest = {v: part(p) for v, p in K.items() if v != b["v"] and p["weeks"][0] and p["weeks"][k]}
+    top = max(rest, key=rest.get); who = "the original launch" if top == "0.1" else top; f["stay2"] = f"In week {k + 1} it averaged {me}% of its first week's players." + (f" The most any earlier league had at that point was {rest[top]}%, in {who}." if me > rest[top] else f" {who[0].upper() + who[1:]} had {rest[top]}% at that point, the most of any league.") if k else ""
     # forecasts of players
     for g, i in ((a, "1"), (b, "2")):
         Q = g["p"]["players"]; W = g["W"]; near, far = W[0], W[min(3, len(W) - 1)]; q, r = Q[str(near)], Q[str(far)]; ages = [Q[str(k)] for k in W]; ns = sorted({x["n"] for x in ages}); good = sum(x["miss"] + 5 < x["stay"] for x in ages); g["near"], g["far"] = near, far
@@ -100,8 +103,7 @@ def checks(root):          # (page, words on it, still true?)
     L = [("poe1/trading.html", "Buying in weeks 7 and 8 lost more often than it won", t1["test"]["8"][1] < 50),
          ("poe2/economy.html", "Omens stay near a fifth of trade in every league", 14 <= C["1.0", "omens"] <= 26), ("poe2/economy.html", "Fragments: since 0.3 it has been 1% to 6%", .5 <= C["1.0", "maps"] < 6.5), ("poe2/economy.html", "0.4: Mirrors and Locks more than twice as much as in any other league", 2 * C["1.0", "mirror"] < C["0.4", "mirror"]),
          ("poe2/outlook.html", "No league since the original launch has had more than 41% left in week 5", P["weeks"][4] is None or w(5) <= .415), ("poe2/outlook.html", "Visits last a few weeks: half has moved on within 22 days in five leagues, and 43 in the other", P["half_open"] is None),
-         ("poe2/players.html and others", "sentences about how long people stay leave 1.0 out, because it was still above half", P["half_open"] is None), ("poe2/index.html", "Christmas and New Year: 1.0's texts were written before January 2, 2027", b["last"] < date(2027, 1, 2)),
-         ("poe1/players.html", "Steam reviews: 83% of the reviews around 3.30 are positive", X["rev"]["poe1"]["rows"][-1]["pos"] == 83), ("poe1/players.html", "Steam reviews: the middle league has 87%, link 0.32", X["rev"]["poe1"]["median"] == 87 and abs(X["rev"]["poe1"]["r"] - .32) < .03),
+         ("poe2/players.html and others", "sentences about how long people stay leave 1.0 out, because it was still above half", P["half_open"] is None), ("poe1/players.html", "Steam reviews: 83% of the reviews around 3.30 are positive", X["rev"]["poe1"]["rows"][-1]["pos"] == 83), ("poe1/players.html", "Steam reviews: the middle league has 87%, link 0.32", X["rev"]["poe1"]["median"] == 87 and abs(X["rev"]["poe1"]["r"] - .32) < .03),
          ("poe1/outlook.html", "Those still playing 3.30: no new league since", a["v"] == "3.30"), ("poe2/outlook.html", "1.0 will wind down: still the running league, and still above its first quarter", b["v"] == "1.0" and P["quarter"] is None)]
     return [f"{p}: {t}" for p, t, ok in L if not ok]
 

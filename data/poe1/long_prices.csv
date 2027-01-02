@@ -2550,6 +2550,7 @@ league,mode,date_utc,day,item,chaos,source
 3.30,hardcore,2026-12-19,36,ann,32.039,GGG
 3.30,hardcore,2026-12-21,38,ann,23.875,GGG
 3.30,hardcore,2026-12-22,39,ann,25.915,GGG
+3.30,hardcore,2027-01-01,49,ann,16.993,GGG
 3.18,hardcore,2022-05-20,7,apo,3155.9,poe.ninja
 3.18,hardcore,2022-05-21,8,apo,3496.0,poe.ninja
 3.18,hardcore,2022-05-22,9,apo,3321.0,poe.ninja
@@ -6228,6 +6229,9 @@ league,mode,date_utc,day,item,chaos,source
 3.30,hardcore,2026-12-27,44,div,138.3,GGG
 3.30,hardcore,2026-12-28,45,div,129.35,GGG
 3.30,hardcore,2026-12-29,46,div,118.59,GGG
+3.30,hardcore,2026-12-30,47,div,121.88,GGG
+3.30,hardcore,2026-12-31,48,div,118.15,GGG
+3.30,hardcore,2027-01-01,49,div,114.45,GGG
 2.4,hardcore,2016-09-17,15,ex,19.997,poe.ninja
 2.4,hardcore,2016-09-18,16,ex,19.999,poe.ninja
 2.4,hardcore,2016-09-19,17,ex,19.558,poe.ninja
@@ -9772,6 +9776,9 @@ league,mode,date_utc,day,item,chaos,source
 3.30,hardcore,2026-12-26,43,fra,1991.6,GGG
 3.30,hardcore,2026-12-28,45,fra,2371.4,GGG
 3.30,hardcore,2026-12-29,46,fra,1609.4,GGG
+3.30,hardcore,2026-12-30,47,fra,2133.0,GGG
+3.30,hardcore,2026-12-31,48,fra,2008.5,GGG
+3.30,hardcore,2027-01-01,49,fra,2022.0,GGG
 2.5,hardcore,2017-01-07,36,hh,3311.4,poe.ninja
 2.5,hardcore,2017-01-10,39,hh,3199.2,poe.ninja
 2.5,hardcore,2017-01-11,40,hh,3152.5,poe.ninja
@@ -13246,6 +13253,7 @@ Phrecia,hardcore,2025-04-08,47,hh,6711.4,poe.ninja
 3.30,hardcore,2026-12-21,38,val,163.71,GGG
 3.30,hardcore,2026-12-26,43,val,140.39,GGG
 3.30,hardcore,2026-12-29,46,val,117.86,GGG
+3.30,hardcore,2026-12-31,48,val,118.15,GGG
 3.0,softcore,2017-08-06,2,ann,3.3226,poe.ninja
 3.0,softcore,2017-08-07,3,ann,3.0,poe.ninja
 3.0,softcore,2017-08-08,4,ann,3.0,poe.ninja
@@ -16546,6 +16554,9 @@ Phrecia,hardcore,2025-04-08,47,hh,6711.4,poe.ninja
 3.30,softcore,2026-12-27,44,ann,8.639,GGG
 3.30,softcore,2026-12-28,45,ann,7.5851,GGG
 3.30,softcore,2026-12-29,46,ann,6.8114,GGG
+3.30,softcore,2026-12-30,47,ann,6.7534,GGG
+3.30,softcore,2026-12-31,48,ann,6.9431,GGG
+3.30,softcore,2027-01-01,49,ann,7.0092,GGG
 3.18,softcore,2022-05-14,1,apo,1274.3,poe.ninja
 3.18,softcore,2022-05-15,2,apo,1760.4,poe.ninja
 3.18,softcore,2022-05-16,3,apo,3080.7,poe.ninja
@@ -18184,6 +18195,9 @@ Phrecia,hardcore,2025-04-08,47,hh,6711.4,poe.ninja
 3.30,softcore,2026-12-27,44,apo,8913.4,GGG
 3.30,softcore,2026-12-28,45,apo,8388.5,GGG
 3.30,softcore,2026-12-29,46,apo,9094.9,GGG
+3.30,softcore,2026-12-30,47,apo,8047.6,GGG
+3.30,softcore,2026-12-31,48,apo,7584.9,GGG
+3.30,softcore,2027-01-01,49,apo,8619.3,GGG
 2.4,softcore,2016-09-08,6,div,8.9915,poe.ninja
 2.4,softcore,2016-09-09,7,div,8.9569,poe.ninja
 2.4,softcore,2016-09-10,8,div,8.9943,poe.ninja
@@ -21812,6 +21826,9 @@ Phrecia,hardcore,2025-04-08,47,hh,6711.4,poe.ninja
 3.30,softcore,2026-12-27,44,div,203.02,GGG
 3.30,softcore,2026-12-28,45,div,197.46,GGG
 3.30,softcore,2026-12-29,46,div,200.22,GGG
+3.30,softcore,2026-12-30,47,div,203.08,GGG
+3.30,softcore,2026-12-31,48,div,200.37,GGG
+3.30,softcore,2027-01-01,49,div,201.82,GGG
 2.4,softcore,2016-09-08,6,ex,64.004,poe.ninja
 2.4,softcore,2016-09-09,7,ex,64.515,poe.ninja
 2.4,softcore,2016-09-10,8,ex,65.003,poe.ninja
@@ -25431,6 +25448,9 @@ Phrecia,hardcore,2025-04-08,47,hh,6711.4,poe.ninja
 3.30,softcore,2026-12-27,44,ex,1.0938,GGG
 3.30,softcore,2026-12-28,45,ex,1.0939,GGG
 3.30,softcore,2026-12-29,46,ex,1.0634,GGG
+3.30,softcore,2026-12-30,47,ex,1.0816,GGG
+3.30,softcore,2026-12-31,48,ex,0.93416,GGG
+3.30,softcore,2027-01-01,49,ex,1.0805,GGG
 3.20,softcore,2022-12-10,1,fra,200.0,poe.ninja
 3.20,softcore,2022-12-11,2,fra,222.87,poe.ninja
 3.20,softcore,2022-12-12,3,fra,354.15,poe.ninja
@@ -26866,6 +26886,9 @@ Phrecia,hardcore,2025-04-08,47,hh,6711.4,poe.ninja
 3.30,softcore,2026-12-27,44,fra,1739.7,GGG
 3.30,softcore,2026-12-28,45,fra,1680.2,GGG
 3.30,softcore,2026-12-29,46,fra,1693.2,GGG
+3.30,softcore,2026-12-30,47,fra,1727.6,GGG
+3.30,softcore,2026-12-31,48,fra,1703.8,GGG
+3.30,softcore,2027-01-01,49,fra,1697.3,GGG
 2.4,softcore,2016-10-26,54,hh,5577.8,poe.ninja
 2.4,softcore,2016-10-27,55,hh,5427.7,poe.ninja
 2.4,softcore,2016-10-28,56,hh,5155.4,poe.ninja
@@ -31601,6 +31624,9 @@ Ancestors,softcore,2026-07-16,21,hh,8683.5,poe.ninja
 3.30,softcore,2026-12-27,44,hin,50656.0,GGG
 3.30,softcore,2026-12-28,45,hin,47070.0,GGG
 3.30,softcore,2026-12-29,46,hin,49761.0,GGG
+3.30,softcore,2026-12-30,47,hin,50711.0,GGG
+3.30,softcore,2026-12-31,48,hin,48033.0,GGG
+3.30,softcore,2027-01-01,49,hin,48744.0,GGG
 2.5,softcore,2016-12-11,9,hou,315.89,poe.ninja
 2.5,softcore,2016-12-12,10,hou,323.29,poe.ninja
 2.5,softcore,2016-12-13,11,hou,342.46,poe.ninja
@@ -34885,6 +34911,9 @@ Ancestors,softcore,2026-07-16,21,hh,8683.5,poe.ninja
 3.30,softcore,2026-12-27,44,hou,58431.0,GGG
 3.30,softcore,2026-12-28,45,hou,56106.0,GGG
 3.30,softcore,2026-12-29,46,hou,55739.0,GGG
+3.30,softcore,2026-12-30,47,hou,54146.0,GGG
+3.30,softcore,2026-12-31,48,hou,45900.0,GGG
+3.30,softcore,2027-01-01,49,hou,39756.0,GGG
 3.0,softcore,2017-11-10,98,mir,15082.0,poe.ninja
 3.0,softcore,2017-11-11,99,mir,15240.0,poe.ninja
 3.0,softcore,2017-11-12,100,mir,15348.0,poe.ninja
@@ -38039,6 +38068,9 @@ Ancestors,softcore,2026-07-16,21,hh,8683.5,poe.ninja
 3.30,softcore,2026-12-27,44,mir,261960.0,GGG
 3.30,softcore,2026-12-28,45,mir,260550.0,GGG
 3.30,softcore,2026-12-29,46,mir,259630.0,GGG
+3.30,softcore,2026-12-30,47,mir,263620.0,GGG
+3.30,softcore,2026-12-31,48,mir,258600.0,GGG
+3.30,softcore,2027-01-01,49,mir,263290.0,GGG
 3.0,softcore,2017-08-09,5,msh,175.03,poe.ninja
 3.0,softcore,2017-08-10,6,msh,167.93,poe.ninja
 3.0,softcore,2017-08-11,7,msh,160.43,poe.ninja
@@ -40975,6 +41007,9 @@ Ancestors,softcore,2026-07-16,21,hh,8683.5,poe.ninja
 3.30,softcore,2026-12-27,44,msh,13375.0,GGG
 3.30,softcore,2026-12-28,45,msh,12850.0,GGG
 3.30,softcore,2026-12-29,46,msh,12847.0,GGG
+3.30,softcore,2026-12-30,47,msh,13078.0,GGG
+3.30,softcore,2026-12-31,48,msh,12996.0,GGG
+3.30,softcore,2027-01-01,49,msh,13356.0,GGG
 3.23,softcore,2023-12-22,14,val,409.5,poe.ninja
 3.23,softcore,2023-12-23,15,val,424.2,poe.ninja
 3.23,softcore,2023-12-24,16,val,485.3,poe.ninja
@@ -42047,3 +42082,6 @@ Ancestors,softcore,2026-07-16,21,hh,8683.5,poe.ninja
 3.30,softcore,2026-12-27,44,val,183.05,GGG
 3.30,softcore,2026-12-28,45,val,181.63,GGG
 3.30,softcore,2026-12-29,46,val,189.83,GGG
+3.30,softcore,2026-12-30,47,val,187.42,GGG
+3.30,softcore,2026-12-31,48,val,184.83,GGG
+3.30,softcore,2027-01-01,49,val,180.26,GGG
